@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    name: Python pipeline
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - run: python3 -m venv .venv
+      - run: .venv/bin/python -m pip install -r requirements-pipeline.txt
+      - run: .venv/bin/python -m pip check
+      - run: .venv/bin/python -m unittest discover -s pipeline/tests -v
+      - run: git diff --check HEAD^ HEAD
