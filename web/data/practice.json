@@ -1,0 +1,1448 @@
+{
+  "schema": 1,
+  "version": "preview-b-safe-driving-2026-10-08-d7d1d93b3643",
+  "officialRelease": "2026-10-08",
+  "sourceUrl": "https://etesty.md.gov.cz/ro/DLArea/Index?id=3",
+  "scope": "public-practice-group-b-safe-driving-text-only",
+  "verifiedAt": "2026-12-03T20:08:38.567506+00:00",
+  "scopeCounts": {
+    "listed": 101,
+    "included": 65,
+    "excluded": 36,
+    "media": 36,
+    "conditional": 0,
+    "inactive": 0
+  },
+  "questions": [
+    {
+      "id": "RP0604175",
+      "category": "safe-driving",
+      "text": "Ve výhledu z motorového vozidla vidíte děti, které si hrají na chodníku. Jak se zachováte?",
+      "choices": [
+        {
+          "id": "14851",
+          "text": "Budete s ohledem na možné vběhnutí dětí do vozovky připraven(-a) brzdit a podle okolností snížíte rychlost jízdy."
+        },
+        {
+          "id": "14852",
+          "text": "Protože jsou děti na chodníku, nemáte důvod ke zvýšení opatrnosti ani ke změně způsobu jízdy."
+        },
+        {
+          "id": "14853",
+          "text": "Z dostatečné vzdálenosti upozorníte hrající si děti na možné nebezpečí zvukovým výstražným znamením."
+        }
+      ],
+      "correctId": "14851",
+      "revision": "d248ed1695aa3762c2136942f0d04dc4cf3b4abd1e50494c59011846a7ecb308",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP0605147",
+      "category": "safe-driving",
+      "text": "Prodleva brzd:",
+      "choices": [
+        {
+          "id": "18514",
+          "text": "Brzdnou dráhu neovlivňuje."
+        },
+        {
+          "id": "18515",
+          "text": "Brzdnou dráhu zkracuje."
+        },
+        {
+          "id": "18516",
+          "text": "Brzdnou dráhu prodlužuje."
+        }
+      ],
+      "correctId": "18516",
+      "revision": "64c901eb91eed78dd2a8a22156913dfe014413b9525ec7badfc27cab33706adf",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0605392",
+      "category": "safe-driving",
+      "text": "Co se rozumí aktivní bezpečností vozidla?",
+      "choices": [
+        {
+          "id": "23127",
+          "text": "Vlastnosti vozidla minimalizující škody v průběhu dopravní nehody."
+        },
+        {
+          "id": "23128",
+          "text": "Vlastnosti vozidla minimalizující příčiny vzniku dopravní nehody."
+        },
+        {
+          "id": "23129",
+          "text": "Vlastnosti vozidla minimalizující následky dopravní nehody po jejím vzniku."
+        }
+      ],
+      "correctId": "23128",
+      "revision": "b7bf367039c67edda072a8b28f93f14e5bb8e274d3a6ec0fea823e03303040fd",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP0605393",
+      "category": "safe-driving",
+      "text": "Co se rozumí pasivní bezpečností vozidla?",
+      "choices": [
+        {
+          "id": "23133",
+          "text": "Souhrn vlastností vozidla minimalizujících škody v průběhu dopravní nehody."
+        },
+        {
+          "id": "23134",
+          "text": "Souhrn vlastností vozidla minimalizujících příčiny vzniku dopravní nehody."
+        },
+        {
+          "id": "23135",
+          "text": "Souhrn vlastností vozidla vylučujících následky dopravní nehody."
+        }
+      ],
+      "correctId": "23133",
+      "revision": "e5da11630f92b5b9bd862ecb79b4ba873cd6971c29bcc335254ee4caa409c5d8",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0605394",
+      "category": "safe-driving",
+      "text": "Mezi prvky pasivní bezpečnosti patří:",
+      "choices": [
+        {
+          "id": "23139",
+          "text": "Účinný brzdový systém."
+        },
+        {
+          "id": "23140",
+          "text": "Zádržné systémy."
+        },
+        {
+          "id": "23141",
+          "text": "Aerodynamická stabilita."
+        }
+      ],
+      "correctId": "23140",
+      "revision": "432f4ba2e3f81d6d0faf086e67ab96097cc8513291d202d42e8c801063f730d9",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0605395",
+      "category": "safe-driving",
+      "text": "Airbagy:",
+      "choices": [
+        {
+          "id": "23145",
+          "text": "Plní svou funkci pouze při řádném užití zádržných systémů ."
+        },
+        {
+          "id": "23146",
+          "text": "Plně nahrazují funkci bezpečnostních pásů i jiných zádržných systémů."
+        },
+        {
+          "id": "23147",
+          "text": "Plní svou funkci pouze ve vozidlech vybavených systémem ABS."
+        }
+      ],
+      "correctId": "23145",
+      "revision": "293303641ecb5f5ade8702e01f57e7b8c120ba2fc218d7ba59050075d0e2a069",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP0605396",
+      "category": "safe-driving",
+      "text": "Pohon všech kol zajišťuje automobilu zejména:",
+      "choices": [
+        {
+          "id": "23160",
+          "text": "Lepší akceleraci a snazší dosažení maximální rychlosti."
+        },
+        {
+          "id": "23161",
+          "text": "Zlepšení jízdních vlastností za zhoršených adhezních podmínek."
+        },
+        {
+          "id": "23162",
+          "text": "Snížení spotřeby paliva při současném zlepšení jízdních vlastností."
+        }
+      ],
+      "correctId": "23161",
+      "revision": "08ff5f3139c645b164db8a4ad8d1063a199053a06e25271c75d5deabf6f5fb6d",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0605398",
+      "category": "safe-driving",
+      "text": "Přípojné vozidlo je:",
+      "choices": [
+        {
+          "id": "23172",
+          "text": "Pouze přívěs."
+        },
+        {
+          "id": "23173",
+          "text": "Pouze návěs."
+        },
+        {
+          "id": "23174",
+          "text": "Přívěs i návěs."
+        }
+      ],
+      "correctId": "23174",
+      "revision": "73d0b913558d393e65bdfda559884439f20c18f1ba294f079d6a2cc03d695fe4",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP0605399",
+      "category": "safe-driving",
+      "text": "Mezi prvky aktivní bezpečnosti patří:",
+      "choices": [
+        {
+          "id": "23178",
+          "text": "Airbag."
+        },
+        {
+          "id": "23179",
+          "text": "Deformovatelná příď."
+        },
+        {
+          "id": "23180",
+          "text": "Dobrý výhled z vozidla."
+        }
+      ],
+      "correctId": "23180",
+      "revision": "2886c974426794963525c69fd74410117547492c362f5e640f56be2ff70f87be",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP0605402",
+      "category": "safe-driving",
+      "text": "Může být schopnost k řízení vozidla ovlivněna i po požití malého množství alkoholu, např. půl litru desetistupňového piva?",
+      "choices": [
+        {
+          "id": "23257",
+          "text": "Ano, i malé množství požitého alkoholu snižuje schopnost k řízení motorového vozidla."
+        },
+        {
+          "id": "23258",
+          "text": "Ne, pokud se alkohol pije zároveň s černou kávou."
+        },
+        {
+          "id": "23259",
+          "text": "Ne, malé množství požitého alkoholu neovlivňuje schopnost k řízení motorového vozidla."
+        }
+      ],
+      "correctId": "23257",
+      "revision": "e254dc99a9c56f887032ed7b384d23505ed082e67f603f70c642503abf2d52c7",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP0605409",
+      "category": "safe-driving",
+      "text": "Při jízdě v obci se před Vaším vozidlem náhle objeví kutálející se míč. Jak byste měli reagovat?",
+      "choices": [
+        {
+          "id": "22830",
+          "text": "Okamžitě snížit rychlost jízdy nebo i zastavit vozidlo, protože na vozovku za míčem mohou vběhnout děti."
+        },
+        {
+          "id": "22831",
+          "text": "Pokračovat v jízdě, protože děti vědí, že mají zůstat stát na okraji chodníku a počkat, až auto přejede."
+        },
+        {
+          "id": "22832",
+          "text": "Vyhnout se míči, aby nedošlo k poškození Vašeho vozidla, a pokračovat v jízdě nezměněnou rychlostí."
+        }
+      ],
+      "correctId": "22830",
+      "revision": "cc2fdf787631f9b236299a521da0600e8d8f1941504aad7cdb62bee2b1e7ba03",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0605410",
+      "category": "safe-driving",
+      "text": "Při jízdě se před Vaším vozidlem zpoza parkujících aut náhle objeví kutálející se míč. Jak byste měli reagovat?",
+      "choices": [
+        {
+          "id": "23154",
+          "text": "Okamžitě snížit rychlost jízdy nebo i zastavit vozidlo, protože na vozovku za míčem mohou vběhnout děti."
+        },
+        {
+          "id": "23155",
+          "text": "Pokračovat v jízdě, protože děti vědí, že mají zůstat stát na okraji chodníku a počkat, až auto přejede."
+        },
+        {
+          "id": "23156",
+          "text": "Vyhnout se míči, aby nedošlo k poškození Vašeho vozidla, a pokračovat v jízdě nezměněnou rychlostí."
+        }
+      ],
+      "correctId": "23154",
+      "revision": "a8ee479353d1d557d157fd8c3227c9c2c878c1fa7f1a7efa0e38ade4c0c16a91",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP0605411",
+      "category": "safe-driving",
+      "text": "Jaké důsledky mohou mít síly působící při průjezdu zatáčkou na větší náklad, který přepravujete na střešním nosiči zavazadel vozidla?",
+      "choices": [
+        {
+          "id": "23163",
+          "text": "Na náklad působí odstředivá síla, takže se může vysypat nebo posunout."
+        },
+        {
+          "id": "23164",
+          "text": "V zatáčce získává vozidlo větší stabilitu, protože náklad snižuje těžiště vozidla."
+        },
+        {
+          "id": "23165",
+          "text": "Průjezd zatáčkou nemá žádný vliv na náklad, nemění se těžiště ani jízdní vlastnosti vozidla."
+        }
+      ],
+      "correctId": "23163",
+      "revision": "99da11a781ea8e6d7e417f6632d1c856fa4a56d8b30991559efda1ec0c392eae",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0605413",
+      "category": "safe-driving",
+      "text": "Pokud kontrolka směrových světel bliká výrazně rychleji než obvykle, může být příčinou:",
+      "choices": [
+        {
+          "id": "23175",
+          "text": "Závada na některé ze žárovek směrových světel."
+        },
+        {
+          "id": "23176",
+          "text": "Závada na přepínači směrových světel."
+        },
+        {
+          "id": "23177",
+          "text": "Závada na startéru vozidla."
+        }
+      ],
+      "correctId": "23175",
+      "revision": "e556e41b16f5b5675868a8b35a533930bbd412c6d376497d4369ae46b76c062b",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0605415",
+      "category": "safe-driving",
+      "text": "Na dálnici musíte počítat se silným bočním větrem především:",
+      "choices": [
+        {
+          "id": "23535",
+          "text": "Na mostech."
+        },
+        {
+          "id": "23536",
+          "text": "V podjezdech."
+        },
+        {
+          "id": "23537",
+          "text": "Mezi protihlukovými stěnami."
+        }
+      ],
+      "correctId": "23535",
+      "revision": "1c19ac75cf20414e4e9d21a26c2faf34722dfa966133699e4dd646fdd25cde5c",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0605416",
+      "category": "safe-driving",
+      "text": "Na dálnici musíte počítat se silným bočním větrem především:",
+      "choices": [
+        {
+          "id": "23532",
+          "text": "V lesních úsecích."
+        },
+        {
+          "id": "23533",
+          "text": "V otevřeném terénu."
+        },
+        {
+          "id": "23534",
+          "text": "Mezi protihlukovými stěnami."
+        }
+      ],
+      "correctId": "23533",
+      "revision": "fccfa49a7d484c22b9cc89446f99b0b6364dd7841bb97a731e5fd3688ac1310e",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP0605417",
+      "category": "safe-driving",
+      "text": "Vozidlo, které přepravuje nebezpečný náklad:",
+      "choices": [
+        {
+          "id": "23559",
+          "text": "Musí být označeno oranžovými výstražnými panely, které odpovídají předpisům."
+        },
+        {
+          "id": "23560",
+          "text": "Musí být označeno zvláštním výstražným světlem žluté barvy."
+        },
+        {
+          "id": "23561",
+          "text": "Nemusí být označeno, stačí jen prohlášení odesílatele o zboží, které má u sebe řidič vozidla."
+        }
+      ],
+      "correctId": "23559",
+      "revision": "2fa8cdd5c5fc3ef5b1bcabd0ac13c005813f008473a60cf88c4448a2ac52ed62",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0605423",
+      "category": "safe-driving",
+      "text": "Při jízdě v obytné zóně se před Vaším vozidlem náhle objeví kutálející se míč. Jak byste měli reagovat?",
+      "choices": [
+        {
+          "id": "23709",
+          "text": "Okamžitě začít brzdit, protože na vozovku za míčem mohou vběhnout děti."
+        },
+        {
+          "id": "23710",
+          "text": "Pokračovat v jízdě, protože děti vědí, že mají zůstat stát mimo vozovku a počkat, až auto přejede."
+        },
+        {
+          "id": "23711",
+          "text": "Vyhnout se míči, aby nedošlo k poškození Vašeho vozidla, a pokračovat v jízdě nezměněnou rychlostí."
+        }
+      ],
+      "correctId": "23709",
+      "revision": "af5c7d8a312afa46af5acf9464f0d3031ddb527af3e2d3b2354ead1f4b3c1eb1",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP0605437",
+      "category": "safe-driving",
+      "text": "Za minimální bezpečnou vzdálenost mezi za sebou jedoucími vozidly je zpravidla považován:",
+      "choices": [
+        {
+          "id": "23700",
+          "text": "Časový rozestup dvou sekund."
+        },
+        {
+          "id": "23701",
+          "text": "Časový rozestup pěti sekund."
+        },
+        {
+          "id": "23702",
+          "text": "Časový rozestup tři čtvrtě sekundy."
+        }
+      ],
+      "correctId": "23700",
+      "revision": "dfb067039d1596ffba9e570d6549742b5fbf1bd8c22a3938bf87518c379ea20a",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP0605439",
+      "category": "safe-driving",
+      "text": "Brzdná dráha jízdní soupravy složené z motorového vozidla a brzděného přívěsu je v porovnání s brzdnou drahou samotného motorového vozidla:",
+      "choices": [
+        {
+          "id": "23733",
+          "text": "Kratší."
+        },
+        {
+          "id": "23734",
+          "text": "Delší."
+        },
+        {
+          "id": "23735",
+          "text": "Stejná."
+        }
+      ],
+      "correctId": "23734",
+      "revision": "2baf08ed6dc20dcb463f673eec6b2459ed5307073dc19c3d0adff43240595531",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=4"
+    },
+    {
+      "id": "RP0605440",
+      "category": "safe-driving",
+      "text": "Brzdná dráha jízdní soupravy s brzděným přívěsem je v porovnání s brzdnou drahou soupravy s nebrzděným přívěsem o stejné hmotnosti:",
+      "choices": [
+        {
+          "id": "23739",
+          "text": "Kratší."
+        },
+        {
+          "id": "23740",
+          "text": "Delší."
+        },
+        {
+          "id": "23741",
+          "text": "Stejná."
+        }
+      ],
+      "correctId": "23739",
+      "revision": "803c7de6423f4e41d86ef625c432e8a30864e6b63f4e8c8047cda48d3211cb20",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP0605441",
+      "category": "safe-driving",
+      "text": "Zvýšené riziko ztráty přilnavosti pneumatik a následného smyku za deště hrozí:",
+      "choices": [
+        {
+          "id": "23754",
+          "text": "V úseku s vyjetými kolejemi."
+        },
+        {
+          "id": "23755",
+          "text": "Na silnicích nižší třídy."
+        },
+        {
+          "id": "23756",
+          "text": "Na vozovce s betonovým povrchem."
+        }
+      ],
+      "correctId": "23754",
+      "revision": "74f54186849f9f02dcce1c3906a0be99d21ce4eca6eff50e1a2c0c9a38b4bac7",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0605444",
+      "category": "safe-driving",
+      "text": "Přetáčivý smyk u vozidla s pohonem zadních kol a manuální převodovkou budete řešit:",
+      "choices": [
+        {
+          "id": "23703",
+          "text": "Sešlápnutím spojkového pedálu a natočením volantu směrem, kterým se pohybuje zadní část vozidla."
+        },
+        {
+          "id": "23704",
+          "text": "Sešlápnutím brzdového pedálu a natočením volantu směrem, kterým se pohybuje zadní část vozidla."
+        },
+        {
+          "id": "23705",
+          "text": "Sešlápnutím pedálu akcelerátoru a natočením volantu směrem, kterým se pohybuje zadní část vozidla."
+        }
+      ],
+      "correctId": "23703",
+      "revision": "041b98797c58c6bab8aeb83e010aa0ac8f0a4e476bfa3def3aadfcf823b9e596",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP0605446",
+      "category": "safe-driving",
+      "text": "Při zapojování vozidel do soupravy:",
+      "choices": [
+        {
+          "id": "23727",
+          "text": "Nejprve zapojíme závěsné zařízení a potom zásuvku elektrického spojovacího zařízení."
+        },
+        {
+          "id": "23728",
+          "text": "Nejprve zapojíme zásuvku elektrického spojovacího zařízení a potom závěsné zařízení."
+        },
+        {
+          "id": "23729",
+          "text": "Není důležité pořadí úkonů."
+        }
+      ],
+      "correctId": "23727",
+      "revision": "c82d592b841543283596ad802387a220b6ac8a096c2655bbc307d00ad1d21f2b",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP0605448",
+      "category": "safe-driving",
+      "text": "Přilnavost mezi pneumatikou a povrchem vozovky je závislá na:",
+      "choices": [
+        {
+          "id": "23907",
+          "text": "Huštění pneumatiky, hloubce jejího dezénu a druhu povrchu vozovky."
+        },
+        {
+          "id": "23908",
+          "text": "Huštění pneumatiky a hloubce jejího dezénu. Druh povrchu vozovky nemá výraznější vliv na přilnavost."
+        },
+        {
+          "id": "23909",
+          "text": "Druhu povrchu vozovky. Huštění a hloubka dezénu pneumatiky výrazně přilnavost neovlivňují."
+        }
+      ],
+      "correctId": "23907",
+      "revision": "8ee68a0ef5ba6d09957b178eabf10d6096298e7732f19cd0a7bc9c6c71c45acf",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP0605453",
+      "category": "safe-driving",
+      "text": "Správný tlak huštění pneumatik se zjišťuje:",
+      "choices": [
+        {
+          "id": "23913",
+          "text": "Na studených, jízdou nezahřátých pneumatikách."
+        },
+        {
+          "id": "23914",
+          "text": "Na jízdou zahřátých pneumatikách."
+        },
+        {
+          "id": "23915",
+          "text": "Na pneumatikách bez ohledu na jejich teplotu."
+        }
+      ],
+      "correctId": "23913",
+      "revision": "3e92c969a04a684a4e5c8ad72ebc4769c51c660050b438a2d2bc2c5e6a727209",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP0605459",
+      "category": "safe-driving",
+      "text": "Co může vést ke smyku vozidla při průjezdu zatáčkami?",
+      "choices": [
+        {
+          "id": "24244",
+          "text": "Malá hmotnost vozidla."
+        },
+        {
+          "id": "24245",
+          "text": "Velké rozdíly v nahuštění jednotlivých pneumatik."
+        },
+        {
+          "id": "24246",
+          "text": "Malá hmotnost nákladu."
+        }
+      ],
+      "correctId": "24245",
+      "revision": "9733c6b7e1fa11966bdb03b29f4ce5f94ef22d21ab3c7bd8d1d56317163d12bb",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP0605463",
+      "category": "safe-driving",
+      "text": "Příčinou vzniku aquaplaningu je:",
+      "choices": [
+        {
+          "id": "24023",
+          "text": "Rychlá jízda na vozovce pokryté větším množstvím vody."
+        },
+        {
+          "id": "24024",
+          "text": "Prudké zrychlení vozidla na mokré vozovce."
+        },
+        {
+          "id": "24025",
+          "text": "Prudké brzdění vozidla na mokré vozovce."
+        }
+      ],
+      "correctId": "24023",
+      "revision": "6991b2f0db4321754c4d619d7a4044fc27e74aedf0151e0e1e2dd49c2ada47fd",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP0606164",
+      "category": "safe-driving",
+      "text": "Když zvýšíte rychlost jízdy na dvojnásobek (např. z 50 km/h na 100 km/h), prodlouží se tím brzdná dráha Vašeho vozidla na suché vozovce:",
+      "choices": [
+        {
+          "id": "28314",
+          "text": "Přibližně na dvojnásobek délky původní brzdné dráhy."
+        },
+        {
+          "id": "28315",
+          "text": "Přibližně na trojnásobek délky původní brzdné dráhy."
+        },
+        {
+          "id": "28316",
+          "text": "Přibližně na čtyřnásobek délky původní brzdné dráhy."
+        }
+      ],
+      "correctId": "28316",
+      "revision": "94eb54f809d2d08556883567bfb35a945faa9bc742899c2bad55029b6f0accec",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP0606218",
+      "category": "safe-driving",
+      "text": "Vozidlo s vysokou plachtovou nástavbou je zvlášť citlivé na boční vítr pokud:",
+      "choices": [
+        {
+          "id": "29278",
+          "text": "Je prázdné."
+        },
+        {
+          "id": "29279",
+          "text": "Je plně naložené."
+        },
+        {
+          "id": "29280",
+          "text": "Převáží sypký náklad."
+        }
+      ],
+      "correctId": "29278",
+      "revision": "d23b0c40daf1dbe2328564a528ff55ee10f8a33aef9d700594478687718aca4a",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP0606236",
+      "category": "safe-driving",
+      "text": "Při rychlosti 100 km/h je délka brzdné dráhy Vašeho vozidla oproti brzdné dráze při rychlosti 50 km/h:",
+      "choices": [
+        {
+          "id": "29670",
+          "text": "Přibližně čtyřikrát delší."
+        },
+        {
+          "id": "29671",
+          "text": "Přibližně třikrát delší."
+        },
+        {
+          "id": "29672",
+          "text": "Přibližně dvakrát delší."
+        }
+      ],
+      "correctId": "29670",
+      "revision": "073c3c9b00b14652e90e8a309e257102611e17f3c3dd5403e5db81ebc8af29e3",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP0606237",
+      "category": "safe-driving",
+      "text": "Častou příčinou vzniku dopravních nehod při jízdě na dálnici je:",
+      "choices": [
+        {
+          "id": "29676",
+          "text": "Jízda s nedostatečnou vzdáleností mezi vozidly jedoucími za sebou."
+        },
+        {
+          "id": "29677",
+          "text": "Pomalá jízda nákladních vozidel."
+        },
+        {
+          "id": "29678",
+          "text": "Jízda v pravém jízdním pruhu."
+        }
+      ],
+      "correctId": "29676",
+      "revision": "ee1add7c6085aee12211ad3bbcc991cfbed20d4c507f160fc128f384e54d2e36",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=4"
+    },
+    {
+      "id": "RP0606258",
+      "category": "safe-driving",
+      "text": "Může řidič číst za jízdy z mapy?",
+      "choices": [
+        {
+          "id": "30434",
+          "text": "Ne, zvyšuje se tím riziko dopravní nehody. Řidič se musí věnovat řízení vozidla."
+        },
+        {
+          "id": "30435",
+          "text": "Ano, ale pouze při rychlosti nižší než je 50 km/h."
+        },
+        {
+          "id": "30436",
+          "text": "Ano, s výjimkou jízdy na dálnici."
+        }
+      ],
+      "correctId": "30434",
+      "revision": "3f977aae401fd0dcffbd236821678c63216bf5f15696017e06016c5e45a2ca74",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0606274",
+      "category": "safe-driving",
+      "text": "Přilnavost pneumatik snižuje:",
+      "choices": [
+        {
+          "id": "30202",
+          "text": "Silný déšť a vysoká vrstva vody na vozovce."
+        },
+        {
+          "id": "30203",
+          "text": "Velká hmotnost nákladu na vozidle."
+        },
+        {
+          "id": "30204",
+          "text": "Malá hmotnost nákladu na vozidle."
+        }
+      ],
+      "correctId": "30202",
+      "revision": "1134ad496d849992c09a38de9c4abbd8001b48788b6e566a26bbd8753240b0c0",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0606275",
+      "category": "safe-driving",
+      "text": "Sníh, náledí nebo rozbředlý sníh na vozovce vyžadují:",
+      "choices": [
+        {
+          "id": "30205",
+          "text": "Jízdu se zvýšenou opatrností, přizpůsobenou stavu vozovky."
+        },
+        {
+          "id": "30206",
+          "text": "Brzdění s použitím parkovací brzdy."
+        },
+        {
+          "id": "30207",
+          "text": "Zatížení vozidla na hodnotu celkové hmotnosti uvedené v technickém průkazu vozidla."
+        }
+      ],
+      "correctId": "30205",
+      "revision": "04fdb6fa2fb61c88abaae29a4bcb764cce4f1ba18bcd04f21ffb8aef0bce08c9",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0606276",
+      "category": "safe-driving",
+      "text": "Vzduchový vír nebo náraz vzniklý při předjíždění:",
+      "choices": [
+        {
+          "id": "30208",
+          "text": "Je nebezpečím pro stabilitu předjížděných vozidel, zejména jednostopých."
+        },
+        {
+          "id": "30209",
+          "text": "Nemá vliv na předjížděná vozidla."
+        },
+        {
+          "id": "30210",
+          "text": "Je nebezpečný pouze pro jednostopá vozidla."
+        }
+      ],
+      "correctId": "30208",
+      "revision": "c49bee8e0471cdeed5bfae1e6424dd020a1b301f92c032b48dce5c3e2927122b",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0606277",
+      "category": "safe-driving",
+      "text": "Před vjetím na krajnici:",
+      "choices": [
+        {
+          "id": "30211",
+          "text": "Je nutné se přesvědčit, že krajnice je dostatečně pevná a nedojde k jejímu utržení."
+        },
+        {
+          "id": "30212",
+          "text": "Stačí snížit rychlost jízdy."
+        },
+        {
+          "id": "30213",
+          "text": "Není nutné se přesvědčit, že krajnice je dostatečně pevná, neboť je součástí pozemní komunikace."
+        }
+      ],
+      "correctId": "30211",
+      "revision": "a78c612861c3d0152b91450ed0ae8798d986411a1676f5f9cd6e5e0db4bf8dd9",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP0606293",
+      "category": "safe-driving",
+      "text": "Těhotné ženy:",
+      "choices": [
+        {
+          "id": "29784",
+          "text": "Nesmí nikdy používat bezpečnostní pásy."
+        },
+        {
+          "id": "29785",
+          "text": "Musí používat bezpečnostní pásy."
+        },
+        {
+          "id": "29786",
+          "text": "Nemusí používat bezpečnostní pásy, pokud je vozidlo vybaveno airbagem."
+        }
+      ],
+      "correctId": "29785",
+      "revision": "cd3d75a430520bf40ce11546e196b989c81ec76aab3ca91afefbee1ec175e725",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0606323",
+      "category": "safe-driving",
+      "text": "Za jízdy v noci se vám náhle v dálkových světlech objeví lesní zvěř. Jak se zachováte?",
+      "choices": [
+        {
+          "id": "30121",
+          "text": "Okamžitě ztlumíte světla na potkávací a snížíte rychlost jízdy."
+        },
+        {
+          "id": "30122",
+          "text": "Vypnete světla vozidla a pokračujete sníženou rychlostí v jízdě."
+        },
+        {
+          "id": "30123",
+          "text": "Pokračujete v jízdě stejným způsobem s dálkovými světly."
+        }
+      ],
+      "correctId": "30121",
+      "revision": "a2f9ead9c897211854849e3a3fd27f4b12f6f438c1fc468bba179ed452654dbc",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0606324",
+      "category": "safe-driving",
+      "text": "Častou příčinou těžkých nehod na dálnici při předjíždění je:",
+      "choices": [
+        {
+          "id": "30127",
+          "text": "Nedostatečné sledování provozu za vozidlem."
+        },
+        {
+          "id": "30128",
+          "text": "Pomalá jízda."
+        },
+        {
+          "id": "30129",
+          "text": "Jízda s bezpečnou vzdáleností mezi vozidly."
+        }
+      ],
+      "correctId": "30127",
+      "revision": "c82c0daccdcc39e331ce26e82777b4392aef12cb1e3cbbd110f2b6b3c8c1bb9c",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP0606325",
+      "category": "safe-driving",
+      "text": "Ve výhledu z motorového vozidla vidíte skupinu dětí na chodníku. Jak se zachováte?",
+      "choices": [
+        {
+          "id": "30133",
+          "text": "S ohledem na možné vběhnutí dětí do vozovky snížíte rychlost jízdy a zvýšíte pozornost."
+        },
+        {
+          "id": "30134",
+          "text": "Protože jsou děti na chodníku, nemáte důvod ke zvýšení opatrnosti ani ke změně způsobu jízdy."
+        },
+        {
+          "id": "30135",
+          "text": "Použijete zvukové výstražné znamení a přejedete k levému okraji jízdního pruhu."
+        }
+      ],
+      "correctId": "30133",
+      "revision": "242bd865a52ad945545e4eb12253790984ca7b79c9a622e5cd8171d091e4325a",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP0606326",
+      "category": "safe-driving",
+      "text": "Při zvyšování rychlosti jízdy se zorné pole řidiče:",
+      "choices": [
+        {
+          "id": "30139",
+          "text": "Nemění."
+        },
+        {
+          "id": "30140",
+          "text": "Zužuje."
+        },
+        {
+          "id": "30141",
+          "text": "Rozšiřuje."
+        }
+      ],
+      "correctId": "30140",
+      "revision": "07805e2db64e2e4c659a0414064e6de4aa97072ab886a02342cdedf0c27749c3",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP0606327",
+      "category": "safe-driving",
+      "text": "Při začínajícím drobném dešti se snížení přilnavosti pneumatik nejvýrazněji projeví na vozovce:",
+      "choices": [
+        {
+          "id": "30145",
+          "text": "Dlážděné."
+        },
+        {
+          "id": "30146",
+          "text": "S asfaltovým povrchem."
+        },
+        {
+          "id": "30147",
+          "text": "S betonovým povrchem."
+        }
+      ],
+      "correctId": "30145",
+      "revision": "227a7ea315ee35100c9029c124cb80a3bd0289106ffd0d3544e8ccddd890a03d",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP0606329",
+      "category": "safe-driving",
+      "text": "Při jízdě vozidla po krajnici:",
+      "choices": [
+        {
+          "id": "30157",
+          "text": "Je nutno dbát zvýšené opatrnosti, vzhledem k možnosti porušení její nezpevněné části a převrácení vozidla."
+        },
+        {
+          "id": "30158",
+          "text": "Není nutno dbát zvýšené opatrnosti."
+        },
+        {
+          "id": "30159",
+          "text": "Musí být uvedeno v činnost výstražné světelné zařízení."
+        }
+      ],
+      "correctId": "30157",
+      "revision": "2559ea0c549f46199397aba22b26eefe06a4aafa92359185d69e05e68ffa2c62",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP0606330",
+      "category": "safe-driving",
+      "text": "Řidič jedoucí před Vámi dává výstražné světelné znamení. Jak se zachováte?",
+      "choices": [
+        {
+          "id": "30163",
+          "text": "Zajedete co nejblíže k pravému okraji vozovky a zastavíte."
+        },
+        {
+          "id": "30164",
+          "text": "Pokračujete v jízdě za nezměněných podmínek."
+        },
+        {
+          "id": "30165",
+          "text": "Snížíte rychlost jízdy a použijete také světelné výstražné znamení."
+        }
+      ],
+      "correctId": "30165",
+      "revision": "8355e3bf20e96fe767399bcaf11ae07e95b4746affbef67f4c6918da23e1d298",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP0606331",
+      "category": "safe-driving",
+      "text": "Zvukové výstražné znamení smí řidič ve vztahu k životnímu prostředí použít:",
+      "choices": [
+        {
+          "id": "30169",
+          "text": "Pouze v případech stanovených zákonem."
+        },
+        {
+          "id": "30170",
+          "text": "Kdykoliv to uzná za vhodné."
+        },
+        {
+          "id": "30171",
+          "text": "Tam kde je to povoleno dopravní značkou."
+        }
+      ],
+      "correctId": "30169",
+      "revision": "eb0ab27e73c79c5e24db4523a8374c0150d89a87c2a23a945eb5142ee5f5508c",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0606363",
+      "category": "safe-driving",
+      "text": "Jedete za pomalu jedoucím vozidlem autoškoly. Jak se zachováte?",
+      "choices": [
+        {
+          "id": "31224",
+          "text": "Krátkým přerušovaným rozsvícením dálkových světel jej upozorníte, že omezuje plynulost silničního provozu."
+        },
+        {
+          "id": "31225",
+          "text": "V klidu a trpělivě pojedete za ním a případně jej na vhodném místě předjedete."
+        },
+        {
+          "id": "31226",
+          "text": "Použijete zvukové výstražné znamení a zvýšenou rychlostí jej předjedete."
+        }
+      ],
+      "correctId": "31225",
+      "revision": "d9952172886323212e485e288ad13edde5408bcfb5c6794368a739d3d1b791fd",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP0606386",
+      "category": "safe-driving",
+      "text": "Častou příčinou těžkých nehod na dálnici je:",
+      "choices": [
+        {
+          "id": "30690",
+          "text": "Únava pramenící z nedostatečného odpočinku a následný mikrospánek řidiče."
+        },
+        {
+          "id": "30691",
+          "text": "Pomalá jízda."
+        },
+        {
+          "id": "30692",
+          "text": "Jízda v jízdním pruhu pro pomalá vozidla."
+        }
+      ],
+      "correctId": "30690",
+      "revision": "dd0969e0aa34e172cb255b9957f17d20a98b8df08b826a36f1de0919074c34dc",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP0606392",
+      "category": "safe-driving",
+      "text": "Řidič vozidla jedoucího před vámi zřejmě zapomněl vypnout znamení o změně směru jízdy vlevo. Jak se zachováte?",
+      "choices": [
+        {
+          "id": "30999",
+          "text": "Upozorníte jej zvukovým výstražným znamením."
+        },
+        {
+          "id": "31000",
+          "text": "Nebudete takové vozidlo předjíždět."
+        },
+        {
+          "id": "31001",
+          "text": "Upozorníte jej světelným výstražným znamením."
+        }
+      ],
+      "correctId": "31000",
+      "revision": "1bf9358d316b8212383c20f8bf9579a21b691225ba94b17a1b7a4d26ad78cf75",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP0606399",
+      "category": "safe-driving",
+      "text": "Jedete za autobusem, který zastavuje v zastávce při pravém okraji vozovky. Jak se zachováte?",
+      "choices": [
+        {
+          "id": "31044",
+          "text": "Předjedete jej zvýšenou rychlostí dříve než zastaví, abyste nemusel(a) zohledňovat vystupující cestující."
+        },
+        {
+          "id": "31045",
+          "text": "Zastavíte těsně za ním."
+        },
+        {
+          "id": "31046",
+          "text": "Objedete jej zleva sníženou rychlostí; berete v úvahu možnost zvýšeného pohybu chodců."
+        }
+      ],
+      "correctId": "31046",
+      "revision": "d31c692edb5c8a35ac0535e5436f5b98d69ffe00ca61298d3af941a944d44170",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP0606412",
+      "category": "safe-driving",
+      "text": "Jedete za hustého deště za nákladním vozidlem, které intenzivně znečišťuje Vaše přední okno. Jak se zachováte?",
+      "choices": [
+        {
+          "id": "31209",
+          "text": "Pojedete co nejtěsněji za ním."
+        },
+        {
+          "id": "31210",
+          "text": "Zvýšíte rozestup mezi vozidly."
+        },
+        {
+          "id": "31211",
+          "text": "Okamžitě zahájíte předjíždění."
+        }
+      ],
+      "correctId": "31210",
+      "revision": "aad06397e7fba14d198b78d8448040906858e6a150bef355990358d2d4fd1fbf",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=4"
+    },
+    {
+      "id": "RP0606413",
+      "category": "safe-driving",
+      "text": "Projíždíte podél pastviny s pasoucím se dobytkem. Měl(a) byste:",
+      "choices": [
+        {
+          "id": "31215",
+          "text": "Předpokládat možnost vběhnutí zvířete do vozovky."
+        },
+        {
+          "id": "31216",
+          "text": "Použít zvukové výstražné znamení."
+        },
+        {
+          "id": "31217",
+          "text": "Zvýšit rychlost jízdy."
+        }
+      ],
+      "correctId": "31215",
+      "revision": "a40d69becb11f7c5bad247aaae756d428fc2d499942b72528b68bf6da8d17687",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP0606414",
+      "category": "safe-driving",
+      "text": "Předjíždíte jezdce na koni. Před zahájením předjíždění:",
+      "choices": [
+        {
+          "id": "31221",
+          "text": "Zvýšíte rychlost jízdy a použijete světelné výstražné znamení; znamení o změně směru jízdy nepoužijete."
+        },
+        {
+          "id": "31222",
+          "text": "Snížíte rychlost jízdy a použijete zvukové výstražné znamení."
+        },
+        {
+          "id": "31223",
+          "text": "Vezmete v úvahu možnost úleku zvířete a jeho vběhnutí do Vaší jízdní dráhy."
+        }
+      ],
+      "correctId": "31223",
+      "revision": "a3fa5f7cb43916810d11456c57b0e9d36694c4f7468d1b9cb4370edc829b9af3",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0606423",
+      "category": "safe-driving",
+      "text": "Řidič vozidla, které je vybaveno zvláštním výstražným světlem oranžové barvy, smí tohoto světla užívat:",
+      "choices": [
+        {
+          "id": "31311",
+          "text": "Pouze za snížené viditelnosti, například za deště, tmy nebo sněžení, byla-li by jeho jízdou ohrožena bezpečnost."
+        },
+        {
+          "id": "31312",
+          "text": "Vždy, i když není ohrožena bezpečnost provozu na pozemních komunikacích nebo jeho pracovní činnost."
+        },
+        {
+          "id": "31313",
+          "text": "Pokud by jeho jízdou nebo pracovní činností mohla být ohrožena bezpečnost provozu na pozemních komunikacích."
+        }
+      ],
+      "correctId": "31313",
+      "revision": "13a521905ecbb6c9b8d73d245ae8f8452f2588a8b2ae3d46a8032eca9a0f5552",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP0606451",
+      "category": "safe-driving",
+      "text": "Co může vést ke smyku vozidla při průjezdu zatáčkami?",
+      "choices": [
+        {
+          "id": "31203",
+          "text": "Jízda při středové dělicí čáře."
+        },
+        {
+          "id": "31204",
+          "text": "Nízký tlak v pneumatikách."
+        },
+        {
+          "id": "31205",
+          "text": "Nedostatečná rychlost jízdy."
+        }
+      ],
+      "correctId": "31204",
+      "revision": "892bdd03f42128c271d375178ee303faf1809ad678c7e893be34606a3ddaa943",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0808002",
+      "category": "safe-driving",
+      "text": "Chodec na přechodu pro chodce signalizuje úmysl přejít vozovku mávnutím bílou slepeckou holí ve směru přecházení. Jak se zachováte?",
+      "choices": [
+        {
+          "id": "33670",
+          "text": "Snížím rychlost jízdy nebo zastavím vozidlo před přechodem pro chodce a umožním chodci nerušené a bezpečné přejití vozovky."
+        },
+        {
+          "id": "33671",
+          "text": "Budu pokračovat v jízdě, protože nevidomý člověk  bez doprovodu nesmí přecházet vozovku."
+        },
+        {
+          "id": "33672",
+          "text": "Zvukovým výstražným znamením dám najevo, že nemůže přecházet přes vozovku a budu pokračovat v jízdě."
+        }
+      ],
+      "correctId": "33670",
+      "revision": "4471d151b768bd599191b19c5abf242d3d5d94b30eaf291616e974cb82632235",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0812012",
+      "category": "safe-driving",
+      "text": "Smyk vozidla při průjezdu zatáčkou může způsobit?",
+      "choices": [
+        {
+          "id": "3422411",
+          "text": "Malá hmotnost vozidla."
+        },
+        {
+          "id": "3422412",
+          "text": "Vadný tlumič pérování vozidla."
+        },
+        {
+          "id": "3422413",
+          "text": "Snížená viditelnost."
+        }
+      ],
+      "correctId": "3422412",
+      "revision": "60615b9d88a8539a7d2f4009b7298a519722c82ad31ba02fdf0fa03f86034380",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP0812013",
+      "category": "safe-driving",
+      "text": "Musíte být opatrní, chcete-li použít k jízdě vozidlo, se kterým jedete poprvé?",
+      "choices": [
+        {
+          "id": "3422408",
+          "text": "Ano. Ovládací prvky a rozměry vozidla mohou být pro Vás nezvyklé."
+        },
+        {
+          "id": "3422409",
+          "text": "Ano. Pouze pokud je vozidlo na jiný typ paliva."
+        },
+        {
+          "id": "3422410",
+          "text": "Ne. Každé vozidlo se ovládá stejně."
+        }
+      ],
+      "correctId": "3422408",
+      "revision": "fc140f2cfbecf3b526bc2d2fa7f074f101043ed290c520e35385e3b76f5ebc59",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP0812014",
+      "category": "safe-driving",
+      "text": "Je zapotřebí být opatrný, pokud řídíte poprvé vozidlo,které neznáte?",
+      "choices": [
+        {
+          "id": "3422405",
+          "text": "Ano. Nevíte jak vozidlo reaguje např. při brzdění."
+        },
+        {
+          "id": "3422406",
+          "text": "Ano. Pouze pokud je vozidlo je na jiný typ paliva."
+        },
+        {
+          "id": "3422407",
+          "text": "Ne. Každé vozidlo se ovládá stejně."
+        }
+      ],
+      "correctId": "3422405",
+      "revision": "dceff212d9845aa8f3f71faaa39804529253ffd250b42c5d4b6efb13e937b7c1",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP1006007",
+      "category": "safe-driving",
+      "text": "Snížit spotřebu paliva vozidla lze:",
+      "choices": [
+        {
+          "id": "3423129",
+          "text": "dodržováním tlaku vzduchu v pneumatikách, který je předepsaný výrobcem."
+        },
+        {
+          "id": "3423130",
+          "text": "použitím dražšího paliva."
+        },
+        {
+          "id": "3423131",
+          "text": "nepoužíváním nejvyššího převodového stupně."
+        }
+      ],
+      "correctId": "3423129",
+      "revision": "250bc87bb12aac281427b40899c3c07eb7ed2f50fc4d638c1e0a6ae79109f8fd",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP1006011",
+      "category": "safe-driving",
+      "text": "Za protiprávní jednání při přepravě nebezpečného nákladu se považuje:",
+      "choices": [
+        {
+          "id": "3422892",
+          "text": "pokud zboží není povoleno k přepravě."
+        },
+        {
+          "id": "3422893",
+          "text": "pokud je  k přepravě použito vozidlo výroby starší než jsou dva roky."
+        },
+        {
+          "id": "3422894",
+          "text": "pokud náklad není označen voděodolnou barvou s přesným chemickým složením."
+        }
+      ],
+      "correctId": "3422892",
+      "revision": "2a13a9ad9d47f33b9845cebb1856f4cf57fc219bd36980becb920c42ec02e2cd",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP1104008",
+      "category": "safe-driving",
+      "text": "Protiblokovací brzdový systém (ABS):",
+      "choices": [
+        {
+          "id": "3425823",
+          "text": "vždy zkracuje brzdnou dráhu vozidla."
+        },
+        {
+          "id": "3425824",
+          "text": "zajišťuje ovladatelnost vozidla při brzdění."
+        },
+        {
+          "id": "3425825",
+          "text": "nemění brzdnou dráhu, zvyšuje pouze ovladatelnost vozidla při brzdění."
+        }
+      ],
+      "correctId": "3425824",
+      "revision": "5052756bcb86e220d234fbdfac75ead998c89f9b4d529f82eeeca65a128246c6",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP1401134",
+      "category": "safe-driving",
+      "text": "Je silný dešť důvodem ke snížení rychlosti jízdy?",
+      "choices": [
+        {
+          "id": "31483",
+          "text": "Ano, může dojít ke ztrátě přilnavosti pneumatik a prodlužuje se i brzdná dráha."
+        },
+        {
+          "id": "31484",
+          "text": "Ne, pokud mají pneumatiky alespoň minimální stanovenou hloubku dezénu."
+        },
+        {
+          "id": "31485",
+          "text": "Ano, ale jen u vozidel, která nejsou vybavena protiblokovacím systémem brzd (ABS)."
+        }
+      ],
+      "correctId": "31483",
+      "revision": "52a0cade92cc8950e9982fc9f3f9c2ca4f02c1269d18c482ba6a5d2807df1b41",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP1401151",
+      "category": "safe-driving",
+      "text": "Při prudkém sešlápnutí brzdového pedálu vozidla bez protiblokovacího systému brzd (ABS) na náledí dojde:",
+      "choices": [
+        {
+          "id": "29682",
+          "text": "K zablokování kol vozidla a vozidlo se stává neřiditelným."
+        },
+        {
+          "id": "29683",
+          "text": "K maximálnímu brzdnému účinku, při němž vozidlo zastaví s nejkratší brzdnou dráhou."
+        },
+        {
+          "id": "29684",
+          "text": "K zablokování kol zadní nápravy vozidla, při němž vozidlo zůstává řiditelným."
+        }
+      ],
+      "correctId": "29682",
+      "revision": "35eda0967a7420ce0c568b8ca16bfb26f1ba437e8774a9cef1fba50f7a283fe6",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP2403001",
+      "category": "safe-driving",
+      "text": "Co se rozumí pod pojmem \"defenzivní jízda\"?",
+      "choices": [
+        {
+          "id": "3430013",
+          "text": "Takový způsob jízdy, kdy se snažíme splynout se silničním provozem, k ostatním účastníkům silničního provozu se chováme ohleduplně,ukázněně a předvídáme i jejich možné chyby."
+        },
+        {
+          "id": "3430014",
+          "text": "Takový způsob jízdy, ve kterém jde hlavně o to, abychom byli všude co nejrychleji a udělali co nejméně chyb."
+        },
+        {
+          "id": "3430015",
+          "text": "Takový způsob jízdy, ve kterém soutěžíme s ostatními účastníky provozu o to, kdo je lepší řidič."
+        }
+      ],
+      "correctId": "3430013",
+      "revision": "e2f3feb399bb961a2b558912551822d04affd21044a76803fd2d1bff9163c79e",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    }
+  ]
+}
