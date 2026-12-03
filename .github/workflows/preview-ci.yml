@@ -1,0 +1,25 @@
+name: Preview build
+on:
+  push:
+    branches: [preview]
+  pull_request:
+    branches: [preview]
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: Build and verify the practice app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node --check web/assets/app.mjs
+      - run: node --test tests/model.test.mjs
+      - run: node scripts/build.mjs
+      - run: python3 -m venv .venv
+      - run: .venv/bin/python -m pip install playwright==1.60.0
+      - run: .venv/bin/python -m playwright install --with-deps chromium
+      - run: .venv/bin/python tests/browser_smoke.py
