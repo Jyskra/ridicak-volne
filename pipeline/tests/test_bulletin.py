@@ -74,8 +74,8 @@ class BulletinTests(unittest.TestCase):
     def parse(self, body):
         return parse_page(page(body), 54, page_url(54, 1, 1)).questions[0]
 
-    def test_discovers_current_release_from_labeled_link(self):
-        release = discover_release(CURRENT)
+    def test_discovers_current_release_with_different_button_text(self):
+        release = discover_release(CURRENT.replace("Zobrazit kompletn� v�stn�k", "PDF"))
         self.assertEqual(release.date, "2026-10-08")
         self.assertTrue(release.pdf_url.endswith("20261008_195641.pdf"))
 
@@ -118,6 +118,10 @@ class BulletinTests(unittest.TestCase):
         url = SOURCE + RAW_MEDIA
         entry = self.parse(question(prompt=f'<img src="{url}">'))
         self.assertEqual(entry["media"][0]["url"], url)
+
+    def test_preserves_paragraph_and_line_boundaries(self):
+        entry = self.parse(question(prompt="<p>Prvn� v�ta.</p><p>Druh�.<br>T�et�.</p>"))
+        self.assertEqual(entry["text"], "Prvn� v�ta.\nDruh�.\nT�et�.")
 
     def test_rejects_invalid_correctness_or_changed_markup(self):
         options = [
@@ -168,6 +172,27 @@ class BulletinTests(unittest.TestCase):
         pages[page_url(58, 1, 10)] = page(question("RP0000008"), size=10)
         with self.assertRaisesRegex(SourceError, "lists disagree"):
             acquire_candidate(MemorySource(pages), size=10)
+
+    def test_release_changes_during_acquisition_are_rejected(self):
+        items = [question(f"RP000000{i}") for i in range(1, 8)]
+        pages = {
+            SOURCE + "/ro/Bulletin": CURRENT,
+            page_url(99, 1, 10): page("".join(items), size=10),
+            **{page_url(category, 1, 10): page(item, size=10)
+               for category, item in zip(range(52, 59), items)},
+        }
+
+        class ChangingSource(MemorySource):
+            def get(self, url, *, content_types, max_bytes):
+                result = super().get(url, content_types=content_types, max_bytes=max_bytes)
+                if url == SOURCE + "/ro/Bulletin":
+                    self.pages[url] = CURRENT.replace("08.10.2026", "09.10.2026").replace(
+                        "20261008", "20261009"
+                    )
+                return result
+
+        with self.assertRaisesRegex(SourceError, "changed during acquisition"):
+            acquire_candidate(ChangingSource(pages), size=10)
 
     def test_rejects_invalid_category(self):
         with self.assertRaisesRegex(SourceError, "Unknown bulletin category"):

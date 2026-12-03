@@ -148,10 +148,19 @@ def audit_candidate(candidate: object, pdf_text: str) -> dict[str, object]:
 def audit_files(candidate_path: Path, pdf_path: Path) -> dict[str, object]:
     candidate_bytes = candidate_path.read_bytes()
     pdf_bytes = pdf_path.read_bytes()
-    report = audit_candidate(json.loads(candidate_bytes), extract_pdf_text(pdf_bytes))
+    candidate = json.loads(candidate_bytes)
+    pdf_checksum = hashlib.sha256(pdf_bytes).hexdigest()
+    pdf_evidence = candidate.get("pdf_evidence") if isinstance(candidate, dict) else None
+    if pdf_evidence is not None and (
+        not isinstance(pdf_evidence, dict)
+        or pdf_evidence.get("sha256") != pdf_checksum
+        or pdf_evidence.get("url") != candidate.get("release_pdf")
+    ):
+        raise ValueError("The PDF bytes do not match the candidate's recorded source evidence.")
+    report = audit_candidate(candidate, extract_pdf_text(pdf_bytes))
     report["evidence"] = {
         "candidate_sha256": hashlib.sha256(candidate_bytes).hexdigest(),
-        "pdf_sha256": hashlib.sha256(pdf_bytes).hexdigest(),
+        "pdf_sha256": pdf_checksum,
         "extraction_command": list(PDF_TO_TEXT),
     }
     return report

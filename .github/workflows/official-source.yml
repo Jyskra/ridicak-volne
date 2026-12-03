@@ -9,6 +9,7 @@ on:
         type: boolean
         default: false
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
     paths:
       - ".github/workflows/official-source.yml"
       - "pipeline/sources/**"
@@ -47,11 +48,10 @@ jobs:
             printf '%s\n' "$result"
           done
       - name: Audit the candidate privately within the runner
-        if: github.event_name == 'workflow_dispatch' && inputs.audit
+        if: (github.event_name == 'workflow_dispatch' && inputs.audit) || (github.event_name == 'pull_request' && github.event.label.name == 'data-audit')
         run: |
           set -euo pipefail
-          .venv/bin/python -m pipeline acquire
-          .venv/bin/python -m pipeline pdf
+          .venv/bin/python -m pipeline acquire --with-pdf
           if ! command -v pdftotext >/dev/null; then
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends poppler-utils

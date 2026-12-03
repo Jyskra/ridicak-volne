@@ -10,10 +10,9 @@ Use conservative whitespace normalization for comparison only. Retain the origin
 
     python -m pipeline discover
     python -m pipeline sample
-    python -m pipeline acquire
-    python -m pipeline pdf
+    python -m pipeline acquire --with-pdf
 
-The sample reads a single known official category page. The full import walks category lists 52-58 and the all-question list, validates the requested pagination and compares their ID sets and content. Both views come from one online system. The response cache stores bytes, hashes and retrieval metadata under `.work/evidence`. A successful candidate is an all-groups online snapshot with unknown group applicability. It cannot be activated.
+The sample reads a single known official category page. The full import walks category lists 52-58 and the all-question list, validates pagination and compares their ID sets and content. Both views come from one online system. It checks the identified release before and after the crawl. The `--with-pdf` option downloads that candidate's exact PDF and records its hash. The response cache stores bytes, hashes and retrieval metadata under `.work/evidence`. A successful candidate is an all-groups online snapshot with unknown group applicability. It cannot be activated.
 
 To compare the candidate's ID set with a separately retrieved bulletin PDF, install Poppler's `pdftotext` and run the independent extractor.
 

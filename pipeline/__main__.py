@@ -82,6 +82,10 @@ def acquire_candidate(source: OfficialSource, size: int = PAGE_SIZE) -> dict:
         if comparison_content(question) != comparison_content(all_questions[question_id]):
             raise SourceError(f"Content differs between bulletin listings for {question_id}")
 
+    final_home = html(source, BULLETIN)
+    if discover_release(final_home.text()) != release:
+        raise SourceError("The published bulletin changed during acquisition")
+
     online = [categories[question_id] for question_id in sorted(categories)]
     report = {
         "schema_version": 1,
@@ -89,6 +93,7 @@ def acquire_candidate(source: OfficialSource, size: int = PAGE_SIZE) -> dict:
         "release_pdf": release.pdf_url,
         "status": "unapproved-candidate",
         "source": home.evidence(),
+        "source_end": final_home.evidence(),
         "pages": page_evidence,
         "bulletin_question_ids": sorted(all_questions),
         "category_counts": category_counts,
@@ -110,26 +115,37 @@ def main() -> int:
     parser.add_argument("command", choices=["discover", "sample", "acquire", "pdf"])
     parser.add_argument("--work-dir", type=Path, default=Path(".work"))
     parser.add_argument("--offline", action="store_true", help="Use cached response bodies only")
+    parser.add_argument("--with-pdf", action="store_true", help="Download the candidate's exact PDF")
     args = parser.parse_args()
+    if args.with_pdf and args.command != "acquire":
+        parser.error("--with-pdf requires acquire")
     source = OfficialSource(args.work_dir / "evidence", offline=args.offline)
     try:
         if args.command == "acquire":
             candidate = acquire_candidate(source)
+            if args.with_pdf:
+                pdf_url = candidate["release_pdf"]
+                pdf = source.get(pdf_url, content_types={"application/pdf"}, max_bytes=PDF_LIMIT)
+                candidate["pdf_evidence"] = pdf.evidence()
+                path = args.work_dir / f"bulletin-{candidate['release']}.pdf"
+                write_atomic(path, pdf.body)
             out = args.work_dir / f"candidate-{candidate['release']}.json"
             write_atomic(out, (json.dumps(candidate, ensure_ascii=False, indent=2) + "\n").encode())
             print(f"Wrote {len(candidate['questions'])} unapproved questions to {out}")
+            return 0
+
+        if args.command == "sample":
+            url = page_url(54, 2, 5)
+            page = parse_page(html(source, url).text(), 54, url)
+            if (page.number, page.size) != (2, 5):
+                raise SourceError("Live sample did not return the requested page")
+            print(f"Parsed {len(page.questions)} question records on page {page.number} of {page.total}.")
             return 0
 
         snapshot = html(source, BULLETIN)
         release = discover_release(snapshot.text())
         if args.command == "discover":
             print(json.dumps({"release": release.date, "pdf": release.pdf_url}))
-        elif args.command == "sample":
-            url = page_url(54, 2, 5)
-            page = parse_page(html(source, url).text(), 54, url)
-            if (page.number, page.size) != (2, 5):
-                raise SourceError("Live sample did not return the requested page")
-            print(f"Parsed {len(page.questions)} question records on page {page.number} of {page.total}.")
         else:
             pdf = source.get(release.pdf_url, content_types={"application/pdf"}, max_bytes=PDF_LIMIT)
             out = args.work_dir / f"bulletin-{release.date}.pdf"

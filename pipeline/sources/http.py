@@ -6,6 +6,7 @@ from hashlib import sha256
 from http.client import IncompleteRead
 import json
 from pathlib import Path
+import re
 import tempfile
 from time import monotonic, sleep
 from urllib.error import HTTPError, URLError
@@ -84,21 +85,29 @@ class OfficialSource:
         self.opener = build_opener(RejectRedirects())
         self.last_request = float("-inf")
 
-    def _cached(self, path: Path, url: str) -> Snapshot | None:
+    def _cached(
+        self, path: Path, url: str, content_types: set[str], max_bytes: int
+    ) -> Snapshot | None:
         if not path.exists():
             return None
         meta = json.loads(path.read_text(encoding="utf-8"))
-        body = (path.parent / (meta["sha256"] + ".body")).read_bytes()
-        if meta["url"] != url or meta["sha256"] != digest(body):
+        if not isinstance(meta, dict) or meta.get("url") != url:
+            raise SourceError(f"Corrupted cache entry for {url}")
+        checksum = meta.get("sha256")
+        if not isinstance(checksum, str) or not re.fullmatch(r"[a-f0-9]{64}", checksum):
+            raise SourceError(f"Corrupted cache entry for {url}")
+        if meta.get("content_type") not in content_types:
+            raise SourceError(f"Cached response outside requested type at {url}")
+        with (path.parent / (checksum + ".body")).open("rb") as handle:
+            body = handle.read(max_bytes + 1)
+        if not body or len(body) > max_bytes or checksum != digest(body):
             raise SourceError(f"Corrupted cache entry for {url}")
         return Snapshot(body=body, **meta)
 
     def get(self, url: str, *, content_types: set[str], max_bytes: int) -> Snapshot:
         official_url(url)
         path = self.cache / (digest(url.encode()) + ".json")
-        cached = self._cached(path, url)
-        if cached and (cached.content_type not in content_types or len(cached.body) > max_bytes):
-            raise SourceError(f"Cached response outside requested limits at {url}")
+        cached = self._cached(path, url, content_types, max_bytes)
         if self.offline:
             if not cached:
                 raise SourceError(f"No cached evidence for {url}")

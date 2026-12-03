@@ -53,21 +53,19 @@ def present(value, field: str) -> str:
 
 
 def text_content(tag: Tag) -> str:
+    if tag.select_one("script, style, template, [hidden]"):
+        raise SourceError("Unexpected hidden content inside a source text field")
     for br in tag.select("br"):
         br.replace_with("\n")
+    for block in tag.select("p, li"):
+        block.insert_after("\n")
     return tag.get_text().strip()
 
 
 def discover_release(html: str) -> Release:
     soup = BeautifulSoup(html, "html.parser")
-    release_section = soup.select_one(".form-inputs")
-    links = []
-    for link in soup.select("a[href]"):
-        labels = [link.get("title"), link.get("aria-label"), link.get_text(strip=True)]
-        labels.extend(image.get("alt") for image in link.select("img"))
-        labels.extend(button.get("value") for button in link.select("input[type=button]"))
-        if "Zobrazit kompletn� v�stn�k" in labels:
-            links.append(link)
+    sections = soup.select(".form-inputs")
+    links = soup.select(".form-inputs > a[href]")
     if not links:
         pdf_links = sum(
             bool(PDF_PATH.fullmatch(str(link["href"]).replace("\\", "/")))
@@ -76,7 +74,7 @@ def discover_release(html: str) -> Release:
         challenge = bool(re.search(r"captcha|access denied|request rejected|support id", html, re.I))
         raise SourceError(
             f"No current release link in {len(html)} characters "
-            f"(bulletin section: {release_section is not None}; PDF links: {pdf_links}; "
+            f"(bulletin sections: {len(sections)}; PDF links: {pdf_links}; "
             f"access challenge indicators: {challenge})"
         )
     link = one(links, "current release link")
@@ -86,10 +84,10 @@ def discover_release(html: str) -> Release:
     if path is None:
         raise SourceError(f"Unexpected bulletin file path: {href}")
     date = datetime.strptime(path[1], "%Y%m%d").date()
-    if release_section is not None:
-        release_label = link.find_previous_sibling("span")
-        if release_label is None or text_content(release_label) != date.strftime("%d.%m.%Y"):
-            raise SourceError("The release label and the dated PDF filename disagree")
+    # Older issues are nested under subsequent rows. The current issue has a direct dated label.
+    release_label = one(link.parent.find_all("span", recursive=False), "current release date")
+    if text_content(release_label) != date.strftime("%d.%m.%Y"):
+        raise SourceError("The release label and the dated PDF filename disagree")
     return Release(date.isoformat(), official_url(urljoin(BULLETIN, href)))
 
 
@@ -131,10 +129,14 @@ def question_answer(row: Tag, url: str) -> tuple[dict, bool]:
 
     flag_nodes = row.select("[data-iscorrect]")
     flags = {node.get("data-iscorrect") for node in flag_nodes}
-    if not flags or len(flags) != 1 or not flags <= {"True", "False"}:
+    marker_flag = one(marker.select(".question-mark[data-iscorrect]"), f"option {label} marker")
+    flag = marker_flag.get("data-iscorrect")
+    if flag not in {"True", "False"} or flags != {flag}:
         raise SourceError(f"Missing or conflicting correctness markers for option {label}")
 
     text_nodes = row.select(".answer-text")
+    if any(node.get("data-iscorrect") != flag for node in row.select(".answer-text, .answer-image")):
+        raise SourceError(f"Missing or conflicting answer content marker for option {label}")
     answer_text = text_content(one(text_nodes, "answer text")) if text_nodes else ""
     media = media_urls(row, url)
     if not answer_text and not media:
@@ -143,7 +145,7 @@ def question_answer(row: Tag, url: str) -> tuple[dict, bool]:
         raise SourceError(f"Unexpected media structure for option {label}")
 
     body = {"text": answer_text, "media": media}
-    return {"id": content_hash(body), "label": label, **body}, flags == {"True"}
+    return {"id": content_hash(body), "label": label, **body}, flag == "True"
 
 
 def content_hash(content: dict) -> str:
