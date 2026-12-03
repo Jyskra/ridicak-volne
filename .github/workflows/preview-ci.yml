@@ -11,7 +11,7 @@ permissions:
 jobs:
   web:
     name: Build and verify the practice app
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -21,5 +21,11 @@ jobs:
       - run: node scripts/build.mjs
       - run: python3 -m venv .venv
       - run: .venv/bin/python -m pip install playwright==1.60.0
-      - run: .venv/bin/python -m playwright install --with-deps chromium
-      - run: .venv/bin/python tests/browser_smoke.py
+      - name: Run browser flows in Chrome
+        run: |
+          if chrome=$(command -v google-chrome); then
+            export CHROMIUM_PATH="$chrome"
+          else
+            .venv/bin/python -m playwright install --with-deps chromium
+          fi
+          .venv/bin/python tests/browser_smoke.py
