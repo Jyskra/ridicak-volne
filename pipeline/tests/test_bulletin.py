@@ -1,8 +1,11 @@
+from email.message import Message
 from html import escape
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import MagicMock, patch
+from urllib.error import HTTPError
 
 from pipeline.__main__ import acquire_candidate, read_category
 from pipeline.sources.bulletin import discover_release, page_url, parse_page
@@ -11,8 +14,9 @@ from pipeline.sources.http import OfficialSource, Snapshot, SourceError, digest
 
 SOURCE = "https://etesty.md.gov.cz"
 CURRENT = (
+    '<div class="form-inputs"><div>Aktu�ln� zn�n�</div><span>08.10.2026</span>'
     '<a href="/binary_content_storage/Vestnik\\etesty_za_20261008_195641.pdf">'
-    '<input type="button" value="Zobrazit kompletn� v�stn�k"></a>'
+    '<input type="button" value="Zobrazit kompletn� v�stn�k"></a></div>'
 )
 RAW_MEDIA = "/binary_content_storage/fixture.jpg"
 
@@ -76,7 +80,12 @@ class BulletinTests(unittest.TestCase):
         self.assertTrue(release.pdf_url.endswith("20261008_195641.pdf"))
 
     def test_rejects_missing_ambiguous_or_untrusted_release(self):
-        for body in ("<h1>CAPTCHA</h1>", CURRENT * 2, CURRENT.replace('href="/', 'href="//other/')):
+        for body in (
+            "<h1>CAPTCHA</h1>",
+            CURRENT * 2,
+            CURRENT.replace('href="/', 'href="//other/'),
+            CURRENT.replace("08.10.2026", "09.10.2026"),
+        ):
             with self.subTest(body=body), self.assertRaises(SourceError):
                 discover_release(body)
 
@@ -181,6 +190,37 @@ class BulletinTests(unittest.TestCase):
             path.write_bytes(b"corrupted")
             with self.assertRaisesRegex(SourceError, "Corrupted cache entry"):
                 source.get(url, content_types={"text/html"}, max_bytes=100)
+
+    @patch("pipeline.sources.http.sleep")
+    def test_partial_http_body_is_retried_and_not_cached(self, _sleep):
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.status = 200
+        response.headers = Message()
+        response.headers["Content-Type"] = "text/html"
+        response.headers["Content-Length"] = "30"
+        response.read.return_value = b"short response"
+        url = page_url(54, 1, 1)
+        with TemporaryDirectory() as temporary:
+            cache = Path(temporary)
+            source = OfficialSource(cache)
+            source.opener = MagicMock()
+            source.opener.open.return_value = response
+            with self.assertRaisesRegex(SourceError, "Could not retrieve"):
+                source.get(url, content_types={"text/html"}, max_bytes=100)
+            self.assertEqual(source.opener.open.call_count, 3)
+            self.assertEqual(list(cache.iterdir()), [])
+
+    @patch("pipeline.sources.http.sleep")
+    def test_access_denial_is_not_retried(self, _sleep):
+        url = page_url(54, 1, 1)
+        with TemporaryDirectory() as temporary:
+            source = OfficialSource(Path(temporary))
+            source.opener = MagicMock()
+            source.opener.open.side_effect = HTTPError(url, 403, "Forbidden", Message(), None)
+            with self.assertRaisesRegex(SourceError, "HTTP 403"):
+                source.get(url, content_types={"text/html"}, max_bytes=100)
+            source.opener.open.assert_called_once()
 
 
 if __name__ == "__main__":

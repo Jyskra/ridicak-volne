@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from hashlib import sha256
+from http.client import IncompleteRead
 import json
 from pathlib import Path
 import tempfile
@@ -117,9 +118,16 @@ class OfficialSource:
                     response_type = response.headers.get_content_type()
                     if response.status != 200 or response_type not in content_types:
                         raise SourceError(f"Unexpected HTTP response type {response_type} at {url}")
+                    declared_length = response.headers.get("Content-Length")
+                    if declared_length and (
+                        not declared_length.isdecimal() or int(declared_length) > max_bytes
+                    ):
+                        raise SourceError(f"Invalid declared response length at {url}")
                     body = response.read(max_bytes + 1)
                     if not body or len(body) > max_bytes:
                         raise SourceError(f"Empty or oversized response from {url}")
+                    if declared_length and len(body) != int(declared_length):
+                        raise IncompleteRead(body, max(0, int(declared_length) - len(body)))
                     if response_type == "application/pdf" and not body.startswith(b"%PDF-"):
                         raise SourceError(f"Invalid PDF header at {url}")
                     snapshot = Snapshot(
@@ -153,7 +161,7 @@ class OfficialSource:
                     sleep(max(2 ** attempt, int(retry_after)))
                 else:
                     sleep(2 ** attempt)
-            except (URLError, TimeoutError) as error:
+            except (URLError, TimeoutError, IncompleteRead) as error:
                 if attempt == 2:
                     raise SourceError(f"Could not retrieve {url}: {error}") from error
                 sleep(2 ** attempt)

@@ -5,7 +5,6 @@ from datetime import datetime
 import json
 from pathlib import Path
 import sys
-from urllib.error import URLError
 
 from pipeline.sources.bulletin import (
     BULLETIN,
@@ -136,7 +135,7 @@ def main() -> int:
             out = args.work_dir / f"bulletin-{release.date}.pdf"
             write_atomic(out, pdf.body)
             print(f"Wrote {out} with SHA-256 {pdf.sha256}")
-    except (OSError, SourceError, UnicodeError, ValueError, URLError) as error:
+    except (OSError, ValueError) as error:
         print(f"Source verification failed: {error}", file=sys.stderr)
         return 1
     return 0

@@ -60,6 +60,7 @@ def text_content(tag: Tag) -> str:
 
 def discover_release(html: str) -> Release:
     soup = BeautifulSoup(html, "html.parser")
+    release_section = soup.select_one(".form-inputs")
     links = []
     for link in soup.select("a[href]"):
         labels = [link.get("title"), link.get("aria-label"), link.get_text(strip=True)]
@@ -67,6 +68,17 @@ def discover_release(html: str) -> Release:
         labels.extend(button.get("value") for button in link.select("input[type=button]"))
         if "Zobrazit kompletn� v�stn�k" in labels:
             links.append(link)
+    if not links:
+        pdf_links = sum(
+            bool(PDF_PATH.fullmatch(str(link["href"]).replace("\\", "/")))
+            for link in soup.select("a[href]")
+        )
+        challenge = bool(re.search(r"captcha|access denied|request rejected|support id", html, re.I))
+        raise SourceError(
+            f"No current release link in {len(html)} characters "
+            f"(bulletin section: {release_section is not None}; PDF links: {pdf_links}; "
+            f"access challenge indicators: {challenge})"
+        )
     link = one(links, "current release link")
     # The Ministry uses a backslash between the bulletin directory and its filename.
     href = present(link.get("href"), "release PDF path").replace("\\", "/")
@@ -74,6 +86,10 @@ def discover_release(html: str) -> Release:
     if path is None:
         raise SourceError(f"Unexpected bulletin file path: {href}")
     date = datetime.strptime(path[1], "%Y%m%d").date()
+    if release_section is not None:
+        release_label = link.find_previous_sibling("span")
+        if release_label is None or text_content(release_label) != date.strftime("%d.%m.%Y"):
+            raise SourceError("The release label and the dated PDF filename disagree")
     return Release(date.isoformat(), official_url(urljoin(BULLETIN, href)))
 
 
