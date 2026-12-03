@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: official-source-${{ ((github.event_name == 'workflow_dispatch' && inputs.audit) || (github.event_name == 'pull_request' && github.event.label.name == 'data-audit')) && 'audit' || 'probe' }}
+  group: official-source-${{ ((github.event_name == 'workflow_dispatch' && inputs.audit) || (github.event_name == 'pull_request' && contains(fromJSON('["data-audit","pdf-audit"]'), github.event.label.name))) && 'audit' || 'probe' }}
   cancel-in-progress: false
 
 jobs:
@@ -53,9 +53,9 @@ jobs:
         if: github.event_name == 'pull_request'
         run: .venv/bin/python -m pipeline.sources.lesson --media-record 2084
       - name: Acquire the online candidate and reconcile the group B practice lesson
-        if: (github.event_name == 'workflow_dispatch' && inputs.audit) || (github.event_name == 'pull_request' && github.event.label.name == 'data-audit')
+        if: (github.event_name == 'workflow_dispatch' && inputs.audit) || (github.event_name == 'pull_request' && contains(fromJSON('["data-audit","pdf-audit"]'), github.event.label.name))
         env:
-          FULL_PDF: ${{ github.event_name == 'workflow_dispatch' && inputs.audit }}
+          FULL_PDF: ${{ (github.event_name == 'workflow_dispatch' && inputs.audit) || (github.event_name == 'pull_request' && github.event.label.name == 'pdf-audit') }}
         run: |
           set -euo pipefail
           if [ "$FULL_PDF" = "true" ]; then
@@ -64,7 +64,7 @@ jobs:
             .venv/bin/python -m pipeline acquire --with-lesson
           fi
       - name: Compare question IDs with the archived PDF
-        if: github.event_name == 'workflow_dispatch' && inputs.audit
+        if: (github.event_name == 'workflow_dispatch' && inputs.audit) || (github.event_name == 'pull_request' && github.event.label.name == 'pdf-audit')
         run: |
           set -euo pipefail
           if ! command -v pdftotext >/dev/null; then

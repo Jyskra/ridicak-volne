@@ -24,4 +24,4 @@ The public Ministry practice lesson also exposes structured records through its 
 
 Run `python -m pipeline.sources.lesson --media-record 5653` to check the referenced video sample against its published SHA-256 digest and media type. For answer illustrations use record 2084. A successful result verifies the sampled bytes and their basic container signatures. The release still needs playback, coverage and rights verification.
 
-The GitHub workflow's `data-audit` label on a same-repository pull request requests the full online crawl and lesson comparison. Once the workflow is on the default branch, its manual `audit` input also requests the substantially larger PDF and exact ID comparison. Public logs report counts and hashes. The runner does not upload candidate content or PDF files.
+The GitHub workflow's `data-audit` label on a same-repository pull request requests the full online crawl and lesson comparison. The `pdf-audit` label or manual `audit` input also requests the substantially larger PDF and exact ID comparison. Public logs report counts and hashes. The runner does not upload candidate content or PDF files.

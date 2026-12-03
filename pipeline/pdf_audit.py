@@ -24,6 +24,8 @@ from urllib.parse import urlsplit
 ID_PATTERN = r"[A-Z]{2}[0-9]{7}"
 PDF_ID = re.compile(rf"^[ \t]*\[({ID_PATTERN})\](?=[ \t]|$)")
 QUESTION_LIKE_MARKER = re.compile(r"^[ \t]*\[[A-Z]{2}[0-9]")
+VISIBLE_CODE = re.compile(rf"\b{ID_PATTERN}\b")
+LEGACY_NUMBER = re.compile(r"(?m)^[ \t]*(?:\[|\()?([0-9]{8})(?:\]|\))?(?=[ \t]|$)")
 PDF_TO_TEXT = ("pdftotext", "-layout", "-enc", "UTF-8", "-", "-")
 
 
@@ -118,6 +120,7 @@ def audit_candidate(candidate: object, pdf_text: str) -> dict[str, object]:
         unexpected_markers,
     )
     identities_match = bool(pdf_ids) and not any(differences)
+    observed_codes = set(VISIBLE_CODE.findall(pdf_text))
     return {
         "audit": "bulletin-pdf-id-comparison",
         "identities_match": identities_match,
@@ -127,6 +130,9 @@ def audit_candidate(candidate: object, pdf_text: str) -> dict[str, object]:
         "candidate_unique_id_count": len(candidate_ids),
         "pdf_unique_id_count": len(pdf_ids),
         "matched_unique_id_count": len(candidate_ids & pdf_ids),
+        "extracted_pdf_characters": len(pdf_text),
+        "candidate_codes_visible_in_any_position": len(candidate_ids & observed_codes),
+        "legacy_style_number_count": len(set(LEGACY_NUMBER.findall(pdf_text))),
         "missing_from_pdf": missing_from_pdf,
         "missing_from_candidate": missing_from_candidate,
         "duplicate_candidate_ids": candidate_duplicates,
@@ -184,8 +190,11 @@ def main(argv: list[str] | None = None) -> int:
             "candidate_unique_id_count",
             "pdf_unique_id_count",
             "matched_unique_id_count",
+            "extracted_pdf_characters",
+            "candidate_codes_visible_in_any_position",
+            "legacy_style_number_count",
         )
-        print(json.dumps({key: report[key] for key in keys}))
+        print(json.dumps({**{key: report[key] for key in keys}, "evidence": report["evidence"]}))
     else:
         print(json.dumps(report, indent=2))
     return 0 if report["identities_match"] else 1
