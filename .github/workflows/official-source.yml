@@ -58,5 +58,4 @@ jobs:
           fi
           candidate=$(find .work -maxdepth 1 -name 'candidate-*.json' -print)
           bulletin=$(find .work -maxdepth 1 -name 'bulletin-*.pdf' -print)
-          report=.work/pdf-audit.json
-          .venv/bin/python -m pipeline.pdf_audit --candidate "$candidate" --pdf "$bulletin" > "$report"
+          .venv/bin/python -m pipeline.pdf_audit --candidate "$candidate" --pdf "$bulletin" --summary

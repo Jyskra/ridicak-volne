@@ -17,7 +17,7 @@ from pipeline.sources.bulletin import (
 from pipeline.sources.http import OfficialSource, SourceError, write_atomic
 
 
-PAGE_SIZE = 25
+PAGE_SIZE = 50
 HTML_LIMIT = 4 * 1024 * 1024
 PDF_LIMIT = 150 * 1024 * 1024
 
@@ -97,6 +97,11 @@ def acquire_candidate(source: OfficialSource, size: int = PAGE_SIZE) -> dict:
         "pages": page_evidence,
         "bulletin_question_ids": sorted(all_questions),
         "category_counts": category_counts,
+        "nonliteral_binary_choice_ids": [
+            item["id"] for item in online
+            if len(item["answers"]) == 2
+            and {answer["text"].casefold().rstrip(".") for answer in item["answers"]} != {"ano", "ne"}
+        ],
         "questions": online,
         "questions_sha256": content_hash({"questions": online}),
         "unresolved": [
@@ -105,6 +110,7 @@ def acquire_candidate(source: OfficialSource, size: int = PAGE_SIZE) -> dict:
             "The legal scoring table was applied to validated category IDs. Per-question points still need independent reconciliation.",
             "Referenced media bytes, checksums and distribution rights have not been validated.",
             "Official validity intervals and exclusions still need independent reconciliation.",
+            "Nonliteral two-choice records require review against the independent representation.",
         ],
     }
     return report

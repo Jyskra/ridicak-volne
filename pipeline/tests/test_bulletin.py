@@ -119,6 +119,13 @@ class BulletinTests(unittest.TestCase):
         entry = self.parse(question(prompt=f'<img src="{url}">'))
         self.assertEqual(entry["media"][0]["url"], url)
 
+    def test_preserves_nonliteral_binary_options_for_review(self):
+        options = answer("A", "Prvn� mo�nost.", flag="True") + answer("B", "Druh� mo�nost.")
+        entry = self.parse(question(answers=options))
+        self.assertEqual(entry["question_type"], "binary-choice")
+        self.assertEqual([item["text"] for item in entry["answers"]],
+                         ["Prvn� mo�nost.", "Druh� mo�nost."])
+
     def test_preserves_paragraph_and_line_boundaries(self):
         entry = self.parse(question(prompt="<p>Prvn� v�ta.</p><p>Druh�.<br>T�et�.</p>"))
         self.assertEqual(entry["text"], "Prvn� v�ta.\nDruh�.\nT�et�.")

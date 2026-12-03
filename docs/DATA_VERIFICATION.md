@@ -12,3 +12,5 @@ Research date: 3 December 2026.
 | [Ministry information response](https://md.gov.cz/Ministerstvo/Zadost-o-poskytnuti-informace-(1)/Poskytnute-informace/Testove-otazky-(1)) | The search index reproduces the Ministry's discussion of rights, hosting and the absence of a public API. The live page presented a verification challenge. | Retain the complete response as review evidence and obtain explicit coverage for intended multimedia uses. |
 
 The initial approved group B count is zero. The web listing's page total is not an authoritative question count. Candidate data require exact IDs and independent field verification. A fixture result is not live or independent source evidence.
+
+The public listing contains at least one two-choice question with two complete statements, [RP2110009](https://etesty.md.gov.cz/co/DLTest/AnswerDetailSt?id=5378&qn=7). Preserve the official alternatives and flag such records for independent review. The group B safe-driving lesson is only one part of group applicability. Section 17 also sets group-specific topic scope for vehicle conditions and related regulations.

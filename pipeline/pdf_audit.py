@@ -170,13 +170,24 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", required=True, type=Path)
     parser.add_argument("--pdf", required=True, type=Path)
+    parser.add_argument("--summary", action="store_true", help="Print aggregate counts and audit status only")
     arguments = parser.parse_args(argv)
     try:
         report = audit_files(arguments.candidate, arguments.pdf)
     except (OSError, ValueError) as error:
         print(f"PDF ID audit failed: {error}", file=sys.stderr)
         return 2
-    print(json.dumps(report, indent=2))
+    if arguments.summary:
+        keys = (
+            "identities_match",
+            "pdf_layout_recognized",
+            "candidate_unique_id_count",
+            "pdf_unique_id_count",
+            "matched_unique_id_count",
+        )
+        print(json.dumps({key: report[key] for key in keys}))
+    else:
+        print(json.dumps(report, indent=2))
     return 0 if report["identities_match"] else 1
 
 

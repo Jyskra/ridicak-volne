@@ -181,11 +181,7 @@ def read_question(panel: Tag, category: int, url: str) -> dict:
         raise SourceError(f"Answer labels escape the official container for {question_id}")
     answers = [question_answer(marker, url) for marker in answer_markers]
     labels = [answer["label"] for answer, _ in answers]
-    if labels == ["A", "B"]:
-        yes_no = {answer["text"].casefold().rstrip(".") for answer, _ in answers}
-        if yes_no != {"ano", "ne"} or any(answer["media"] for answer, _ in answers):
-            raise SourceError(f"Unrecognized two-choice question {question_id}")
-    elif labels != ["A", "B", "C"]:
+    if labels not in (["A", "B"], ["A", "B", "C"]):
         raise SourceError(f"Unexpected source answer order for {question_id}: {labels}")
 
     correct = [answer["id"] for answer, is_correct in answers if is_correct]
@@ -193,6 +189,11 @@ def read_question(panel: Tag, category: int, url: str) -> dict:
         raise SourceError(f"Ambiguous correct answer or repeated option content for {question_id}")
 
     name, points = CATEGORIES.get(category, (None, None))
+    yes_no = (
+        len(answers) == 2
+        and {answer["text"].casefold().rstrip(".") for answer, _ in answers} == {"ano", "ne"}
+        and not any(answer["media"] for answer, _ in answers)
+    )
     result = {
         "id": question_id,
         "change_date": change_date,
@@ -201,7 +202,8 @@ def read_question(panel: Tag, category: int, url: str) -> dict:
         "groups": None,
         "question_type": (
             "video" if any(item["kind"] == "video" for item in media)
-            else "yes-no" if len(answers) == 2
+            else "yes-no" if yes_no
+            else "binary-choice" if len(answers) == 2
             else "image" if media or any(answer["media"] for answer, _ in answers)
             else "text"
         ),
