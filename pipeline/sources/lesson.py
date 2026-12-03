@@ -6,10 +6,11 @@ import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
-from pipeline.sources.http import OFFICIAL_HOST, OfficialSource, Snapshot, SourceError
+from pipeline.sources.http import OFFICIAL_HOST, OfficialSource, Snapshot, SourceError, official_url
 
 
 LESSON_URL = f"https://{OFFICIAL_HOST}/ro/DLArea/Index?id="
@@ -20,6 +21,8 @@ LIST_VALUE = re.compile(r"\s*=\s*(\[[^\[\]]*\])\s*;[ \t]*(?=\r?$)", re.MULTILINE
 QUESTION_CODE = re.compile(r"[A-Z]{2}[0-9]{7}")
 DATE_TIME = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}")
 RESPONSE_LIMIT = 4 * 1024 * 1024
+MEDIA_LIMIT = 64 * 1024 * 1024
+MEDIA_TYPES = {"image_jpg": "image/jpeg", "video_mp4": "video/mp4"}
 
 
 def parse_lesson_ids(html: str) -> tuple[int, ...]:
@@ -195,15 +198,57 @@ def probe_lesson(source: OfficialSource, lesson_id: int = 3) -> dict:
     }
 
 
+def probe_media(source: OfficialSource, record_id: int) -> dict:
+    record, record_snapshot = read_question(source, record_id)
+    assets = [record["raw_media"], *(answer["raw_media"] for answer in record["answers"])]
+    references = [asset for asset in assets if asset is not None]
+    if not references:
+        raise SourceError(f"No media declared for {record['id']}")
+
+    evidence = []
+    for asset in references:
+        format_code = asset.get("mediaFormatCode")
+        checksum = asset.get("mediaDataHash")
+        path = asset.get("mediaUrl")
+        if not isinstance(format_code, str) or format_code not in MEDIA_TYPES:
+            raise SourceError("Unrecognized official media format")
+        if not isinstance(checksum, str) or not re.fullmatch(r"[a-f0-9]{64}", checksum):
+            raise SourceError("Missing or invalid official media checksum")
+        if not isinstance(path, str) or not path:
+            raise SourceError("Missing official media URL")
+        url = official_url(urljoin(QUESTION_URL, path))
+        snapshot = source.get(url, content_types={MEDIA_TYPES[format_code]}, max_bytes=MEDIA_LIMIT)
+        if snapshot.sha256 != checksum:
+            raise SourceError(f"Media checksum differs from the official record for {record['id']}")
+        if format_code == "image_jpg" and not snapshot.body.startswith(b"\xff\xd8\xff"):
+            raise SourceError("Invalid JPEG header")
+        if format_code == "video_mp4" and snapshot.body[4:8] != b"ftyp":
+            raise SourceError("Invalid MP4 header")
+        evidence.append({**snapshot.evidence(), "official_checksum": checksum})
+
+    return {
+        "status": "media-sample-verified",
+        "question_id": record["id"],
+        "question_evidence": record_snapshot.evidence(),
+        "assets": evidence,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lesson", type=int, default=3, choices=LESSON_IDS)
+    parser.add_argument("--media-record", type=int, help="Check all assets for one official record")
     parser.add_argument("--work-dir", type=Path, default=Path(".work"))
     parser.add_argument("--offline", action="store_true", help="Use cached response bodies only")
     args = parser.parse_args(argv)
     source = OfficialSource(args.work_dir / "evidence", offline=args.offline)
     try:
-        print(json.dumps(probe_lesson(source, args.lesson), indent=2))
+        result = (
+            probe_media(source, args.media_record)
+            if args.media_record is not None
+            else probe_lesson(source, args.lesson)
+        )
+        print(json.dumps(result, indent=2))
     except (OSError, ValueError) as error:
         print(f"Lesson probe failed: {error}", file=sys.stderr)
         return 1

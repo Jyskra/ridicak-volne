@@ -1,10 +1,10 @@
-# �idi��k voln�
+# Řidičák volně
 
-Na zkou�ku p�ipraven. Bez omezen�.
+Na zkoušku připraven. Bez omezení.
 
-Svobodn� aplikace pro p��pravu na �esk� teoretick� zkou�ky v auto�kole. Prvn� vyd�n� je ur�en� pro skupinu B. V�uka bude zdarma, bez reklam a bez ��tu. Projekt je nez�visl� na Ministerstvu dopravy.
+Svobodná aplikace pro přípravu na české teoretické zkoušky v autoškole. První vydání je určené pro skupinu B. Výuka bude zdarma, bez reklam a bez účtu. Projekt je nezávislý na Ministerstvu dopravy.
 
-**Stav v�voje.** P�ipravujeme a ov��ujeme zdrojov� data. Zat�m nen� schv�len� datab�ze skupiny B ani ve�ejn� aplikace. K p��prav� u� te� m��ete pou��t [ofici�ln� cvi�n� eTesty](https://etesty.md.gov.cz/ro/Home/).
+**Stav vývoje.** Připravujeme a ověřujeme zdrojová data. Zatím není schválená databáze skupiny B ani veřejná aplikace. K přípravě už teď můžete použít [oficiální cvičné eTesty](https://etesty.md.gov.cz/ro/Home/).
 
 ## Development
 

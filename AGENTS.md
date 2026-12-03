@@ -1,4 +1,4 @@
-# �idi��k voln� development instructions
+# Řidičák volně development instructions
 
 - Use Czech for application copy and English for technical documentation, source identifiers and commits.
 - Start with group B. Keep group applicability and versioned rules in the domain model. Use only approved releases in the application.

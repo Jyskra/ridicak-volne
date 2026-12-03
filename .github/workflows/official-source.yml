@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: official-source-check
+  group: official-source-${{ ((github.event_name == 'workflow_dispatch' && inputs.audit) || (github.event_name == 'pull_request' && github.event.label.name == 'data-audit')) && 'audit' || 'probe' }}
   cancel-in-progress: false
 
 jobs:
@@ -49,6 +49,9 @@ jobs:
           done
       - name: Probe the structured public group B lesson
         run: .venv/bin/python -m pipeline.sources.lesson --lesson 3
+      - name: Verify the official hashes of the sample image options
+        if: github.event_name == 'pull_request'
+        run: .venv/bin/python -m pipeline.sources.lesson --media-record 2084
       - name: Audit the candidate privately within the runner
         if: (github.event_name == 'workflow_dispatch' && inputs.audit) || (github.event_name == 'pull_request' && github.event.label.name == 'data-audit')
         run: |

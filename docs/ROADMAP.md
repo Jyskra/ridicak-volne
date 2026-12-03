@@ -25,4 +25,4 @@
 - [ ] Download and audit the PDF bytes for the same edition.
 - [ ] Acquire the exact authoritative group B ID set and all required fields.
 - [ ] Independently verify candidate data and document any field-level limitations.
-- [ ] Complete milestones 3-11 in order once the upstream data gates permit.
+- [ ] Complete milestones 3–11 in order once the upstream data gates permit.

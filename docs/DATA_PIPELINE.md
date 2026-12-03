@@ -12,7 +12,7 @@ Use conservative whitespace normalization for comparison only. Retain the origin
     python -m pipeline sample
     python -m pipeline acquire --with-pdf
 
-The sample reads a single known official category page. The full import walks category lists 52-58 and the all-question list, validates pagination and compares their ID sets and content. Both views come from one online system. It checks the identified release before and after the crawl. The `--with-pdf` option downloads that candidate's exact PDF and records its hash. The response cache stores bytes, hashes and retrieval metadata under `.work/evidence`. A successful candidate is an all-groups online snapshot with unknown group applicability. It cannot be activated.
+The sample reads a single known official category page. The full import walks category lists 52–58 and the all-question list, validates pagination and compares their ID sets and content. Both views come from one online system. It checks the identified release before and after the crawl. The `--with-pdf` option downloads that candidate's exact PDF and records its hash. The response cache stores bytes, hashes and retrieval metadata under `.work/evidence`. A successful candidate is an all-groups online snapshot with unknown group applicability. It cannot be activated.
 
 To compare the candidate's ID set with a separately retrieved bulletin PDF, install Poppler's `pdftotext` and run the independent extractor.
 
@@ -21,3 +21,5 @@ To compare the candidate's ID set with a separately retrieved bulletin PDF, inst
 The diagnostic hashes its inputs and reports exact ID set differences and duplicate header IDs. PDF origin, release scope, layout and field agreement still need verification. Use `--offline` on the acquisition commands to reproduce a candidate from previously cached evidence.
 
 The public Ministry practice lesson also exposes structured records through its own client. Use `python -m pipeline.sources.lesson --lesson 3` for one read-only probe. The `--with-lesson` acquisition flag reconciles the complete group B safe-driving lesson ID set with the online bulletin, then compares one structured question against its bulletin entry. It does not derive complete examination applicability, verify the media, or replace the independent PDF comparison.
+
+Run `python -m pipeline.sources.lesson --media-record 5653` to check the referenced video sample against its published SHA-256 digest and media type. For answer illustrations use record 2084. A successful result verifies the sampled bytes and their basic container signatures. The release still needs playback, coverage and rights verification.

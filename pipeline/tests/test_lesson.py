@@ -8,6 +8,7 @@ from pipeline.sources.lesson import (
     parse_lesson_ids,
     parse_question,
     probe_lesson,
+    probe_media,
     read_question,
 )
 
@@ -33,10 +34,10 @@ def question() -> dict:
         "basketScopeId": 10,
         "validFrom": "2006-05-23T00:00:00",
         "validTo": "2099-12-31T00:00:00",
-        "questionText": "P��li� �lu�ou�k� k��. ",
+        "questionText": "Příliš žluťoučký kůň. ",
         "mediaContent": None,
         "correctAnswerId": 302,
-        "questionAnswers": [answer(302, 2, "Druh� mo�nost "), answer(301, 1, "Prvn� mo�nost")],
+        "questionAnswers": [answer(302, 2, "Druhá možnost "), answer(301, 1, "První možnost")],
     }
 
 
@@ -88,9 +89,9 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(parsed["id"], "RP0000001")
         self.assertEqual(parsed["numeric_id"], 42)
         self.assertEqual(parsed["raw_basket_scope_id"], 10)
-        self.assertEqual(parsed["text"], "P��li� �lu�ou�k� k��. ")
+        self.assertEqual(parsed["text"], "Příliš žluťoučký kůň. ")
         self.assertEqual([entry["id"] for entry in parsed["answers"]], [301, 302])
-        self.assertEqual(parsed["answers"][1]["text"], "Druh� mo�nost ")
+        self.assertEqual(parsed["answers"][1]["text"], "Druhá možnost ")
         self.assertEqual(parsed["correct_answer_id"], 302)
         self.assertIsNone(parsed["groups"])
 
@@ -149,6 +150,45 @@ class LessonTests(unittest.TestCase):
 
     def test_no_group_is_inferred_for_a_general_practice_lesson(self):
         self.assertIsNone(probe_lesson(FixtureSource(6), 6)["lesson_label_group"])
+
+    def test_media_probe_checks_official_hash_and_container_signature(self):
+        body = b"\xff\xd8\xfffixture"
+        asset_url = "https://etesty.md.gov.cz/binary_content_storage/fixture.jpg"
+        record = question()
+        record["mediaContent"] = {
+            "mediaFormatCode": "image_jpg",
+            "mediaUrl": asset_url,
+            "mediaDataHash": digest(body),
+        }
+
+        class MediaSource:
+            bytes = body
+
+            def get(self, url, *, content_types, max_bytes):
+                if url == asset_url:
+                    self.assert_image_type(content_types)
+                    contents = self.bytes
+                    content_type = "image/jpeg"
+                else:
+                    contents = json.dumps(record).encode()
+                    content_type = "application/json"
+                return Snapshot(url, "2026-12-03T19:00:00+00:00", content_type, None,
+                                digest(contents), contents, None, None)
+
+            @staticmethod
+            def assert_image_type(content_types):
+                if content_types != {"image/jpeg"}:
+                    raise AssertionError(f"Unexpected content types: {content_types}")
+
+        source = MediaSource()
+        result = probe_media(source, 42)
+        self.assertEqual(result["assets"][0]["official_checksum"], digest(body))
+        source.bytes = b"changed"
+        with self.assertRaisesRegex(SourceError, "checksum differs"):
+            probe_media(source, 42)
+        record["mediaContent"]["mediaDataHash"] = digest(source.bytes)
+        with self.assertRaisesRegex(SourceError, "Invalid JPEG"):
+            probe_media(source, 42)
 
     def test_rejects_unrecognized_lesson_and_noninteger_question_id_before_read(self):
         source = FixtureSource(3)

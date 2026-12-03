@@ -11,11 +11,11 @@ The law sets a 30-minute test. The examiner doubles the time for applicants who 
 | Category | Questions | Points each |
 | --- | ---: | ---: |
 | Pravidla provozu | 10 | 2 |
-| Z�sady bezpe�n� j�zdy | 4 | 2 |
-| Dopravn� zna�ky a sign�ly | 3 | 1 |
-| �e�en� dopravn�ch situac� | 3 | 4 |
-| Podm�nky provozu vozidel | 2 | 1 |
-| Souvisej�c� p�edpisy | 2 | 2 |
-| Zdravotnick� p��prava | 1 | 1 |
+| Zásady bezpečné jízdy | 4 | 2 |
+| Dopravní značky a signály | 3 | 1 |
+| Řešení dopravních situací | 3 | 4 |
+| Podmínky provozu vozidel | 2 | 1 |
+| Související předpisy | 2 | 2 |
+| Zdravotnická příprava | 1 | 1 |
 
 Question types include three text choices, yes/no, and three image choices. Dynamic tasks may use a video or animation as the stimulus. See the [official introduction of 24 dynamic questions in 2025](https://md.gov.cz/getattachment/Dokumenty/Ministerstvo/Vestniky-dopravy/Vestniky-dopravy-2025/Vestnik-dopravy-9-2025/VD9-22-08-2025.pdf.aspx#page=4). The new [official practice test](https://etesty.md.gov.cz/et/etest/b) was observed with at least two video modes. One sample clip had automatic looping. A second clip required Play and permitted answer selection before playback. Confirm settings and controls for each dynamic type before implementing them.

@@ -14,9 +14,9 @@ from pipeline.sources.http import OfficialSource, Snapshot, SourceError, digest
 
 SOURCE = "https://etesty.md.gov.cz"
 CURRENT = (
-    '<div class="form-inputs"><div>Aktu�ln� zn�n�</div><span>08.10.2026</span>'
+    '<div class="form-inputs"><div>Aktuální znění</div><span>08.10.2026</span>'
     '<a href="/binary_content_storage/Vestnik\\etesty_za_20261008_195641.pdf">'
-    '<input type="button" value="Zobrazit kompletn� v�stn�k"></a></div>'
+    '<input type="button" value="Zobrazit kompletní věstník"></a></div>'
 )
 RAW_MEDIA = "/binary_content_storage/fixture.jpg"
 
@@ -37,9 +37,9 @@ def answer(label, text="", *, flag="False", media="", marker=None):
     )
 
 
-def question(question_id="RP0000001", *, prompt="<div>P��li� �lu�ou�k� <b>k��</b>?</div>", answers=None):
+def question(question_id="RP0000001", *, prompt="<div>Příliš žluťoučký <b>kůň</b>?</div>", answers=None):
     if answers is None:
-        answers = answer("A", "Prvn�") + answer("B", "Druh�", flag="True") + answer("C", "T�et�")
+        answers = answer("A", "První") + answer("B", "Druhý", flag="True") + answer("C", "Třetí")
     return f"""
     <div class="QuestionPanel">
       <div class="QuestionText">
@@ -75,7 +75,7 @@ class BulletinTests(unittest.TestCase):
         return parse_page(page(body), 54, page_url(54, 1, 1)).questions[0]
 
     def test_discovers_current_release_with_different_button_text(self):
-        release = discover_release(CURRENT.replace("Zobrazit kompletn� v�stn�k", "PDF"))
+        release = discover_release(CURRENT.replace("Zobrazit kompletní věstník", "PDF"))
         self.assertEqual(release.date, "2026-10-08")
         self.assertTrue(release.pdf_url.endswith("20261008_195641.pdf"))
 
@@ -91,7 +91,7 @@ class BulletinTests(unittest.TestCase):
 
     def test_preserves_czech_nested_prompt_and_official_order(self):
         entry = self.parse(question())
-        self.assertEqual(entry["text"], "P��li� �lu�ou�k� k��?")
+        self.assertEqual(entry["text"], "Příliš žluťoučký kůň?")
         self.assertEqual(entry["source_record_id"], 1)
         self.assertEqual(entry["points"], 1)
         self.assertIsNone(entry["groups"])
@@ -121,21 +121,21 @@ class BulletinTests(unittest.TestCase):
         self.assertEqual(entry["media"][0]["url"], url)
 
     def test_preserves_nonliteral_binary_options_for_review(self):
-        options = answer("A", "Prvn� mo�nost.", flag="True") + answer("B", "Druh� mo�nost.")
+        options = answer("A", "První možnost.", flag="True") + answer("B", "Druhá možnost.")
         entry = self.parse(question(answers=options))
         self.assertEqual(entry["question_type"], "binary-choice")
         self.assertEqual([item["text"] for item in entry["answers"]],
-                         ["Prvn� mo�nost.", "Druh� mo�nost."])
+                         ["První možnost.", "Druhá možnost."])
 
     def test_preserves_paragraph_and_line_boundaries(self):
-        entry = self.parse(question(prompt="<p>Prvn� v�ta.</p><p>Druh�.<br>T�et�.</p>"))
-        self.assertEqual(entry["text"], "Prvn� v�ta.\nDruh�.\nT�et�.")
+        entry = self.parse(question(prompt="<p>První věta.</p><p>Druhá.<br>Třetí.</p>"))
+        self.assertEqual(entry["text"], "První věta.\nDruhá.\nTřetí.")
 
     def test_reads_labeled_answers_inside_presentation_wrappers(self):
         options = (
-            answer("A", "Prvn�")
-            + "<section>" + answer("B", "Druh�", flag="True") + "</section>"
-            + answer("C", "T�et�")
+            answer("A", "První")
+            + "<section>" + answer("B", "Druhý", flag="True") + "</section>"
+            + answer("C", "Třetí")
         )
         entry = self.parse(question(answers=options))
         self.assertEqual([item["label"] for item in entry["answers"]], ["A", "B", "C"])
