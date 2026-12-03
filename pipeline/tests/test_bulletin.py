@@ -92,6 +92,7 @@ class BulletinTests(unittest.TestCase):
     def test_preserves_czech_nested_prompt_and_official_order(self):
         entry = self.parse(question())
         self.assertEqual(entry["text"], "P��li� �lu�ou�k� k��?")
+        self.assertEqual(entry["source_record_id"], 1)
         self.assertEqual(entry["points"], 1)
         self.assertIsNone(entry["groups"])
         self.assertEqual([item["label"] for item in entry["answers"]], ["A", "B", "C"])

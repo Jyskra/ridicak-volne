@@ -175,6 +175,9 @@ def read_question(panel: Tag, category: int, url: str) -> dict:
         raise SourceError(f"Empty question prompt {question_id}")
 
     container = one(panel.select('[id^="answer-container-"]'), f"{question_id} answers")
+    record_id = re.fullmatch(r"answer-container-([1-9][0-9]*)", str(container.get("id")))
+    if record_id is None:
+        raise SourceError(f"Invalid record ID for {question_id}")
     answer_area = one(panel.select(".AnswersPanel"), f"{question_id} answer area")
     answer_markers = container.select(".answer-checkbox")
     if len(answer_markers) != len(answer_area.select(".answer-checkbox")):
@@ -196,6 +199,7 @@ def read_question(panel: Tag, category: int, url: str) -> dict:
     )
     result = {
         "id": question_id,
+        "source_record_id": int(record_id[1]),
         "change_date": change_date,
         "category": name,
         "points": points,

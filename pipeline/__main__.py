@@ -19,7 +19,7 @@ from pipeline.sources.http import OfficialSource, SourceError, write_atomic
 
 PAGE_SIZE = 50
 HTML_LIMIT = 4 * 1024 * 1024
-PDF_LIMIT = 150 * 1024 * 1024
+PDF_LIMIT = 512 * 1024 * 1024
 
 
 def html(source: OfficialSource, url: str):
@@ -129,6 +129,7 @@ def main() -> int:
     try:
         if args.command == "acquire":
             candidate = acquire_candidate(source)
+            print(f"Cross-checked {len(candidate['questions'])} online records across all categories.")
             if args.with_pdf:
                 pdf_url = candidate["release_pdf"]
                 pdf = source.get(pdf_url, content_types={"application/pdf"}, max_bytes=PDF_LIMIT)

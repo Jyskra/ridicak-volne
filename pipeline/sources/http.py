@@ -128,10 +128,12 @@ class OfficialSource:
                     if response.status != 200 or response_type not in content_types:
                         raise SourceError(f"Unexpected HTTP response type {response_type} at {url}")
                     declared_length = response.headers.get("Content-Length")
-                    if declared_length and (
-                        not declared_length.isdecimal() or int(declared_length) > max_bytes
-                    ):
+                    if declared_length and not declared_length.isdecimal():
                         raise SourceError(f"Invalid declared response length at {url}")
+                    if declared_length and int(declared_length) > max_bytes:
+                        raise SourceError(
+                            f"Declared response length {declared_length} exceeds {max_bytes} at {url}"
+                        )
                     body = response.read(max_bytes + 1)
                     if not body or len(body) > max_bytes:
                         raise SourceError(f"Empty or oversized response from {url}")
