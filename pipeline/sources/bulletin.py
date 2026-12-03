@@ -1,0 +1,215 @@
+"""Extract only fields explicitly available in the Ministry's online bulletin."""
+
+from dataclasses import dataclass
+from datetime import datetime
+import json
+import re
+from urllib.parse import urlencode, urljoin
+
+from bs4 import BeautifulSoup, Tag
+
+from pipeline.sources.http import SourceError, digest, official_url
+
+
+BULLETIN = "https://etesty.md.gov.cz/ro/Bulletin"
+CATEGORIES = {
+    52: ("road-rules", 2),
+    53: ("safe-driving", 2),
+    54: ("signs-signals", 1),
+    55: ("traffic-situations", 4),
+    56: ("vehicle-conditions", 1),
+    57: ("related-regulations", 2),
+    58: ("first-aid", 1),
+}
+PDF_PATH = re.compile(r"/binary_content_storage/Vestnik/etesty_za_(\d{8})_\d{6}\.pdf")
+QUESTION_CODE = re.compile(r"\[([A-Z]{2}\d{7})\]")
+CHANGE_DATE = re.compile(r"\((\d{2}\.\d{2}\.\d{4}) \d{1,2}:\d{2}:\d{2}\)")
+
+
+@dataclass(frozen=True)
+class Release:
+    date: str
+    pdf_url: str
+
+
+@dataclass(frozen=True)
+class Page:
+    number: int
+    total: int
+    size: int
+    questions: list[dict]
+
+
+def one(tags: list[Tag], field: str) -> Tag:
+    if len(tags) != 1:
+        raise SourceError(f"Expected exactly one {field}, found {len(tags)}")
+    return tags[0]
+
+
+def present(value, field: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise SourceError(f"Missing {field}")
+    return value
+
+
+def text_content(tag: Tag) -> str:
+    for br in tag.select("br"):
+        br.replace_with("\n")
+    return tag.get_text().strip()
+
+
+def discover_release(html: str) -> Release:
+    soup = BeautifulSoup(html, "html.parser")
+    links = []
+    for link in soup.select("a[href]"):
+        labels = [link.get("title"), link.get("aria-label"), link.get_text(strip=True)]
+        labels.extend(image.get("alt") for image in link.select("img"))
+        labels.extend(button.get("value") for button in link.select("input[type=button]"))
+        if "Zobrazit kompletn� v�stn�k" in labels:
+            links.append(link)
+    link = one(links, "current release link")
+    # The Ministry uses a backslash between the bulletin directory and its filename.
+    href = present(link.get("href"), "release PDF path").replace("\\", "/")
+    path = PDF_PATH.fullmatch(href)
+    if path is None:
+        raise SourceError(f"Unexpected bulletin file path: {href}")
+    date = datetime.strptime(path[1], "%Y%m%d").date()
+    return Release(date.isoformat(), official_url(urljoin(BULLETIN, href)))
+
+
+def page_url(category: int, number: int, size: int) -> str:
+    if category not in CATEGORIES and category != 99:
+        raise SourceError(f"Unknown bulletin category: {category}")
+    query = urlencode({"id": category, "pageSize": size, "pagex": number})
+    return f"{BULLETIN}/List?{query}"
+
+
+def media_urls(container: Tag, url: str) -> list[dict]:
+    references = []
+    seen = set()
+    for media in container.select("img, video, audio, source, iframe, object, embed"):
+        if media.find_parent("dialog") or "question-mark" in media.get("class", []):
+            continue
+        if media.name in {"iframe", "object", "embed"} or media.get("srcset"):
+            raise SourceError(f"Unsupported multimedia markup: {media.name}")
+        owner = media.find_parent(["video", "audio"]) if media.name == "source" else media
+        if owner is None:
+            raise SourceError("Media source has no audio or video parent")
+        src = media.get("src")
+        if not src and media.name in {"video", "audio"} and media.select("source"):
+            continue
+        resolved = official_url(urljoin(url, present(src, f"{media.name} src")))
+        kind = "image" if owner.name == "img" else owner.name
+        key = (kind, resolved)
+        if key not in seen:
+            references.append({"kind": kind, "url": resolved})
+            seen.add(key)
+    return references
+
+
+def question_answer(row: Tag, url: str) -> tuple[dict, bool]:
+    marker = one(row.select(".answer-checkbox"), "answer label")
+    label = text_content(marker)
+    if label not in {"A", "B", "C"}:
+        raise SourceError(f"Unknown answer label: {label!r}")
+
+    flag_nodes = row.select("[data-iscorrect]")
+    flags = {node.get("data-iscorrect") for node in flag_nodes}
+    if not flags or len(flags) != 1 or not flags <= {"True", "False"}:
+        raise SourceError(f"Missing or conflicting correctness markers for option {label}")
+
+    text_nodes = row.select(".answer-text")
+    answer_text = text_content(one(text_nodes, "answer text")) if text_nodes else ""
+    media = media_urls(row, url)
+    if not answer_text and not media:
+        raise SourceError(f"Empty option {label}")
+    if len(media) != len(row.select(".answer-image")):
+        raise SourceError(f"Unexpected media structure for option {label}")
+
+    body = {"text": answer_text, "media": media}
+    return {"id": content_hash(body), "label": label, **body}, flags == {"True"}
+
+
+def content_hash(content: dict) -> str:
+    canonical = json.dumps(content, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return digest(canonical.encode("utf-8"))
+
+
+def read_question(panel: Tag, category: int, url: str) -> dict:
+    code_tag = one(panel.select(".QuestionCode"), "question code")
+    code = QUESTION_CODE.fullmatch(text_content(code_tag))
+    if not code:
+        raise SourceError("Invalid official question code")
+    question_id = code[1]
+
+    date_tag = one(panel.select(".QuestionChangeDate"), f"{question_id} change date")
+    date = CHANGE_DATE.fullmatch(text_content(date_tag))
+    if not date:
+        raise SourceError(f"Invalid change date for {question_id}")
+    change_date = datetime.strptime(date[1], "%d.%m.%Y").date().isoformat()
+
+    prompt = one(panel.select(".QuestionImagePanel"), f"{question_id} prompt")
+    media = media_urls(prompt, url)
+    text = text_content(prompt)
+    if not text and not media:
+        raise SourceError(f"Empty question prompt {question_id}")
+
+    container = one(panel.select('[id^="answer-container-"]'), f"{question_id} answers")
+    rows = container.find_all("div", recursive=False)
+    answers = [question_answer(row, url) for row in rows]
+    labels = [answer["label"] for answer, _ in answers]
+    if labels == ["A", "B"]:
+        yes_no = {answer["text"].casefold().rstrip(".") for answer, _ in answers}
+        if yes_no != {"ano", "ne"} or any(answer["media"] for answer, _ in answers):
+            raise SourceError(f"Unrecognized two-choice question {question_id}")
+    elif labels != ["A", "B", "C"]:
+        raise SourceError(f"Unexpected source answer order for {question_id}: {labels}")
+
+    correct = [answer["id"] for answer, is_correct in answers if is_correct]
+    if len(correct) != 1 or len({answer["id"] for answer, _ in answers}) != len(answers):
+        raise SourceError(f"Ambiguous correct answer or repeated option content for {question_id}")
+
+    name, points = CATEGORIES.get(category, (None, None))
+    result = {
+        "id": question_id,
+        "change_date": change_date,
+        "category": name,
+        "points": points,
+        "groups": None,
+        "question_type": (
+            "video" if any(item["kind"] == "video" for item in media)
+            else "yes-no" if len(answers) == 2
+            else "image" if media or any(answer["media"] for answer, _ in answers)
+            else "text"
+        ),
+        "text": text,
+        "media": media,
+        "answers": [answer for answer, _ in answers],
+        "correct_answer_id": correct[0],
+    }
+    return {**result, "revision": content_hash(result), "source_url": url}
+
+
+def parse_page(html: str, category: int, url: str) -> Page:
+    soup = BeautifulSoup(html, "html.parser")
+    one(soup.select("#ShowAllAnswersButtonID"), "bulletin answer control")
+    page_input = one(soup.select("#pageNumber"), "page number input")
+    page_size = one(soup.select("#pageSize"), "page size input")
+    total_label = one(page_input.parent.select("span"), "page total")
+    total = re.fullmatch(r"z\s+(\d+)", text_content(total_label))
+    number = present(page_input.get("value"), "page number")
+    size = present(page_size.get("value"), "page size")
+    if total is None or not number.isdecimal() or not size.isdecimal():
+        raise SourceError("Unrecognized bulletin pagination")
+    number, size, total = int(number), int(size), int(total[1])
+    if not 1 <= number <= total or size < 1:
+        raise SourceError("Invalid bulletin pagination")
+
+    panels = soup.select(".QuestionPanel")
+    if not 1 <= len(panels) <= size or (number < total and len(panels) != size):
+        raise SourceError(f"Incomplete bulletin page {number} of {total}")
+    if len(soup.select(".QuestionCode")) != len(panels):
+        raise SourceError("Question panel count disagrees with visible question code count")
+
+    questions = [read_question(panel, category, url) for panel in panels]
+    return Page(number, total, size, questions)

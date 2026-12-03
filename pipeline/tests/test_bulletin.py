@@ -1,0 +1,187 @@
+from html import escape
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from pipeline.__main__ import acquire_candidate, read_category
+from pipeline.sources.bulletin import discover_release, page_url, parse_page
+from pipeline.sources.http import OfficialSource, Snapshot, SourceError, digest
+
+
+SOURCE = "https://etesty.md.gov.cz"
+CURRENT = (
+    '<a href="/binary_content_storage/Vestnik\\etesty_za_20261008_195641.pdf">'
+    '<input type="button" value="Zobrazit kompletn� v�stn�k"></a>'
+)
+RAW_MEDIA = "/binary_content_storage/fixture.jpg"
+
+
+def answer(label, text="", *, flag="False", media="", marker=None):
+    if marker is None:
+        marker = flag
+    choice_text = f'<div class="answer-text" data-iscorrect="{flag}">{text}</div>' if text else ""
+    choice_media = (
+        f'<div class="answer-image" data-iscorrect="{flag}"><img src="{escape(media)}"></div>'
+        f'<dialog><img src="{escape(media)}"></dialog>'
+        if media else ""
+    )
+    return (
+        f'<div><span class="answer-checkbox">{label}'
+        f'<img class="question-mark" data-iscorrect="{marker}" src="/marker.png"></span>'
+        f"{choice_media}{choice_text}</div><hr>"
+    )
+
+
+def question(question_id="RP0000001", *, prompt="<div>P��li� �lu�ou�k� <b>k��</b>?</div>", answers=None):
+    if answers is None:
+        answers = answer("A", "Prvn�") + answer("B", "Druh�", flag="True") + answer("C", "T�et�")
+    return f"""
+    <div class="QuestionPanel">
+      <div class="QuestionText">
+        <span class="QuestionCode">[{question_id}]</span>
+        <span class="QuestionChangeDate">(08.10.2026 0:00:00)</span>
+      </div>
+      <div class="QuestionImagePanel">{prompt}</div>
+      <div class="AnswersPanel"><div id="answer-container-1"><hr>{answers}</div></div>
+    </div>
+    """
+
+
+def page(body, *, size=1, number=1, total=1):
+    return (
+        '<input id="ShowAllAnswersButtonID">'
+        f'<div><input id="pageNumber" value="{number}"><span>z {total}</span></div>'
+        f'<input id="pageSize" value="{size}">{body}'
+    )
+
+
+class MemorySource:
+    def __init__(self, pages):
+        self.pages = pages
+
+    def get(self, url, *, content_types, max_bytes):
+        body = self.pages[url].encode("utf-8")
+        return Snapshot(url, "2026-12-03T19:00:00+00:00", "text/html", "utf-8",
+                        digest(body), body, None, None)
+
+
+class BulletinTests(unittest.TestCase):
+    def parse(self, body):
+        return parse_page(page(body), 54, page_url(54, 1, 1)).questions[0]
+
+    def test_discovers_current_release_from_labeled_link(self):
+        release = discover_release(CURRENT)
+        self.assertEqual(release.date, "2026-10-08")
+        self.assertTrue(release.pdf_url.endswith("20261008_195641.pdf"))
+
+    def test_rejects_missing_ambiguous_or_untrusted_release(self):
+        for body in ("<h1>CAPTCHA</h1>", CURRENT * 2, CURRENT.replace('href="/', 'href="//other/')):
+            with self.subTest(body=body), self.assertRaises(SourceError):
+                discover_release(body)
+
+    def test_preserves_czech_nested_prompt_and_official_order(self):
+        entry = self.parse(question())
+        self.assertEqual(entry["text"], "P��li� �lu�ou�k� k��?")
+        self.assertEqual(entry["points"], 1)
+        self.assertIsNone(entry["groups"])
+        self.assertEqual([item["label"] for item in entry["answers"]], ["A", "B", "C"])
+        self.assertEqual(entry["correct_answer_id"], entry["answers"][1]["id"])
+
+    def test_supports_image_only_questions_and_answers(self):
+        options = "".join(
+            answer(label, media=f"{RAW_MEDIA}?option={label}", flag=str(label == "A"))
+            for label in "ABC"
+        )
+        entry = self.parse(question(prompt=f'<img src="{RAW_MEDIA}">', answers=options))
+        self.assertEqual(entry["text"], "")
+        self.assertEqual(entry["media"], [{"kind": "image", "url": SOURCE + RAW_MEDIA}])
+        self.assertEqual(len(entry["answers"][0]["media"]), 1)
+
+    def test_supports_video_and_yes_no(self):
+        options = answer("A", "Ano.", flag="True") + answer("B", "Ne.")
+        entry = self.parse(question(answers=options))
+        self.assertEqual(entry["question_type"], "yes-no")
+        dynamic = self.parse(question(prompt='<video><source src="/fixture.mp4"></video>'))
+        self.assertEqual(dynamic["question_type"], "video")
+
+    def test_accepts_absolute_ministry_media_urls(self):
+        url = SOURCE + RAW_MEDIA
+        entry = self.parse(question(prompt=f'<img src="{url}">'))
+        self.assertEqual(entry["media"][0]["url"], url)
+
+    def test_rejects_invalid_correctness_or_changed_markup(self):
+        options = [
+            answer("A", "Ano", flag="True") + answer("B", "Ne", flag="True"),
+            answer("A", "Ano", marker="True") + answer("B", "Ne"),
+            answer("A", "Ano") + answer("B", "Ne"),
+            answer("A", "Ano", flag="True") + answer("B", "Ne"),
+        ]
+        for index, option in enumerate(options):
+            body = question(answers=option)
+            if index == 3:
+                body = body.replace("data-iscorrect", "data-new-marker")
+            with self.subTest(index=index), self.assertRaises(SourceError):
+                self.parse(body)
+
+    def test_rejects_cross_origin_and_missing_media(self):
+        for prompt in ('<img src="//unknown.example/a.png">', '<img>', '<iframe src="/x"></iframe>'):
+            with self.subTest(prompt=prompt), self.assertRaises(SourceError):
+                self.parse(question(prompt=prompt))
+
+    def test_rejects_partial_or_wrong_page(self):
+        with self.assertRaises(SourceError):
+            parse_page(page(question(), size=2, total=3), 54, page_url(54, 1, 2))
+        url = page_url(54, 1, 1)
+        with self.assertRaises(SourceError):
+            read_category(MemorySource({url: page(question(), size=2)}), 54, 1)
+
+    def test_rejects_duplicate_ids_across_pages(self):
+        pages = {
+            page_url(54, i, 1): page(question(), number=i, total=2)
+            for i in range(1, 3)
+        }
+        with self.assertRaisesRegex(SourceError, "Duplicate official ID"):
+            read_category(MemorySource(pages), 54, 1)
+
+    def test_reads_all_seven_categories_and_cross_checks_ids(self):
+        items = [question(f"RP000000{i}") for i in range(1, 8)]
+        pages = {
+            SOURCE + "/ro/Bulletin": CURRENT,
+            page_url(99, 1, 10): page("".join(items), size=10),
+            **{page_url(category, 1, 10): page(item, size=10)
+               for category, item in zip(range(52, 59), items)},
+        }
+        candidate = acquire_candidate(MemorySource(pages), size=10)
+        self.assertEqual(len(candidate["questions"]), 7)
+        self.assertEqual(candidate["status"], "unapproved-candidate")
+        self.assertEqual(candidate["questions"][3]["points"], 4)
+        pages[page_url(58, 1, 10)] = page(question("RP0000008"), size=10)
+        with self.assertRaisesRegex(SourceError, "lists disagree"):
+            acquire_candidate(MemorySource(pages), size=10)
+
+    def test_rejects_invalid_category(self):
+        with self.assertRaisesRegex(SourceError, "Unknown bulletin category"):
+            page_url(100, 1, 5)
+
+    def test_offline_cache_rejects_changed_bytes(self):
+        body = b"<html>fixture</html>"
+        url = page_url(54, 1, 1)
+        with TemporaryDirectory() as temporary:
+            cache = Path(temporary)
+            sha = digest(body)
+            path = cache / f"{sha}.body"
+            path.write_bytes(body)
+            meta = {"url": url, "retrieved_at": "2026-12-03", "sha256": sha,
+                    "content_type": "text/html", "charset": "utf-8",
+                    "etag": None, "last_modified": None}
+            (cache / (digest(url.encode()) + ".json")).write_text(json.dumps(meta))
+            source = OfficialSource(cache, offline=True)
+            self.assertEqual(source.get(url, content_types={"text/html"}, max_bytes=100).body, body)
+            path.write_bytes(b"corrupted")
+            with self.assertRaisesRegex(SourceError, "Corrupted cache entry"):
+                source.get(url, content_types={"text/html"}, max_bytes=100)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -5,3 +5,18 @@ Use public official sources and rate-limited ordinary HTTPS. Stop on access chal
 The planned acquisition path compares the full online category lists against the corresponding bulletin PDF, then uses official group-specific evidence for applicability the PDF cannot establish. Record fields absent in either representation and require independent manual evidence. Do not substitute sample exams or unofficial answer keys.
 
 Use conservative whitespace normalization for comparison only. Retain the original representations and source ordering. Preserve explicit correct-answer identity and source references. Missing or conflicting answers, uncertain groups, missing media and failed retrieval all block promotion.
+
+## Candidate acquisition
+
+    python -m pipeline discover
+    python -m pipeline sample
+    python -m pipeline acquire
+    python -m pipeline pdf
+
+The sample reads a single known official category page. The full import walks category lists 52-58 and the all-question list, validates the requested pagination and compares their ID sets and content. Both views come from one online system. The response cache stores bytes, hashes and retrieval metadata under `.work/evidence`. A successful candidate is an all-groups online snapshot with unknown group applicability. It cannot be activated.
+
+To compare the candidate's ID set with a separately retrieved bulletin PDF, install Poppler's `pdftotext` and run the independent extractor.
+
+    python -m pipeline.pdf_audit --candidate .work/candidate-2026-10-08.json --pdf .work/bulletin-2026-10-08.pdf
+
+The diagnostic hashes its inputs and reports exact ID set differences and duplicate header IDs. PDF origin, release scope, layout and field agreement still need verification. Use `--offline` on the acquisition commands to reproduce a candidate from previously cached evidence.

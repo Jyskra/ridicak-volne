@@ -21,7 +21,8 @@
 - [x] Identify the official bulletin, group B practice view, new eTesty and current legislation.
 - [x] Document rights evidence and open multimedia questions.
 - [x] Define domain boundaries and release gates.
-- [ ] Verify raw bulletin structure and versioned PDF retrieval.
+- [x] Identify the bulletin selectors, explicit correct-answer markers and the versioned PDF URL.
+- [ ] Download and audit the PDF bytes for the same edition.
 - [ ] Acquire the exact authoritative group B ID set and all required fields.
 - [ ] Independently verify candidate data and document any field-level limitations.
-- [ ] Complete milestones 3–11 in order once the upstream data gates permit.
+- [ ] Complete milestones 3-11 in order once the upstream data gates permit.

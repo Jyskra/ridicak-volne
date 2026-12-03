@@ -4,10 +4,10 @@ Research date: 3 December 2026.
 
 | Official representation | Observation | Remaining question |
 | --- | --- | --- |
-| [Electronic bulletin](https://etesty.md.gov.cz/ro/Bulletin) | Latest listed publication is 8 October 2026. The bulletin offers current and historical PDF editions. | Verify the PDF request and immutable release identity. |
-| [Online bulletin](https://etesty.md.gov.cz/ro/Bulletin/List?id=99) | The public list includes IDs, effective-time labels, ordered choices and a control to reveal the correct choice. | Verify raw markup, total coverage, explicit correctness and media fields. |
+| [Electronic bulletin](https://etesty.md.gov.cz/ro/Bulletin) | Latest listed publication is 8 October 2026. The [current PDF link](https://etesty.md.gov.cz/binary_content_storage/Vestnik/etesty_za_20261008_195641.pdf) has a dated filename. | Obtain the PDF bytes, checksum and effective release scope. |
+| [Online bulletin](https://etesty.md.gov.cz/ro/Bulletin/List?id=99) | The public list includes IDs, dated entries, ordered choices and explicit `data-iscorrect` on options. Page 2 of category 54 accepted the public `pageSize=5&pagex=2` parameters. The markup contains separate answer-image and video references. | Verify full traversal, total coverage, group B and media bytes. |
 | [Group B safe-driving practice](https://etesty.md.gov.cz/ro/DLArea/Index?id=3) | The [Ministry home page](https://etesty.md.gov.cz/ro/Home/) explicitly links this lesson for B. | Obtain a complete traceable group mapping. The combined bulletin topic alone is insufficient. |
-| [New eTesty](https://etesty.md.gov.cz/et) | Official newer test interface. Static indexing did not reveal usable question data. | Verify playback and replay behavior interactively. |
+| [New eTesty](https://etesty.md.gov.cz/et) | The public group B sample rendered 25 questions, the legal category quotas and 30 minutes. One video looped automatically. Another showed a Play control and accepted an answer before playback. | Inventory both modes and verify replay behavior across all applicable dynamic tasks. |
 | [Paper tests](https://etesty.md.gov.cz/ro/PrintPaperTests) | Official group B random sample facility. | Useful for spot checks only. |
 | [Ministry information response](https://md.gov.cz/Ministerstvo/Zadost-o-poskytnuti-informace-(1)/Poskytnute-informace/Testove-otazky-(1)) | The search index reproduces the Ministry's discussion of rights, hosting and the absence of a public API. The live page presented a verification challenge. | Retain the complete response as review evidence and obtain explicit coverage for intended multimedia uses. |
 
