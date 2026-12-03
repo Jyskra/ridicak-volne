@@ -123,6 +123,15 @@ class BulletinTests(unittest.TestCase):
         entry = self.parse(question(prompt="<p>Prvn� v�ta.</p><p>Druh�.<br>T�et�.</p>"))
         self.assertEqual(entry["text"], "Prvn� v�ta.\nDruh�.\nT�et�.")
 
+    def test_reads_labeled_answers_inside_presentation_wrappers(self):
+        options = (
+            answer("A", "Prvn�")
+            + "<section>" + answer("B", "Druh�", flag="True") + "</section>"
+            + answer("C", "T�et�")
+        )
+        entry = self.parse(question(answers=options))
+        self.assertEqual([item["label"] for item in entry["answers"]], ["A", "B", "C"])
+
     def test_rejects_invalid_correctness_or_changed_markup(self):
         options = [
             answer("A", "Ano", flag="True") + answer("B", "Ne", flag="True"),

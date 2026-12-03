@@ -121,8 +121,10 @@ def media_urls(container: Tag, url: str) -> list[dict]:
     return references
 
 
-def question_answer(row: Tag, url: str) -> tuple[dict, bool]:
-    marker = one(row.select(".answer-checkbox"), "answer label")
+def question_answer(marker: Tag, url: str) -> tuple[dict, bool]:
+    row = marker.parent
+    if row.name != "div" or len(row.select(".answer-checkbox")) != 1:
+        raise SourceError("Unrecognized answer row structure")
     label = text_content(marker)
     if label not in {"A", "B", "C"}:
         raise SourceError(f"Unknown answer label: {label!r}")
@@ -173,8 +175,11 @@ def read_question(panel: Tag, category: int, url: str) -> dict:
         raise SourceError(f"Empty question prompt {question_id}")
 
     container = one(panel.select('[id^="answer-container-"]'), f"{question_id} answers")
-    rows = container.find_all("div", recursive=False)
-    answers = [question_answer(row, url) for row in rows]
+    answer_area = one(panel.select(".AnswersPanel"), f"{question_id} answer area")
+    answer_markers = container.select(".answer-checkbox")
+    if len(answer_markers) != len(answer_area.select(".answer-checkbox")):
+        raise SourceError(f"Answer labels escape the official container for {question_id}")
+    answers = [question_answer(marker, url) for marker in answer_markers]
     labels = [answer["label"] for answer, _ in answers]
     if labels == ["A", "B"]:
         yes_no = {answer["text"].casefold().rstrip(".") for answer, _ in answers}
