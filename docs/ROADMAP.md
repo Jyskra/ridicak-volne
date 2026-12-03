@@ -22,7 +22,9 @@
 - [x] Document rights evidence and open multimedia questions.
 - [x] Define domain boundaries and release gates.
 - [x] Identify the bulletin selectors, explicit correct-answer markers and the versioned PDF URL.
-- [ ] Download and audit the PDF bytes for the same edition.
+- [x] Download the dated PDF and run a preliminary ID check.
+- [x] Cross-check the 1,136 online records across all categories, reconcile 101 group B safe-driving practice IDs, and verify three sampled image digests.
+- [ ] Resolve the PDF text layout and compare its ID set and independently available fields.
 - [ ] Acquire the exact authoritative group B ID set and all required fields.
 - [ ] Independently verify candidate data and document any field-level limitations.
 - [ ] Complete milestones 3–11 in order once the upstream data gates permit.

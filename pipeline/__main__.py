@@ -15,7 +15,7 @@ from pipeline.sources.bulletin import (
     parse_page,
 )
 from pipeline.sources.http import OfficialSource, SourceError, write_atomic
-from pipeline.sources.lesson import LESSON_URL, parse_lesson_ids, read_question
+from pipeline.sources.lesson import LESSON_URL, compare_question, parse_lesson_ids, read_question
 
 
 PAGE_SIZE = 50
@@ -119,7 +119,7 @@ def acquire_candidate(source: OfficialSource, size: int = PAGE_SIZE) -> dict:
     return report
 
 
-def reconcile_b_lesson(source: OfficialSource, candidate: dict) -> dict:
+def reconcile_b_lesson(source: OfficialSource, candidate: dict, *, compare_all: bool = False) -> dict:
     snapshot = html(source, f"{LESSON_URL}3")
     record_ids = parse_lesson_ids(snapshot.text())
     by_record_id = {question["source_record_id"]: question for question in candidate["questions"]}
@@ -130,38 +130,27 @@ def reconcile_b_lesson(source: OfficialSource, candidate: dict) -> dict:
             raise SourceError(f"Unmatched group B safe-driving lesson record {record_id}")
         lesson_questions.append(question)
 
-    record, record_snapshot = read_question(source, record_ids[0])
-    online = lesson_questions[0]
-    online_answers = online["answers"]
-    record_answers = record["answers"]
-    same = (
-        record["id"] == online["id"]
-        and record["points"] == online["points"]
-        and record["text"].split() == online["text"].split()
-        and [answer["text"].split() for answer in record_answers]
-        == [answer["text"].split() for answer in online_answers]
-    )
-    if same:
-        online_correct_index = next(
-            index for index, answer in enumerate(online_answers) if answer["id"] == online["correct_answer_id"]
-        )
-        same = record_answers[online_correct_index]["id"] == record["correct_answer_id"]
-    if not same:
-        raise SourceError(f"The structured lesson sample differs from the bulletin for {online['id']}")
+    selections = lesson_questions if compare_all else lesson_questions[:1]
+    comparison = []
+    for online in selections:
+        record, record_snapshot = read_question(source, online["source_record_id"])
+        fields = compare_question(online, record)
+        comparison.append({
+            "id": online["id"],
+            "source": record_snapshot.evidence(),
+            "differences": fields,
+        })
 
     return {
         "scope": "public-practice-group-b-safe-driving",
         "question_ids": sorted(question["id"] for question in lesson_questions),
         "lesson_source": snapshot.evidence(),
-        "structured_sample": {
-            "id": record["id"],
-            "source": record_snapshot.evidence(),
-            "compared": ["id", "points", "wording", "answer order", "correct choice"],
-        },
+        "structured_comparison": comparison,
+        "compared": ["ID", "points", "wording", "answer order", "correct choice", "media URLs"],
         "limits": [
             "This is the safe-driving lesson only.",
             "The bulletin and structured lesson are served by the same Ministry service.",
-            "The structured record comparison checks one sample and does not verify its media.",
+            "The structured record comparison does not verify media bytes.",
         ],
     }
 
@@ -173,18 +162,28 @@ def main() -> int:
     parser.add_argument("--offline", action="store_true", help="Use cached response bodies only")
     parser.add_argument("--with-pdf", action="store_true", help="Download the candidate's exact PDF")
     parser.add_argument("--with-lesson", action="store_true", help="Reconcile the group B safe-driving lesson")
+    parser.add_argument("--compare-lesson-records", action="store_true", help="Compare every record in the B lesson")
     args = parser.parse_args()
     if (args.with_pdf or args.with_lesson) and args.command != "acquire":
         parser.error("--with-pdf and --with-lesson require acquire")
+    if args.compare_lesson_records and not args.with_lesson:
+        parser.error("--compare-lesson-records requires --with-lesson")
     source = OfficialSource(args.work_dir / "evidence", offline=args.offline)
     try:
         if args.command == "acquire":
             candidate = acquire_candidate(source)
             print(f"Cross-checked {len(candidate['questions'])} online records across all categories.")
             if args.with_lesson:
-                scope = reconcile_b_lesson(source, candidate)
+                scope = reconcile_b_lesson(source, candidate, compare_all=args.compare_lesson_records)
                 candidate["lesson_scope_evidence"] = scope
                 print(f"Matched {len(scope['question_ids'])} group B safe-driving practice IDs.")
+                rows = scope["structured_comparison"]
+                differences = [row for row in rows if row["differences"]]
+                print(f"Compared {len(rows)} structured records. {len(differences)} differ.")
+                if differences:
+                    report_path = args.work_dir / f"lesson-differences-{candidate['release']}.json"
+                    write_atomic(report_path, (json.dumps(differences, ensure_ascii=False) + "\n").encode())
+                    raise SourceError("Structured lesson records differ from the bulletin. See the local report.")
             if args.with_pdf:
                 pdf_url = candidate["release_pdf"]
                 pdf = source.get(pdf_url, content_types={"application/pdf"}, max_bytes=PDF_LIMIT)

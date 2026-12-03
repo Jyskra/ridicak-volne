@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: official-source-${{ ((github.event_name == 'workflow_dispatch' && inputs.audit) || (github.event_name == 'pull_request' && contains(fromJSON('["data-audit","pdf-audit"]'), github.event.label.name))) && 'audit' || 'probe' }}
+  group: official-source-${{ ((github.event_name == 'workflow_dispatch' && inputs.audit) || github.event.label.name == 'pdf-audit') && 'pdf' || github.event.label.name == 'data-audit' && 'lesson' || 'probe' }}
   cancel-in-progress: false
 
 jobs:
@@ -61,7 +61,7 @@ jobs:
           if [ "$FULL_PDF" = "true" ]; then
             .venv/bin/python -m pipeline acquire --with-pdf --with-lesson
           else
-            .venv/bin/python -m pipeline acquire --with-lesson
+            .venv/bin/python -m pipeline acquire --with-lesson --compare-lesson-records
           fi
       - name: Compare question IDs with the archived PDF
         if: (github.event_name == 'workflow_dispatch' && inputs.audit) || (github.event_name == 'pull_request' && github.event.label.name == 'pdf-audit')

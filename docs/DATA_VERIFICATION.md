@@ -14,3 +14,10 @@ Research date: 3 December 2026.
 The initial approved group B count is zero. The web listing's page total is not an authoritative question count. Candidate data require exact IDs and independent field verification. A fixture result is not live or independent source evidence.
 
 The public listing contains at least one two-choice question with two complete statements, [RP2110009](https://etesty.md.gov.cz/co/DLTest/AnswerDetailSt?id=5378&qn=7). Preserve the official alternatives and flag such records for independent review. The group B safe-driving lesson is only one part of group applicability. Section 17 also sets group-specific topic scope for vehicle conditions and related regulations.
+
+## Executed checks
+
+- The [full online check](https://github.com/Jyskra/ridicak-volne/actions/runs/47188612453) cross-checked 1,136 records between the all-question view and the seven category listings. It reconciled all 101 records from the public group B safe-driving lesson and compared a structured sample against its bulletin entry.
+- The same run verified the published digests of three image-only options on one official question.
+- The [first PDF comparison](https://github.com/Jyskra/ridicak-volne/actions/runs/47187499204) retrieved the dated PDF and extracted text. The strict bracketed-header parser recognized zero question IDs. Keep this release unapproved until the independent representation can be reconciled.
+- [CI](https://github.com/Jyskra/ridicak-volne/actions/runs/47188971512) passed the 39 Python tests covering source parsing, verification, release consistency and failure handling.

@@ -240,8 +240,8 @@ class BulletinTests(unittest.TestCase):
         self.assertIsNone(online["groups"])
         record["correctAnswerId"] = 1
         inputs[question_url] = json.dumps(record)
-        with self.assertRaisesRegex(SourceError, "differs from the bulletin"):
-            reconcile_b_lesson(MemorySource(inputs), {"questions": [online]})
+        scope = reconcile_b_lesson(MemorySource(inputs), {"questions": [online]})
+        self.assertEqual(scope["structured_comparison"][0]["differences"], ["correct option"])
 
     def test_rejects_invalid_category(self):
         with self.assertRaisesRegex(SourceError, "Unknown bulletin category"):

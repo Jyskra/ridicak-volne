@@ -172,6 +172,46 @@ def read_question(source: OfficialSource, numeric_id: int) -> tuple[dict, Snapsh
     return parse_question(snapshot.text(), numeric_id), snapshot
 
 
+def compare_question(online: dict, record: dict) -> list[str]:
+    differences = []
+    for field in ("id", "points"):
+        if online[field] != record[field]:
+            differences.append(field)
+    if online["source_record_id"] != record["numeric_id"]:
+        differences.append("numeric ID")
+    if online["text"].split() != record["text"].split():
+        differences.append("question wording")
+    if not same_media(online["media"], record["raw_media"]):
+        differences.append("question media")
+
+    online_answers, record_answers = online["answers"], record["answers"]
+    if len(online_answers) != len(record_answers):
+        differences.append("answer count")
+        return differences
+
+    for first, second in zip(online_answers, record_answers):
+        record_text = second["text"].split()
+        if second["raw_media"] is not None and record_text == ["."] and not first["text"]:
+            record_text = []
+        if first["text"].split() != record_text:
+            differences.append(f"option {first['label']} wording or order")
+        if not same_media(first["media"], second["raw_media"]):
+            differences.append(f"option {first['label']} media")
+        if (first["id"] == online["correct_answer_id"]) != (second["id"] == record["correct_answer_id"]):
+            differences.append("correct option")
+    return list(dict.fromkeys(differences))
+
+
+def same_media(online: list[dict], record: dict | None) -> bool:
+    if record is None:
+        return not online
+    raw_url = record.get("mediaUrl")
+    if not isinstance(raw_url, str) or not raw_url:
+        return False
+    url = official_url(urljoin(QUESTION_URL, raw_url))
+    return [asset["url"] for asset in online] == [url]
+
+
 def probe_lesson(source: OfficialSource, lesson_id: int = 3) -> dict:
     if type(lesson_id) is not int or lesson_id not in LESSON_IDS:
         raise SourceError("Unknown public practice lesson")
