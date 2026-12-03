@@ -15,6 +15,7 @@ from pipeline.sources.bulletin import (
     parse_page,
 )
 from pipeline.sources.http import OfficialSource, SourceError, write_atomic
+from pipeline.sources.lesson import LESSON_URL, parse_lesson_ids, read_question
 
 
 PAGE_SIZE = 50
@@ -87,6 +88,8 @@ def acquire_candidate(source: OfficialSource, size: int = PAGE_SIZE) -> dict:
         raise SourceError("The published bulletin changed during acquisition")
 
     online = [categories[question_id] for question_id in sorted(categories)]
+    if len({question["source_record_id"] for question in online}) != len(online):
+        raise SourceError("The bulletin assigned one numeric source record ID to several questions")
     report = {
         "schema_version": 1,
         "release": release.date,
@@ -116,20 +119,72 @@ def acquire_candidate(source: OfficialSource, size: int = PAGE_SIZE) -> dict:
     return report
 
 
+def reconcile_b_lesson(source: OfficialSource, candidate: dict) -> dict:
+    snapshot = html(source, f"{LESSON_URL}3")
+    record_ids = parse_lesson_ids(snapshot.text())
+    by_record_id = {question["source_record_id"]: question for question in candidate["questions"]}
+    lesson_questions = []
+    for record_id in record_ids:
+        question = by_record_id.get(record_id)
+        if question is None or question["category"] != "safe-driving":
+            raise SourceError(f"Unmatched group B safe-driving lesson record {record_id}")
+        lesson_questions.append(question)
+
+    record, record_snapshot = read_question(source, record_ids[0])
+    online = lesson_questions[0]
+    online_answers = online["answers"]
+    record_answers = record["answers"]
+    same = (
+        record["id"] == online["id"]
+        and record["points"] == online["points"]
+        and record["text"].split() == online["text"].split()
+        and [answer["text"].split() for answer in record_answers]
+        == [answer["text"].split() for answer in online_answers]
+    )
+    if same:
+        online_correct_index = next(
+            index for index, answer in enumerate(online_answers) if answer["id"] == online["correct_answer_id"]
+        )
+        same = record_answers[online_correct_index]["id"] == record["correct_answer_id"]
+    if not same:
+        raise SourceError(f"The structured lesson sample differs from the bulletin for {online['id']}")
+
+    return {
+        "scope": "public-practice-group-b-safe-driving",
+        "question_ids": sorted(question["id"] for question in lesson_questions),
+        "lesson_source": snapshot.evidence(),
+        "structured_sample": {
+            "id": record["id"],
+            "source": record_snapshot.evidence(),
+            "compared": ["id", "points", "wording", "answer order", "correct choice"],
+        },
+        "limits": [
+            "This is the safe-driving lesson only.",
+            "The bulletin and structured lesson are served by the same Ministry service.",
+            "The structured record comparison checks one sample and does not verify its media.",
+        ],
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["discover", "sample", "acquire", "pdf"])
     parser.add_argument("--work-dir", type=Path, default=Path(".work"))
     parser.add_argument("--offline", action="store_true", help="Use cached response bodies only")
     parser.add_argument("--with-pdf", action="store_true", help="Download the candidate's exact PDF")
+    parser.add_argument("--with-lesson", action="store_true", help="Reconcile the group B safe-driving lesson")
     args = parser.parse_args()
-    if args.with_pdf and args.command != "acquire":
-        parser.error("--with-pdf requires acquire")
+    if (args.with_pdf or args.with_lesson) and args.command != "acquire":
+        parser.error("--with-pdf and --with-lesson require acquire")
     source = OfficialSource(args.work_dir / "evidence", offline=args.offline)
     try:
         if args.command == "acquire":
             candidate = acquire_candidate(source)
             print(f"Cross-checked {len(candidate['questions'])} online records across all categories.")
+            if args.with_lesson:
+                scope = reconcile_b_lesson(source, candidate)
+                candidate["lesson_scope_evidence"] = scope
+                print(f"Matched {len(scope['question_ids'])} group B safe-driving practice IDs.")
             if args.with_pdf:
                 pdf_url = candidate["release_pdf"]
                 pdf = source.get(pdf_url, content_types={"application/pdf"}, max_bytes=PDF_LIMIT)

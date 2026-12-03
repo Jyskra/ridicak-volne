@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 from urllib.error import HTTPError
 
-from pipeline.__main__ import acquire_candidate, read_category
+from pipeline.__main__ import acquire_candidate, read_category, reconcile_b_lesson
 from pipeline.sources.bulletin import discover_release, page_url, parse_page
 from pipeline.sources.http import OfficialSource, Snapshot, SourceError, digest
 
@@ -47,7 +47,7 @@ def question(question_id="RP0000001", *, prompt="<div>P��li� �lu�ou�
         <span class="QuestionChangeDate">(08.10.2026 0:00:00)</span>
       </div>
       <div class="QuestionImagePanel">{prompt}</div>
-      <div class="AnswersPanel"><div id="answer-container-1"><hr>{answers}</div></div>
+    <div class="AnswersPanel"><div id="answer-container-{int(question_id[2:])}"><hr>{answers}</div></div>
     </div>
     """
 
@@ -210,6 +210,38 @@ class BulletinTests(unittest.TestCase):
 
         with self.assertRaisesRegex(SourceError, "changed during acquisition"):
             acquire_candidate(ChangingSource(pages), size=10)
+
+    def test_reconciles_group_b_lesson_without_activating_group_membership(self):
+        lesson_url = SOURCE + "/ro/DLArea/Index?id=3"
+        question_url = SOURCE + "/api/v1/PublicWeb/Question/1"
+        online = parse_page(page(question()), 53, page_url(53, 1, 1)).questions[0]
+        record = {
+            "id": 1,
+            "questionCode": online["id"],
+            "pointsCount": online["points"],
+            "basketScopeId": 10,
+            "validFrom": "2026-10-08T00:00:00",
+            "validTo": "2099-12-31T00:00:00",
+            "questionText": online["text"],
+            "mediaContent": None,
+            "questionAnswers": [
+                {"answerId": index, "sortOrder": index, "mediaContent": None,
+                 "multilingualAnswerTexts": {"cs": option["text"]}}
+                for index, option in enumerate(online["answers"], start=1)
+            ],
+            "correctAnswerId": 2,
+        }
+        inputs = {
+            lesson_url: "<script>const questionList=[1];</script>",
+            question_url: json.dumps(record),
+        }
+        scope = reconcile_b_lesson(MemorySource(inputs), {"questions": [online]})
+        self.assertEqual(scope["question_ids"], [online["id"]])
+        self.assertIsNone(online["groups"])
+        record["correctAnswerId"] = 1
+        inputs[question_url] = json.dumps(record)
+        with self.assertRaisesRegex(SourceError, "differs from the bulletin"):
+            reconcile_b_lesson(MemorySource(inputs), {"questions": [online]})
 
     def test_rejects_invalid_category(self):
         with self.assertRaisesRegex(SourceError, "Unknown bulletin category"):

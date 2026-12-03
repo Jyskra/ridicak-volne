@@ -19,3 +19,5 @@ To compare the candidate's ID set with a separately retrieved bulletin PDF, inst
     python -m pipeline.pdf_audit --candidate .work/candidate-2026-10-08.json --pdf .work/bulletin-2026-10-08.pdf
 
 The diagnostic hashes its inputs and reports exact ID set differences and duplicate header IDs. PDF origin, release scope, layout and field agreement still need verification. Use `--offline` on the acquisition commands to reproduce a candidate from previously cached evidence.
+
+The public Ministry practice lesson also exposes structured records through its own client. Use `python -m pipeline.sources.lesson --lesson 3` for one read-only probe. The `--with-lesson` acquisition flag reconciles the complete group B safe-driving lesson ID set with the online bulletin, then compares one structured question against its bulletin entry. It does not derive complete examination applicability, verify the media, or replace the independent PDF comparison.
