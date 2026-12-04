@@ -1,5 +1,12 @@
 {
   "workflow": "https://github.com/Jyskra/ridicak-volne/actions/runs/47437915995/job/145407729717",
+  "additionalCheck": {
+    "code": "RP2509029",
+    "source": "Official SHA-256 and full Chrome playback",
+    "durationSeconds": 26.04,
+    "width": 1920,
+    "decodedFrames": 651
+  },
   "decoded": {
     "RP2509006": {
       "sha256": "1b632bcfafd2af3d8673fe7d903c312031423af3a71528ef5dd11946560499d8",
@@ -92,6 +99,10 @@
     "RP2509028": {
       "sha256": "b375a9bf455ec47406f0d463dc21cc6bd80561e959a99da3ee2db9aaa8981f72",
       "bytes": 16620371
+    },
+    "RP2509029": {
+      "sha256": "43a27534f6f6c47b3e1fc5902f2711b09f7b38b852bbc24b2e3f2af1ab5016ac",
+      "bytes": 25987480
     }
   }
 }
