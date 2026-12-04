@@ -6,7 +6,17 @@ const MEDIA = new Set(__BUILD_MEDIA__);
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(FILES.map((path) => new Request(path, { cache: "reload" })));
+    await cache.addAll(FILES.filter((path) => !path.startsWith("./media/"))
+      .map((path) => new Request(path, { cache: "reload" })));
+    await Promise.all(FILES.filter((path) => path.startsWith("./media/")).map(async (path) => {
+      // Question images have content-addressed paths, so an older release can supply them.
+      const existing = await caches.match(path);
+      if (existing) {
+        await cache.put(path, existing);
+      } else {
+        await cache.add(new Request(path, { cache: "reload" }));
+      }
+    }));
     await self.skipWaiting();
   })());
 });

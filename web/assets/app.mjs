@@ -447,7 +447,8 @@ function catalogue() {
       </select></label>
       <label>Stav <select id="question-filter">
         <option value="all">Všechny</option>
-        <option value="ready">K procvičování</option>
+        <option value="ready">K běžnému procvičování</option>
+        <option value="video">Procvičování s videem</option>
         <option value="source">Pouze oficiální zdroj</option>
         <option value="unseen">Ještě neprocvičené</option>
         <option value="mistakes">Poslední odpověď chybná</option>
@@ -474,7 +475,8 @@ function catalogueMatches() {
     if (topic !== "all" && topic !== question.category) return false;
     if (group === "unknown" ? question.groups.length : group !== "all" && !question.groups.includes(group)) return false;
     if (filter === "ready" && question.status !== "ready") return false;
-    if (filter === "source" && question.status === "ready") return false;
+    if (filter === "video" && !question.videoPractice) return false;
+    if (filter === "source" && (question.status === "ready" || question.videoPractice)) return false;
     const entry = Object.hasOwn(state.progress.questions, question.id) ? state.progress.questions[question.id] : null;
     const current = entry?.revision === question.revision ? entry : null;
     if (filter === "unseen" && (current || question.status !== "ready")) return false;
