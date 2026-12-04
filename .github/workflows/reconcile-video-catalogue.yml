@@ -1,0 +1,39 @@
+name: Reconcile video answers with official eTesty
+on:
+  push:
+    branches: [audit/catalogue-playback]
+    paths: [.github/workflows/reconcile-video-catalogue.yml]
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install -r requirements-pipeline.txt
+      - name: Reconcile verified video questions
+        run: PYTHONPATH=. python3 scripts/reconcile-video-catalogue.py web/data/catalogue.json
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: develop/aqua-and-catalogue
+          path: release
+          persist-credentials: false
+      - name: Commit only the verified catalogue data
+        env:
+          VIDEO_CATALOGUE_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cp web/data/catalogue.json release/web/data/catalogue.json
+          cd release
+          node scripts/build.mjs
+          git add -- web/data/catalogue.json
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add the individually verified official video answer keys'
+          auth="$(printf 'x-access-token:%s' "$VIDEO_CATALOGUE_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" git push origin HEAD:refs/heads/develop/aqua-and-catalogue
