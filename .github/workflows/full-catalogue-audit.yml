@@ -1,0 +1,54 @@
+name: Audit the official catalogue
+on:
+  push:
+    branches: [audit/full-catalogue]
+    paths: [.github/workflows/full-catalogue-audit.yml]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install -r requirements-pipeline.txt Pillow==13.0.0
+      - name: Install a local video decoder
+        continue-on-error: true
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Reconcile the complete official bulletin and verify media
+        run: python3 -m pipeline.catalogue
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: develop/full-catalogue
+          path: release
+          persist-credentials: false
+      - name: Validate the catalogue and static build
+        run: |
+          set -euo pipefail
+          cp .work/catalogue/catalogue.json release/web/data/catalogue.json
+          cp .work/catalogue/audit.md release/docs/CATALOGUE_AUDIT.md
+          mkdir -p release/web/media
+          cp -a .work/catalogue/media/. release/web/media/
+          cd release
+          node --test tests/model.test.mjs
+          node scripts/build.mjs
+      - name: Commit only the reviewed catalogue projection and verified still images
+        working-directory: release
+        env:
+          CATALOGUE_PUSH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -- web/data/catalogue.json web/media docs/CATALOGUE_AUDIT.md
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add the audited official all-groups question catalogue'
+          auth="$(printf 'x-access-token:%s' "$CATALOGUE_PUSH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" git push origin HEAD:refs/heads/develop/full-catalogue
