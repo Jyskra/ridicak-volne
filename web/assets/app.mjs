@@ -1,6 +1,6 @@
 import {
   chooseAnswer, createSession, emptyProgress, expireSession, finishSession, progressSummary,
-  GROUPS, prepareCatalogue, recordSession, remainingMs, scoreSession, supportsSessionVersion, TOPICS,
+  GROUPS, officialVideoUrl, prepareCatalogue, recordSession, remainingMs, scoreSession, supportsSessionVersion, TOPICS,
   validateProgress, validateSession,
 } from "./model.mjs";
 import { releases } from "./releases.mjs";
@@ -314,12 +314,50 @@ function lesson() {
   </nav></div>`;
 }
 
+function videoPracticeForm(question) {
+  const { choices } = question.videoPractice;
+  return `<details class="video-practice">
+    <summary>Odpovědět po přehrání videa</summary>
+    <div class="choice-list" role="group" aria-label="Možnosti odpovědi k videu" data-video-question="${question.id}">
+      ${choices.map((choice, index) => `<button type="button" class="choice" data-action="video-answer" data-value="${escapeHtml(choice.id)}">
+        <span class="choice-key">${String.fromCharCode(65 + index)}</span><span class="choice-text">${escapeHtml(choice.text)}</span>
+        <span class="choice-state" hidden></span>
+      </button>`).join("")}
+      <p class="notice" role="status" hidden></p>
+    </div>
+  </details>`;
+}
+
+function answerVideoQuestion(button) {
+  const group = button.closest("[data-video-question]");
+  const practice = catalogueEntries.get(group?.dataset.videoQuestion)?.videoPractice;
+  if (!practice || button.getAttribute("aria-disabled") === "true") return;
+  const correct = button.dataset.value === practice.correctId;
+  for (const choice of group.querySelectorAll("button")) {
+    const matches = choice.dataset.value === practice.correctId;
+    choice.setAttribute("aria-disabled", "true");
+    choice.classList.toggle("is-correct", matches);
+    choice.classList.toggle("is-incorrect", !correct && choice === button);
+    if (matches || choice === button) {
+      const label = choice.querySelector(".choice-state");
+      label.textContent = matches ? "Správně" : "Tvoje odpověď";
+      label.hidden = false;
+    }
+  }
+  const result = group.querySelector("[role=status]");
+  result.classList.add(correct ? "is-correct" : "is-incorrect");
+  result.textContent = correct ? "Správná odpověď." : "Chybná odpověď. Správná možnost je označená výše.";
+  result.hidden = false;
+}
+
 function item(question, { selected, fromCatalogue = false } = {}) {
+  const videoUrl = fromCatalogue ? officialVideoUrl(question) : undefined;
+  const videoPractice = videoUrl && question.videoPractice;
   const status = {
     missing: "Druhý oficiální záznam nebyl dostupný.",
     disputed: "Oficiální záznamy se v některém poli rozcházejí.",
     inactive: "Otázka je mimo interval platnosti uvedený ve zdroji.",
-    video: "Otázka vyžaduje video. Otevři ji v oficiálních eTestech.",
+    video: videoPractice ? "Po přehrání videa na eTestech můžeš odpovědět tady v katalogu." : "Otázka vyžaduje video. Otevři ji v oficiálních eTestech.",
     media: "Potřebné médium se nepodařilo ověřit nebo zpřístupnit.",
     layout: "Otázka potřebuje způsob zobrazení z oficiálních eTestů.",
   }[question.status];
@@ -331,7 +369,8 @@ function item(question, { selected, fromCatalogue = false } = {}) {
     ? `Ověřeno pro ${question.groups.join(", ")}` : "Skupina neověřená"}</span>` : "";
   return `<details class="catalogue-item">
     <summary><span class="question-code">${escapeHtml(question.id)}</span><strong>${escapeHtml(question.text) || "Otázka s médiem"}</strong>
-      ${status ? '<span class="catalogue-source-label">Pouze v eTestech</span>' : ""}
+      ${videoPractice ? '<span class="catalogue-source-label">Procvičování s videem</span>'
+        : status ? '<span class="catalogue-source-label">Pouze v eTestech</span>' : ""}
       ${group}
     </summary>
     ${meta}
@@ -348,8 +387,12 @@ function item(question, { selected, fromCatalogue = false } = {}) {
     ${explanation(question)}`}
     <div class="catalogue-actions button-row">
       ${fromCatalogue && !status ? button("Procvičit otázku", "catalogue-one", { value: question.id, primary: true }) : ""}
-      <a href="${escapeHtml(question.sourceUrl)}" target="_blank" rel="noopener noreferrer">${status ? "Otevřít v oficiálních eTestech" : "Oficiální zdroj"}</a>
+      ${videoUrl ? `<a class="button ${videoPractice ? "primary" : "secondary"}" href="${escapeHtml(videoUrl)}"
+        target="_blank" rel="noopener noreferrer">Přehrát video na eTestech</a>` : ""}
+      <a href="${escapeHtml(status && fromCatalogue ? `${question.sourceUrl}#:~:text=${question.id}` : question.sourceUrl)}"
+        target="_blank" rel="noopener noreferrer">${status ? "Otevřít v oficiálních eTestech" : "Oficiální zdroj"}</a>
     </div>
+    ${videoPractice ? videoPracticeForm(question) : ""}
   </details>`;
 }
 
@@ -437,7 +480,7 @@ function catalogueMatches() {
     if (filter === "unseen" && (current || question.status !== "ready")) return false;
     if (filter === "mistakes" && current?.lastCorrect !== false) return false;
     if (!terms.length) return true;
-    const searchable = fold([question.id, question.text, ...(question.choices ?? []).map(({ text }) => text)].join(" "));
+    const searchable = fold([question.id, question.text, ...(question.choices ?? question.videoPractice?.choices ?? []).map(({ text }) => text)].join(" "));
     return terms.every((term) => searchable.includes(term));
   });
 }
@@ -502,7 +545,9 @@ function changelog() {
     ...current,
     app: [...current.app, "Přehled celého katalogu, hledání podle kódu či slov a filtr skupiny."],
     questions: [...current.questions, `Katalog pokrývá ${dataset.entries.length} záznamů věstníku.
-      K procvičování je ${dataset.questions.length} otázek.`],
+      K běžnému procvičování je ${dataset.questions.length} otázek.`,
+      ...(dataset.entries.some(({ videoPractice }) => videoPractice)
+        ? ["U ověřených videootázek lze po přehrání klipu na eTestech odpovědět přímo v katalogu."] : [])],
   }, ...previous] : releases;
   return `${heading("Co se změnilo")}
     <div class="changelog">${entries.map(({ date, app, questions: changes }) => `<article class="release-entry">
@@ -586,6 +631,7 @@ main.addEventListener("click", (event) => {
   notice = "";
   try {
     updateClock();
+    if (action === "video-answer") return answerVideoQuestion(element);
     if (action === "start") return start(value);
     if (action === "catalogue-start") {
       return start("practice:10", catalogueMatches().filter(({ status }) => status === "ready").map(({ id }) => id));

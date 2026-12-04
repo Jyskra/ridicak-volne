@@ -19,6 +19,30 @@ jobs:
       - run: node --check web/assets/app.mjs
       - run: node --test tests/model.test.mjs
       - run: node scripts/build.mjs
+      - name: Measure first-visit download
+        if: github.head_ref == 'develop/aqua-and-catalogue'
+        run: |
+          python3 - <<'PY'
+          import gzip, json, re
+          from pathlib import Path
+          dist = Path("dist")
+          worker = (dist / "sw.js").read_text()
+          files = json.loads(re.search(r"^const FILES = (\[.*\]);$", worker, re.M)[1])
+          base = [dist / path for path in files if path != "./"]
+          media = [path for path in base if path.parent.name == "media"]
+          body = [path for path in base if path not in media] + [dist / "sw.js"]
+          text_exts = {".html", ".js", ".css", ".mjs", ".json", ".txt", ".webmanifest", ".ttf"}
+          encoded = sum(len(gzip.compress(path.read_bytes())) if path.suffix in text_exts else path.stat().st_size
+                        for path in body)
+          print("DOWNLOAD", json.dumps({
+              "baseBytesEstimatedGzip": encoded,
+              "baseBytesRaw": sum(path.stat().st_size for path in body),
+              "offlineImageCount": len(media),
+              "offlineImageBytes": sum(path.stat().st_size for path in media),
+              "catalogueBytesGzip": len(gzip.compress(next(dist.glob("releases/*/data/catalogue.json")).read_bytes())),
+              "fontBytesGzip": len(gzip.compress(next(dist.glob("releases/*/assets/*.ttf")).read_bytes())),
+          }))
+          PY
       - run: python3 -m venv .venv
       - run: .venv/bin/python -m pip install playwright==1.60.0
       - name: Run browser flows in Chrome

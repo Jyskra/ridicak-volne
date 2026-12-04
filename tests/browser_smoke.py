@@ -74,7 +74,7 @@ class BrowserSmokeTests(unittest.TestCase):
                 canvas: getComputedStyle(document.body).backgroundColor,
                 primary: getComputedStyle(document.querySelector('.home-actions .primary')).backgroundColor,
                 font: getComputedStyle(document.body).fontFamily,
-                fontLoaded: [...document.fonts].some((font) => font.family === 'Atkinson Hyperlegible Next' && font.status === 'loaded'),
+                fontLoaded: [...document.fonts].some((font) => font.family.includes('Atkinson Hyperlegible Next') && font.status === 'loaded'),
                 nav: getComputedStyle(document.querySelector('.site-nav')).display,
                 topics: getComputedStyle(document.querySelector('.topic-list')).listStyleType,
             };
@@ -125,7 +125,7 @@ class BrowserSmokeTests(unittest.TestCase):
         self.page.get_by_role("link", name="Otázky", exact=True).click()
         self.page.get_by_role("searchbox", name="Najít otázku").fill(item["id"].lower())
         expect(self.page.locator("#catalogue-count")).to_have_text("1–1 z 1 otázek")
-        self.page.locator(".catalogue-item summary").click()
+        self.page.locator(".catalogue-item > summary").click()
         expect(self.page.locator(".catalogue-item")).to_contain_text("Správná odpověď")
         for width in (320, 390, 768, 1024, 1440):
             self.page.set_viewport_size({"width": width, "height": 780})
@@ -291,17 +291,44 @@ class BrowserSmokeTests(unittest.TestCase):
         query = self.page.get_by_role("searchbox", name="Najít otázku")
         self.page.get_by_label("Ověřená skupina").select_option("unknown")
         query.fill(unknown["id"])
-        self.page.locator(".catalogue-item summary").click()
+        self.page.locator(".catalogue-item > summary").click()
         expect(self.page.get_by_text("Skupina neověřená", exact=True).last).to_be_visible()
         expect(self.page.get_by_role("button", name="Procvičit otázku")).to_be_enabled()
         self.page.get_by_label("Ověřená skupina").select_option("B")
         expect(self.page.locator("#catalogue-count")).to_have_text("0 otázek")
         self.page.get_by_label("Ověřená skupina").select_option("all")
         query.fill(unavailable["id"])
-        self.page.locator(".catalogue-item summary").click()
+        self.page.locator(".catalogue-item > summary").click()
         expect(self.page.get_by_role("link", name="Otevřít v oficiálních eTestech")).to_be_visible()
         expect(self.page.get_by_role("button", name="Procvičit z výběru")).to_be_disabled()
         expect(self.page.get_by_role("button", name="Procvičit otázku")).to_have_count(0)
+
+    def test_catalogue_video_answers_use_an_external_clip(self):
+        if not self.catalogue:
+            self.skipTest("Full catalogue has not been generated")
+        video = next((q for q in self.catalogue["questions"] if q.get("videoPractice")), None)
+        if not video:
+            self.skipTest("The current build has no catalogue video practice")
+
+        self.page.get_by_role("link", name="Otázky", exact=True).click()
+        self.page.get_by_role("searchbox", name="Najít otázku").fill(video["id"])
+        self.page.locator(".catalogue-item > summary").click()
+        expect(self.page.get_by_role("link", name="Přehrát video na eTestech")).to_have_attribute(
+            "href", video["media"][0]["url"],
+        )
+        expect(self.page.get_by_role("link", name="Otevřít v oficiálních eTestech")).to_have_attribute(
+            "href", video["sourceUrl"] + "#:~:text=" + video["id"],
+        )
+        expect(self.page.get_by_role("button", name="Procvičit z výběru")).to_be_disabled()
+        expect(self.page.locator("video, iframe")).to_have_count(0)
+        self.page.get_by_text("Odpovědět po přehrání videa", exact=True).click()
+        practice = video["videoPractice"]
+        wrong = next(choice for choice in practice["choices"] if choice["id"] != practice["correctId"])
+        self.page.locator(f'[data-action="video-answer"][data-value="{wrong["id"]}"]').click()
+        expect(self.page.locator(".video-practice [role=status]")).to_contain_text("Chybná odpověď")
+        expect(self.page.locator(".video-practice .choice.is-correct")).to_have_attribute(
+            "data-value", practice["correctId"],
+        )
 
     def test_image_question_and_review_at_supported_widths(self):
         question = next((q for q in self.questions.values() if q.get("image")), None)
@@ -326,7 +353,7 @@ class BrowserSmokeTests(unittest.TestCase):
                 self.assert_fits(page)
                 page.get_by_role("link", name="Otázky", exact=True).click()
                 page.get_by_role("searchbox", name="Najít otázku").fill(question["id"])
-                page.locator(".catalogue-item summary").click()
+                page.locator(".catalogue-item > summary").click()
                 expect(page.get_by_role("button", name="Procvičit otázku")).to_be_visible()
                 self.assert_fits(page)
                 page.get_by_role("button", name="Procvičit otázku").click()
@@ -370,14 +397,14 @@ class BrowserSmokeTests(unittest.TestCase):
         ))
         self.page.get_by_role("link", name="Otázky", exact=True).click()
         self.page.get_by_role("searchbox", name="Najít otázku").fill(question["id"])
-        self.page.locator(".catalogue-item summary").click()
+        self.page.locator(".catalogue-item > summary").click()
         self.page.wait_for_function(
             "async (path) => Boolean(await caches.match(new URL(path, location.href)))", arg=image_path,
         )
         self.context.set_offline(True)
         self.page.reload()
         self.page.get_by_role("searchbox", name="Najít otázku").fill(question["id"])
-        self.page.locator(".catalogue-item summary").click()
+        self.page.locator(".catalogue-item > summary").click()
         self.page.wait_for_function("document.querySelector('.question-media img').naturalWidth > 0")
 
     def test_existing_progress_and_session_restore_in_catalogue_release(self):

@@ -771,6 +771,11 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .catalogue-actions a { display: inline-flex; align-items: center; min-height: 48px; font-size: .89rem; }
 .answer-review { margin: .18rem .55rem .18rem 1rem; padding-left: 1.3rem; }
 .answer-review li { padding: .18rem .28rem; white-space: pre-line; }
+.video-practice { margin-top: .5rem; border-top: 1px solid var(--rule); }
+.video-practice summary { min-height: 48px; }
+.video-practice .choice-list { margin-top: .35rem; }
+.video-practice .choice { width: 100%; }
+
 .answer-review .is-correct { border-radius: var(--tile-radius); background: var(--correct-surface); color: var(--correct); }
 .answer-review li :is(strong, span) { margin-inline-start: .36rem; font-size: .78rem; font-weight: 760; }
 
