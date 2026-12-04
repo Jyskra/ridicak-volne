@@ -1,6 +1,8 @@
 """Run the testing branch's core flow in real Chromium."""
 
+from base64 import b64decode
 from functools import partial
+from hashlib import sha256
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
@@ -25,6 +27,7 @@ class BrowserSmokeTests(unittest.TestCase):
     def setUpClass(cls):
         directory = ROOT / "dist"
         dataset = json.loads((directory / "data/practice.json").read_text(encoding="utf-8"))
+        cls.dataset = dataset
         cls.questions = {question["id"]: question for question in dataset["questions"]}
         handler = partial(QuietHandler, directory=directory)
         cls.server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
@@ -47,7 +50,7 @@ class BrowserSmokeTests(unittest.TestCase):
         self.page.on("pageerror", lambda error: self.errors.append(str(error)))
         self.addCleanup(self.context.close)
         self.page.goto(self.origin)
-        expect(self.page.get_by_role("heading", level=1)).to_contain_text("Připrav se")
+        expect(self.page.get_by_role("heading", level=1)).to_contain_text("Příprava na řidičák")
 
     def state(self):
         return self.page.evaluate("(key) => JSON.parse(localStorage.getItem(key))", STORAGE_KEY)
@@ -64,17 +67,19 @@ class BrowserSmokeTests(unittest.TestCase):
         for index in range(5):
             self.answer(correctly=index != 0)
             if index == 0:
-                expect(self.page.get_by_role("status")).to_contain_text("není správná")
+                expect(self.page.get_by_role("status")).to_contain_text("Chybná odpověď")
                 self.page.reload()
-                expect(self.page.get_by_role("status")).to_contain_text("není správná")
-            action = "Vyhodnotit" if index == 4 else "Další otázka"
+                expect(self.page.get_by_role("status")).to_contain_text("Chybná odpověď")
+            action = "Odevzdat" if index == 4 else "Další otázka"
             self.page.get_by_role("button", name=action, exact=True).click()
         expect(self.page.get_by_role("heading", name="Výsledek tréninku")).to_be_visible()
         self.assertEqual(self.state()["progress"]["history"][0]["correct"], 4)
-        self.page.get_by_role("button", name="Zopakovat chyby", exact=True).click()
+        self.page.get_by_role("button", name="Přejít k chybným otázkám").click()
+        expect(self.page.get_by_role("heading", name="Chybné otázky")).to_be_focused()
+        self.page.get_by_role("button", name="Procvičit chyby", exact=True).click()
         self.assertEqual(len(self.state()["session"]["questionIds"]), 1)
         self.answer()
-        self.page.get_by_role("button", name="Vyhodnotit", exact=True).click()
+        self.page.get_by_role("button", name="Odevzdat", exact=True).click()
         self.page.get_by_role("link", name="Pokrok", exact=True).click()
         self.page.reload()
         expect(self.page.get_by_role("heading", name="Historie tréninků")).to_be_visible()
@@ -96,13 +101,16 @@ class BrowserSmokeTests(unittest.TestCase):
         self.assertFalse(self.errors)
 
     def test_timed_session_does_not_pause_and_expires_on_reload(self):
-        self.page.get_by_role("link", name="Procvičování", exact=True).click()
-        self.page.get_by_role("button", name="Spustit trénink na čas").click()
+        self.page.get_by_role("link", name="Zkouška nanečisto", exact=True).click()
+        self.page.get_by_role("button", name="Spustit časovaný trénink").click()
+        expect(self.page.get_by_role("link", name="Co se změnilo")).to_be_hidden()
         self.answer()
-        self.assertFalse(self.page.get_by_text("Správná odpověď.", exact=True).count())
+        self.assertFalse(self.page.locator(".choice-state").count())
+        self.page.get_by_role("button", name="Označit otázku").click()
         before = self.state()["session"]["deadline"]
         self.page.reload()
         expect(self.page.locator("[data-clock]")).to_be_visible()
+        expect(self.page.get_by_role("button", name="Zrušit označení")).to_have_attribute("aria-pressed", "true")
         self.assertEqual(self.state()["session"]["deadline"], before)
         self.page.evaluate("""(key) => {
             const state = JSON.parse(localStorage.getItem(key));
@@ -121,11 +129,83 @@ class BrowserSmokeTests(unittest.TestCase):
         self.page.wait_for_function("navigator.serviceWorker.controller !== null")
         self.context.set_offline(True)
         self.page.reload()
-        expect(self.page.get_by_role("heading", level=1)).to_contain_text("Připrav se")
-        self.page.get_by_role("button", name="Začít 10 otázkami").click()
+        expect(self.page.get_by_role("heading", level=1)).to_contain_text("Příprava na řidičák")
+        self.page.get_by_role("link", name="Co se změnilo").click()
+        expect(self.page.get_by_role("heading", name="Co se změnilo")).to_be_visible()
+        expect(self.page.locator(".release-entry")).to_have_count(2)
+        expect(self.page.locator(".release-entry").first.get_by_role("heading", name="Sada otázek")).to_be_visible()
+        self.page.get_by_role("link", name="Řidičák volně – domů").click()
+        self.page.get_by_role("button", name="Začít procvičovat").click()
         self.answer()
         expect(self.page.get_by_role("status")).to_contain_text("Správná odpověď.")
         self.assertFalse(self.errors)
+
+    def test_mobile_practice_fits_and_accepts_keyboard_input(self):
+        self.page.set_viewport_size({"width": 320, "height": 640})
+        self.page.keyboard.press("Tab")
+        expect(self.page.get_by_role("link", name="Přeskočit na obsah")).to_be_focused()
+        self.page.keyboard.press("Enter")
+        expect(self.page.locator("main")).to_be_focused()
+        primary = self.page.get_by_role("button", name="Začít procvičovat")
+        primary.focus()
+        self.page.keyboard.press("Enter")
+        expect(self.page.get_by_role("heading", level=1)).to_be_focused()
+        state = self.state()
+        question = self.questions[state["session"]["questionIds"][0]]
+        expect(self.page.locator(".choice")).to_have_count(len(question["choices"]))
+        correct = self.page.locator(f'[data-action="answer"][data-value="{question["correctId"]}"]')
+        correct.focus()
+        self.page.keyboard.press("Space")
+        expect(correct).to_be_focused()
+        expect(self.page.get_by_role("status")).to_contain_text("Správná odpověď.")
+        expect(self.page.get_by_role("button", name="Další otázka")).to_be_enabled()
+        for width in (320, 390, 768, 1365):
+            self.page.set_viewport_size({"width": width, "height": 640})
+            self.assertTrue(self.page.evaluate(
+                "document.documentElement.scrollWidth <= document.documentElement.clientWidth"
+            ), f"Practice overflows at {width}px")
+        self.assertEqual(self.page.locator(".question-actions").evaluate(
+            "(node) => getComputedStyle(node).position"
+        ), "static")
+        self.assertFalse(self.errors)
+
+    def test_mobile_question_and_answer_image_zoom(self):
+        image_bytes = b64decode(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a4xwAAAAASUVORK5CYII="
+        )
+        checksum = sha256(image_bytes).hexdigest()
+        path = f"./media/{checksum}.png"
+        image = {"src": path, "sha256": checksum, "width": 1, "height": 1}
+        original = self.dataset["questions"][0]
+        choices = [original["choices"][0], {**original["choices"][1], "text": "", "image": image}]
+        question = {**original, "choices": choices, "correctId": choices[0]["id"], "image": image}
+        context = self.browser.new_context(
+            viewport={"width": 320, "height": 640}, service_workers="block",
+        )
+        self.addCleanup(context.close)
+        context.route("**/data/practice.json", lambda route: route.fulfill(
+            json={**self.dataset, "questions": [question]},
+        ))
+        context.route(f"**/{checksum}.png", lambda route: route.fulfill(body=image_bytes, content_type="image/png"))
+        page = context.new_page()
+        page.goto(self.origin)
+        page.get_by_role("button", name="Začít procvičovat").click()
+        expect(page.locator(".choice")).to_have_count(2)
+        expect(page.get_by_role("button", name="B Obrázek k možnosti B")).to_be_visible()
+        for label in ("Obrázek k zadání", "Obrázek k možnosti B"):
+            trigger = page.get_by_role("button", name=f"Zvětšit · {label.lower()}")
+            trigger.click()
+            dialog = page.get_by_role("dialog", name="Zvětšený obrázek")
+            expect(dialog).to_be_visible()
+            expect(dialog.get_by_role("img", name=label)).to_be_visible()
+            page.wait_for_function("document.querySelector('dialog img').naturalWidth > 0")
+            expect(dialog.get_by_role("button", name="Zavřít")).to_be_focused()
+            page.keyboard.press("Escape")
+            expect(dialog).to_be_hidden()
+            expect(trigger).to_be_focused()
+        self.assertTrue(page.evaluate(
+            "document.documentElement.scrollWidth <= document.documentElement.clientWidth"
+        ))
 
 
 if __name__ == "__main__":
