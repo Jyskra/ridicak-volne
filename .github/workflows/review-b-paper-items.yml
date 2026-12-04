@@ -1,0 +1,53 @@
+name: Review Group B practice items from an official paper sample
+on:
+  push:
+    branches: [audit/verified-b-paper-items]
+    paths: [.github/workflows/review-b-paper-items.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install -r requirements-pipeline.txt pdfplumber==0.11.11
+      - name: Install Poppler when unavailable
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+      - name: Check one complete official sample and verify the fully matched items
+        run: |
+          python3 -m pipeline.paper_b_audit --output .work/paper-report.json --candidate .work/paper-candidate.json --expected-release 2026-10-08
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: develop/textbook-and-question-audit
+          path: release
+          persist-credentials: false
+      - name: Preserve previous revisions and verify the draft build
+        run: |
+          set -euo pipefail
+          python3 -m pipeline.stage_b_paper_review
+          cd release
+          node --test tests/model.test.mjs
+          node scripts/build.mjs
+      - name: Send the verified changes to the draft review branch
+        env:
+          REVIEW_PUSH_TOKEN: ${{ github.token }}
+        working-directory: release
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- web/data/practice.json; then
+            exit 0
+          fi
+          git add -- web/data/practice.json web/assets/releases.mjs
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add verified Group B practice items from an official paper sample'
+          auth="$(printf 'x-access-token:%s' "$REVIEW_PUSH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" git push origin HEAD:refs/heads/develop/textbook-and-question-audit
