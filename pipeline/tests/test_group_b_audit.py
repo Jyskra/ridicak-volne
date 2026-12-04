@@ -79,7 +79,7 @@ def record_source(payload):
 
 
 class GroupBAuditTests(unittest.TestCase):
-def test_video_mime_and_uppercase_sha256_match_the_official_reference(self):
+    def test_video_mime_and_uppercase_sha256_match_the_official_reference(self):
         url = "https://etesty.md.gov.cz/binary_content_storage/fixture.mp4"
         raw = {
             "mediaFormatCode": "video/mp4", "mediaDataHash": "AB" * 32,
