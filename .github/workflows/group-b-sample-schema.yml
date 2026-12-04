@@ -1,4 +1,4 @@
-name: Public Group B sample markup
+name: Public Group B sample data schema
 on:
   push:
     branches:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  sample-markup:
+  sample-data:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -16,7 +16,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m pip install -r requirements-pipeline.txt
-      - name: Identify question container shapes in one public B test
+      - name: Locate stable official codes in one public Group B test response
         run: |
           python3 - <<'PY'
           from collections import Counter
@@ -24,53 +24,68 @@ jobs:
           from pathlib import Path
           import re
 
-          from bs4 import BeautifulSoup, Comment
+          from bs4 import BeautifulSoup
           from pipeline.sources.http import OfficialSource
 
-          snapshot = OfficialSource(Path(".work/sample-markup")).get(
+          snapshot = OfficialSource(Path(".work/sample-data")).get(
               "https://etesty.md.gov.cz/co/DLTest/SampleTest/B",
               content_types={"text/html"},
               max_bytes=4 * 1024 * 1024,
           )
-          soup = BeautifulSoup(snapshot.text(), "html.parser")
-          pattern = re.compile(r"\b[A-Z]{2}[0-9]{7}\b")
-          nodes = [
-              node for node in soup.find_all(string=pattern)
-              if not isinstance(node, Comment) and node.parent.name not in {"script", "style"}
-          ]
+          markup = snapshot.text()
+          soup = BeautifulSoup(markup, "html.parser")
+          code = re.compile(r"\b[A-Z]{2}[0-9]{7}\b")
+          property_name = re.compile(r"""(?<![\w$])["']?([A-Za-z_$][\w$]{0,72})["']?\s*:\s*["'][A-Z]{2}[0-9]{7}["']""")
+          assignment = re.compile(r"""(?<![\w$])([A-Za-z_$][\w$]{0,72})\s*=\s*(?=[{\[])""")
+          field_name = re.compile(r"[A-Za-z0-9_.-]{1,72}")
 
-          def shape(tag):
-              classes = [item for item in tag.get("class", []) if re.fullmatch(r"[a-zA-Z_-]{1,60}", item)]
-              return tag.name + "".join("." + item for item in classes[:6])
+          def paths(value, current="", depth=0):
+              if depth > 12:
+                  return []
+              if isinstance(value, dict):
+                  return [path for key, sub in value.items() if field_name.fullmatch(key)
+                          for path in paths(sub, f"{current}.{key}", depth + 1)]
+              if isinstance(value, list):
+                  return [path for sub in value for path in paths(sub, f"{current}[]", depth + 1)]
+              return [current] if isinstance(value, str) and code.fullmatch(value) else []
 
-          parent_paths = Counter()
-          levels = []
-          for node in nodes:
-              parents = list(node.parents)
-              parent_paths[" > ".join(shape(parent) for parent in reversed(parents[:4]))] += len(pattern.findall(node))
-          for level in range(8):
-              at_level = [list(node.parents)[level] for node in nodes if len(list(node.parents)) > level]
-              grouped = Counter(id(parent) for parent in at_level)
-              levels.append({
-                  "level": level, "distinctContainers": len(grouped),
-                  "markersPerContainer": sorted(set(grouped.values())),
-                  "tagShapes": sorted({shape(parent) for parent in at_level}),
+          decoder = json.JSONDecoder()
+          scripts = []
+          for index, tag in enumerate(soup.select("script:not([src])")):
+              raw = str(tag.string or "")
+              if not code.search(raw):
+                  continue
+              cleansed = raw.replace(r'\"', '"').replace(r"\'", "'")
+              bindings = {}
+              for match in assignment.finditer(cleansed):
+                  try:
+                      parsed, _ = decoder.raw_decode(cleansed, match.end())
+                  except ValueError:
+                      continue
+                  discovered = Counter(paths(parsed, match[1]))
+                  if discovered:
+                      bindings.update(discovered)
+              scripts.append({
+                  "index": index,
+                  "uniqueCodes": len(set(code.findall(raw))),
+                  "matchingProperties": dict(Counter(property_name.findall(cleansed))),
+                  "jsonCodeFieldPaths": bindings,
               })
-          checks = {}
-          for selector in (".QuestionPanel", ".QuestionText", ".QuestionCode", ".AnswersPanel",
-                           ".QuestionImagePanel", ".question-code", ".question-content", ".question-panel"):
-              tags = soup.select(selector)
-              if tags:
-                  checks[selector] = {
-                      "count": len(tags),
-                      "eachContainsOneMarker": all(len(pattern.findall(tag.get_text())) == 1 for tag in tags),
-                  }
+
+          attrs = Counter()
+          attr_fields = Counter()
+          for element in soup.find_all(True):
+              for name, value in element.attrs.items():
+                  if not isinstance(value, str) or not code.search(value):
+                      continue
+                  attrs[f"{element.name}.{name}"] += len(code.findall(value))
+                  cleansed = value.replace(r'\"', '"').replace(r"\'", "'")
+                  attr_fields.update(property_name.findall(cleansed))
+
           print(json.dumps({
               "sourceHost": "etesty.md.gov.cz", "responseSha256": snapshot.sha256,
-              "questionCodeNodes": len(nodes),
-              "uniqueQuestionCodes": len({code for node in nodes for code in pattern.findall(node)}),
-              "parentPaths": dict(parent_paths),
-              "ancestorLevels": levels,
-              "knownSelectorChecks": checks,
+              "responseBytes": len(snapshot.body), "uniqueRawCodes": len(set(code.findall(markup))),
+              "scriptCodeData": scripts, "attributeCodeCounts": dict(attrs),
+              "attributeFields": dict(attr_fields),
           }, sort_keys=True))
           PY
