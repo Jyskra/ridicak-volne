@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "status": "approved-practice",
-  "version": "preview-b-safe-driving-2026-10-08-584d99dd4dfe",
+  "version": "preview-b-safe-driving-and-paper-2026-10-08-385c5f073045",
   "officialRelease": "2026-10-08",
   "sourceUrl": "https://etesty.md.gov.cz/ro/DLArea/Index?id=3",
-  "scope": "public-practice-group-b-safe-driving-verified-still-images",
+  "scope": "public-practice-group-b-safe-driving-and-paper-sample",
   "verifiedAt": "2026-12-04T15:49:50.284624+00:00",
   "scopeCounts": {
-    "listed": 101,
-    "included": 98,
+    "listed": 114,
+    "included": 111,
     "excluded": 3,
     "media": 3,
     "conditional": 0,
@@ -38,6 +38,96 @@
       "correctId": "14851",
       "revision": "d248ed1695aa3762c2136942f0d04dc4cf3b4abd1e50494c59011846a7ecb308",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP0604218",
+      "category": "related-regulations",
+      "text": "Pojištění odpovědnosti z provozu vozidla se vztahuje na:",
+      "choices": [
+        {
+          "id": "14739",
+          "text": "Každou osobu, která odpovídá za škodu způsobenou provozem vozidla uvedeného v pojistné smlouvě."
+        },
+        {
+          "id": "14740",
+          "text": "Vlastníka vozidla, který odpovídá za škodu způsobenou provozem vozidla. Na ostatní uživatele vozidla se toto pojištění nevztahuje."
+        },
+        {
+          "id": "14741",
+          "text": "Vlastníka vozidla při účasti na organizovaném motoristickém závodu, kde řidič není povinen dodržovat pravidla o provozu na pozemních komunikacích."
+        }
+      ],
+      "correctId": "14739",
+      "revision": "b8c64b04ec53a80fc04c746d07826ae2a889cd5268e8089855f518926408002a",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=57&pageSize=50&pagex=1",
+      "paperProof": {
+        "kind": "official-group-b-paper-sample",
+        "sourceUrl": "https://etesty.md.gov.cz/co/DLTest/SamplePaperTest/B",
+        "sha256": "d1944a71620335e214bc419dadc9afc806adee086f296dd76d0cbeff03fda051",
+        "retrievedAt": "2026-12-04T16:08:14.978052+00:00",
+        "ordinal": 23,
+        "structuredSha256": "120a02188309949a2e80ff72c85fd7f2846f6304d36c6e0e1d5faf37cdcee895"
+      }
+    },
+    {
+      "id": "RP0604312",
+      "category": "road-rules",
+      "text": "Řidič při vyjíždění z kruhového objezdu:",
+      "choices": [
+        {
+          "id": "14535",
+          "text": "Je povinen dát znamení o změně směru jízdy vpravo."
+        },
+        {
+          "id": "14536",
+          "text": "Není povinen dát znamení o změně směru jízdy."
+        },
+        {
+          "id": "14537",
+          "text": "Je povinen upozornit ostatní účastníky provozu o svém úmyslu výstražným světelným znamením."
+        }
+      ],
+      "correctId": "14535",
+      "revision": "e750fd22fede63fb40ac35826892b088bc50d57397ecce407add31d8f2c2c065",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=52&pageSize=50&pagex=9",
+      "paperProof": {
+        "kind": "official-group-b-paper-sample",
+        "sourceUrl": "https://etesty.md.gov.cz/co/DLTest/SamplePaperTest/B",
+        "sha256": "d1944a71620335e214bc419dadc9afc806adee086f296dd76d0cbeff03fda051",
+        "retrievedAt": "2026-12-04T16:08:14.978052+00:00",
+        "ordinal": 1,
+        "structuredSha256": "8bd658a79b872d3c54013bc3dadbce6650987c8e5f53d056eac7077b934e0f55"
+      }
+    },
+    {
+      "id": "RP0604332",
+      "category": "road-rules",
+      "text": "Před železničním přejezdem, u kterého je umístěna dopravní značka \"Stůj, dej přednost v jízdě!\", musí řidič zastavit vozidlo:",
+      "choices": [
+        {
+          "id": "14599",
+          "text": "Na takovém místě, odkud má náležitý rozhled na trať."
+        },
+        {
+          "id": "14600",
+          "text": "Nejdále 5 m za touto dopravní značkou."
+        },
+        {
+          "id": "14601",
+          "text": "Nejméně 5 m před železničním přejezdem."
+        }
+      ],
+      "correctId": "14599",
+      "revision": "2cf4caccc5972a30cf7480e5a81601e65e96eabcc38801404b08d7f465100359",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=52&pageSize=50&pagex=5",
+      "paperProof": {
+        "kind": "official-group-b-paper-sample",
+        "sourceUrl": "https://etesty.md.gov.cz/co/DLTest/SamplePaperTest/B",
+        "sha256": "d1944a71620335e214bc419dadc9afc806adee086f296dd76d0cbeff03fda051",
+        "retrievedAt": "2026-12-04T16:08:14.978052+00:00",
+        "ordinal": 2,
+        "structuredSha256": "d7ec1f182e198e981b2b1a06d3cd1c0fe3f246d37972ebfce4a0277a1d057b52"
+      }
     },
     {
       "id": "RP0605147",
@@ -634,6 +724,126 @@
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
     },
     {
+      "id": "RP0605500",
+      "category": "road-rules",
+      "text": "Při řízení provozu na křižovatce policistou je řidič vozidla, pro kterého z pokynu policisty taková povinnost vyplývá, povinen zastavit vozidlo:",
+      "choices": [
+        {
+          "id": "24688",
+          "text": "Před hranicí křižovatky."
+        },
+        {
+          "id": "24689",
+          "text": "Na takovém místě, kde bude mít dobrý výhled do křižovatky."
+        },
+        {
+          "id": "24690",
+          "text": "V křižovatce a v takové vzdálenosti od policisty, aby nebyla ohrožena jeho bezpečnost."
+        }
+      ],
+      "correctId": "24688",
+      "revision": "e0dde28629ef11ee274248f73fe116a49e3b39377c4b121013a1e6fea05dd09f",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=52&pageSize=50&pagex=3",
+      "paperProof": {
+        "kind": "official-group-b-paper-sample",
+        "sourceUrl": "https://etesty.md.gov.cz/co/DLTest/SamplePaperTest/B",
+        "sha256": "d1944a71620335e214bc419dadc9afc806adee086f296dd76d0cbeff03fda051",
+        "retrievedAt": "2026-12-04T16:08:14.978052+00:00",
+        "ordinal": 3,
+        "structuredSha256": "9042e945862752e23e600b4bffc026303a621c5b00cd267c2b71d30e6ad63409"
+      }
+    },
+    {
+      "id": "RP0605530",
+      "category": "road-rules",
+      "text": "Chodci v obytné zóně:",
+      "choices": [
+        {
+          "id": "24877",
+          "text": "Musí umožnit jízdu všem vozidlům."
+        },
+        {
+          "id": "24878",
+          "text": "Musí umožnit jízdu pouze vozidlům s právem přednostní jízdy."
+        },
+        {
+          "id": "24879",
+          "text": "Nemusí při užívání obytné zóny brát ohled na pohyb vozidel."
+        }
+      ],
+      "correctId": "24877",
+      "revision": "8e0b177404cbc0a2e7c5fde6d3ecbc9d7327b259b69ff63d5db5a269cdb06191",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=52&pageSize=50&pagex=4",
+      "paperProof": {
+        "kind": "official-group-b-paper-sample",
+        "sourceUrl": "https://etesty.md.gov.cz/co/DLTest/SamplePaperTest/B",
+        "sha256": "d1944a71620335e214bc419dadc9afc806adee086f296dd76d0cbeff03fda051",
+        "retrievedAt": "2026-12-04T16:08:14.978052+00:00",
+        "ordinal": 4,
+        "structuredSha256": "36bdccebaf22c9eef1d0087379c2a5b6f46e3aa3228509c792aab97a879b5347"
+      }
+    },
+    {
+      "id": "RP0606077",
+      "category": "vehicle-conditions",
+      "text": "Vozidlo je technicky nezpůsobilé k provozu na pozemních komunikacích, pokud:",
+      "choices": [
+        {
+          "id": "26646",
+          "text": "Pro závady v technickém stavu bezprostředně ohrožuje bezpečnost provozu na pozemních komunikacích."
+        },
+        {
+          "id": "26647",
+          "text": "Do termínu příští pravidelné technické prohlídky zbývá méně než tři kalendářní měsíce."
+        },
+        {
+          "id": "26648",
+          "text": "Spotřeba pohonných hmot přesahuje limity stanovené výrobcem vozidla."
+        }
+      ],
+      "correctId": "26646",
+      "revision": "d4300d907cab5deffd92ef0e96f5fcf70907a65c368994e16f3a655671b09a01",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=56&pageSize=50&pagex=1",
+      "paperProof": {
+        "kind": "official-group-b-paper-sample",
+        "sourceUrl": "https://etesty.md.gov.cz/co/DLTest/SamplePaperTest/B",
+        "sha256": "d1944a71620335e214bc419dadc9afc806adee086f296dd76d0cbeff03fda051",
+        "retrievedAt": "2026-12-04T16:08:14.978052+00:00",
+        "ordinal": 21,
+        "structuredSha256": "11ec7c41513691268b5e797d41613fbb7719ae7c999d3daf20395dd4f72845d6"
+      }
+    },
+    {
+      "id": "RP0606143",
+      "category": "road-rules",
+      "text": "Řidič, který se hodlá vzdálit od vozidla tak, že nemůže v případě potřeby okamžitě zasáhnout:",
+      "choices": [
+        {
+          "id": "28068",
+          "text": "Musí vypnout motor a zapalování a použít parkovací brzdu nebo zařadit rychlostní stupeň."
+        },
+        {
+          "id": "28069",
+          "text": "Musí dát výstražné znamení zapnutím výstražného světelného zařízení, vypnout motor a zapalování."
+        },
+        {
+          "id": "28070",
+          "text": "Musí učinit taková opatření, aby vozidlo nemohlo ohrozit bezpečnost provozu na pozemních komunikacích a nemohla je neoprávněně užít jiná osoba."
+        }
+      ],
+      "correctId": "28070",
+      "revision": "34d0efe9fb8eec36ea6c04207d272e1a0f6b034a726c9e54a250ea610487d88d",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=52&pageSize=50&pagex=8",
+      "paperProof": {
+        "kind": "official-group-b-paper-sample",
+        "sourceUrl": "https://etesty.md.gov.cz/co/DLTest/SamplePaperTest/B",
+        "sha256": "d1944a71620335e214bc419dadc9afc806adee086f296dd76d0cbeff03fda051",
+        "retrievedAt": "2026-12-04T16:08:14.978052+00:00",
+        "ordinal": 5,
+        "structuredSha256": "ac36e7fe9bab52b8a94bfbfdeceb64df32dc7fd939b218992d7b6b881339ef45"
+      }
+    },
+    {
       "id": "RP0606164",
       "category": "safe-driving",
       "text": "Když zvýšíte rychlost jízdy na dvojnásobek (např. z 50 km/h na 100 km/h), prodlouží se tím brzdná dráha Vašeho vozidla na suché vozovce:",
@@ -654,6 +864,36 @@
       "correctId": "28316",
       "revision": "94eb54f809d2d08556883567bfb35a945faa9bc742899c2bad55029b6f0accec",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP0606191",
+      "category": "road-rules",
+      "text": "Vyžadují-li provozní nebo jiné závažné důvody, aby osoby při nastupování do autobusu, trolejbusu či tramvaje mimo zastávku vstoupily do vozovky:",
+      "choices": [
+        {
+          "id": "28654",
+          "text": "Musí řidič na nezbytně nutnou dobu zastavit ostatní projíždějící vozidla."
+        },
+        {
+          "id": "28655",
+          "text": "Je dopravce oprávněn zastavovat ostatní vozidla."
+        },
+        {
+          "id": "28656",
+          "text": "Je každý z cestujících starší 18 let oprávněn zastavovat ostatní vozidla."
+        }
+      ],
+      "correctId": "28655",
+      "revision": "598716db070555baa578229540a60c7e9046530f0021376ff42a6074f0550a55",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=52&pageSize=50&pagex=7",
+      "paperProof": {
+        "kind": "official-group-b-paper-sample",
+        "sourceUrl": "https://etesty.md.gov.cz/co/DLTest/SamplePaperTest/B",
+        "sha256": "d1944a71620335e214bc419dadc9afc806adee086f296dd76d0cbeff03fda051",
+        "retrievedAt": "2026-12-04T16:08:14.978052+00:00",
+        "ordinal": 6,
+        "structuredSha256": "634a271d589b985fc19facc79cde14ea8c88a1d4a3a8a36da78986bf82f3d5e8"
+      }
     },
     {
       "id": "RP0606218",
@@ -720,6 +960,36 @@
       "correctId": "29676",
       "revision": "ee1add7c6085aee12211ad3bbcc991cfbed20d4c507f160fc128f384e54d2e36",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=4"
+    },
+    {
+      "id": "RP0606244",
+      "category": "vehicle-conditions",
+      "text": "Historickým vozidlem je:",
+      "choices": [
+        {
+          "id": "29724",
+          "text": "Vozidlo, které je zapsáno v registru historických a sportovních vozidel a kterému byl vydán průkaz historického vozidla."
+        },
+        {
+          "id": "29725",
+          "text": "Vozidlo, které nesmí být použito k provozu na pozemních komunikacích."
+        },
+        {
+          "id": "29726",
+          "text": "Každé vozidlo, jehož konstrukce neodpovídá technickým požadavkům na nově vyráběná vozidla."
+        }
+      ],
+      "correctId": "29724",
+      "revision": "9c47eea9968bc92d1d858dbab87e2566998d05780ae9307085fd70f4b685aa17",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=56&pageSize=50&pagex=1",
+      "paperProof": {
+        "kind": "official-group-b-paper-sample",
+        "sourceUrl": "https://etesty.md.gov.cz/co/DLTest/SamplePaperTest/B",
+        "sha256": "d1944a71620335e214bc419dadc9afc806adee086f296dd76d0cbeff03fda051",
+        "retrievedAt": "2026-12-04T16:08:14.978052+00:00",
+        "ordinal": 22,
+        "structuredSha256": "b849ff370bc1012ac652389da25f6c859a064e8265da0ffe506844a2664ab65f"
+      }
     },
     {
       "id": "RP0606258",
@@ -1382,6 +1652,66 @@
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
     },
     {
+      "id": "RP1108004",
+      "category": "first-aid",
+      "text": "U poraněného s podezřením na úraz páteře:",
+      "choices": [
+        {
+          "id": "8439075",
+          "text": "smím s poraněným manipulovat bez omezení."
+        },
+        {
+          "id": "8439077",
+          "text": "manipuluji s poraněným co nejméně, pouze v souvislosti se zajištěním životních funkcí."
+        },
+        {
+          "id": "8439079",
+          "text": "s poraněným v žádném případě nehýbu."
+        }
+      ],
+      "correctId": "8439077",
+      "revision": "415ab718decf81067f9696827ac47391f91f354c6a4074309a171434674f5c82",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=58&pageSize=50&pagex=1",
+      "paperProof": {
+        "kind": "official-group-b-paper-sample",
+        "sourceUrl": "https://etesty.md.gov.cz/co/DLTest/SamplePaperTest/B",
+        "sha256": "d1944a71620335e214bc419dadc9afc806adee086f296dd76d0cbeff03fda051",
+        "retrievedAt": "2026-12-04T16:08:14.978052+00:00",
+        "ordinal": 25,
+        "structuredSha256": "93d5218d6d8a40baf3f64113fbffdb7410915f7cab8dbdddcf1ebdbd146428bd"
+      }
+    },
+    {
+      "id": "RP1401008",
+      "category": "road-rules",
+      "text": "\"Nemotorové vozidlo\":",
+      "choices": [
+        {
+          "id": "3424556",
+          "text": "Je pouze jízdní kolo nebo ruční vozík."
+        },
+        {
+          "id": "3424557",
+          "text": "Je přípojné vozidlo a vozidlo pohybující se pomocí lidské nebo zvířecí síly, například jízdní kolo, ruční vozík nebo potahové vozidlo"
+        },
+        {
+          "id": "3424558",
+          "text": "Je vozidlo pohybující se pomocí lidské nebo zvířecí síly, například jízdní kolo nebo ruční vozík; s výjimkou potahového a přípojného vozidla."
+        }
+      ],
+      "correctId": "3424557",
+      "revision": "bbacababb02fcfd9e4e62e65c2be10921294cc935aadda3748aad63ee2111d93",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=52&pageSize=50&pagex=5",
+      "paperProof": {
+        "kind": "official-group-b-paper-sample",
+        "sourceUrl": "https://etesty.md.gov.cz/co/DLTest/SamplePaperTest/B",
+        "sha256": "d1944a71620335e214bc419dadc9afc806adee086f296dd76d0cbeff03fda051",
+        "retrievedAt": "2026-12-04T16:08:14.978052+00:00",
+        "ordinal": 8,
+        "structuredSha256": "2b78f00d2b0e8ffd0ade63b64337258b7f48460adea2afd9c8f2cb21f9d2aa75"
+      }
+    },
+    {
       "id": "RP1401134",
       "category": "safe-driving",
       "text": "Je silný dešť důvodem ke snížení rychlosti jízdy?",
@@ -1402,6 +1732,36 @@
       "correctId": "31483",
       "revision": "52a0cade92cc8950e9982fc9f3f9c2ca4f02c1269d18c482ba6a5d2807df1b41",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP1401136",
+      "category": "related-regulations",
+      "text": "Dálnice, silnice a místní komunikace jsou sjízdné, jestliže umožňují bezpečný pohyb silničních a jiných vozidel přizpůsobený:",
+      "choices": [
+        {
+          "id": "31342",
+          "text": "Stavebnímu stavu a dopravně technickému stavu těchto pozemních komunikací a povětrnostním situacím a jejich důsledkům."
+        },
+        {
+          "id": "31343",
+          "text": "Schopnostem řidiče reagovat na nenadálé situace v silničním provozu."
+        },
+        {
+          "id": "31344",
+          "text": "Jízdním vlastnostem vozidla užitého řidičem v silničním provozu."
+        }
+      ],
+      "correctId": "31342",
+      "revision": "da8c5e937a1fe7d23a14dc6747c523d19185af69e997d4198260b80244f3dfc3",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=57&pageSize=50&pagex=1",
+      "paperProof": {
+        "kind": "official-group-b-paper-sample",
+        "sourceUrl": "https://etesty.md.gov.cz/co/DLTest/SamplePaperTest/B",
+        "sha256": "d1944a71620335e214bc419dadc9afc806adee086f296dd76d0cbeff03fda051",
+        "retrievedAt": "2026-12-04T16:08:14.978052+00:00",
+        "ordinal": 24,
+        "structuredSha256": "7873e559b40995b92ca6a1193cff4936ec14d530f975874efc65a765806a3fd4"
+      }
     },
     {
       "id": "RP1401151",
@@ -1480,6 +1840,36 @@
       },
       "revision": "a9eea922069ddd71315da9f3bb1b77f5af9ac04d3bb026117ebea23806c709ab",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP2205015",
+      "category": "road-rules",
+      "text": "Jaké platí v České republice legislativní podmínky pro používání dětských zádržných systémů?",
+      "choices": [
+        {
+          "id": "3429549",
+          "text": "Dítě musí být umístěno v dětském zádržném systému do věku 12 let."
+        },
+        {
+          "id": "3429550",
+          "text": "Dítě, jehož tělesná hmotnost nepřevyšuje 36 kg a tělesná výška nepřevyšuje 150 cm musí být umístěno v dětském zádržném systému."
+        },
+        {
+          "id": "3429551",
+          "text": "Používání dětského zádržného systému není legislativně upraveno."
+        }
+      ],
+      "correctId": "3429550",
+      "revision": "46b7361b57a02418ea4504a8c5fa3b2845933ee5851fdf294198858415fec634",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=52&pageSize=50&pagex=6",
+      "paperProof": {
+        "kind": "official-group-b-paper-sample",
+        "sourceUrl": "https://etesty.md.gov.cz/co/DLTest/SamplePaperTest/B",
+        "sha256": "d1944a71620335e214bc419dadc9afc806adee086f296dd76d0cbeff03fda051",
+        "retrievedAt": "2026-12-04T16:08:14.978052+00:00",
+        "ordinal": 10,
+        "structuredSha256": "614bace5a7a99e502891ae8c6584766c968513d2d16c2162402b8ec68f167532"
+      }
     },
     {
       "id": "RP2210014",
@@ -2437,6 +2827,14 @@
     }
   ],
   "compatibleVersions": [
+    "preview-b-safe-driving-2026-10-08-584d99dd4dfe",
     "preview-b-safe-driving-2026-10-08-d7d1d93b3643"
-  ]
+  ],
+  "paperEvidence": {
+    "url": "https://etesty.md.gov.cz/co/DLTest/SamplePaperTest/B",
+    "retrieved_at": "2026-12-04T16:08:14.978052+00:00",
+    "content_type": "application/pdf",
+    "sha256": "d1944a71620335e214bc419dadc9afc806adee086f296dd76d0cbeff03fda051"
+  },
+  "paperQuestionCount": 13
 }

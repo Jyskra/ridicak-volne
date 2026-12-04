@@ -6,7 +6,7 @@ export const releases = [
       "Přepracované otázky, označování k návratu a přímý přehled chyb po tréninku.",
       "Zvětšování obrázků u ověřených obrazových otázek.",
     ],
-    questions: ["Přibyly ověřené obrazové otázky ze zásad bezpečné jízdy. Počet dostupných otázek v této lekci vzrostl z 65 na 98."],
+    questions: ["Přibyly ověřené obrazové otázky ze zásad bezpečné jízdy. Počet dostupných otázek v této lekci vzrostl z 65 na 98.", "Přibyly také ověřené otázky z oficiálního vzorového testu pro skupinu B. Celkem je dostupných 111 otázek."],
   },
   {
     date: "2026-12-03",
