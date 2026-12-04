@@ -3,9 +3,9 @@
 Official edition 2026-10-08. [Electronic bulletin](https://etesty.md.gov.cz/ro/Bulletin) and [dated PDF](https://etesty.md.gov.cz/binary_content_storage/Vestnik/etesty_za_20261008_195641.pdf).
 
 - Bulletin codes found: 1136
-- Available for practice: 896
+- Available for practice: 925
 - Confirmed Group B memberships: 114 (111 playable)
-- Source-only catalogue entries: 240
+- Source-only catalogue entries: 211
 - Conflicting records: 26
 - Video decoding: {"decoded": 178}
 
@@ -24,7 +24,6 @@ Catalogue coverage and verified Group B membership have separate scopes. The pap
 | `RP0605042` | video | Interactive video or redistribution terms require separate review |
 | `RP0605062` | video | Interactive video or redistribution terms require separate review |
 | `RP0605064` | video | Interactive video or redistribution terms require separate review |
-| `RP0605072` | media | image_gif: unsupported-format |
 | `RP0605087` | video | Interactive video or redistribution terms require separate review |
 | `RP0605094` | video | Interactive video or redistribution terms require separate review |
 | `RP0605135` | video | Interactive video or redistribution terms require separate review |
@@ -34,9 +33,7 @@ Catalogue coverage and verified Group B membership have separate scopes. The pap
 | `RP0605247` | video | Interactive video or redistribution terms require separate review |
 | `RP0605257` | video | Interactive video or redistribution terms require separate review |
 | `RP0605265` | video | Interactive video or redistribution terms require separate review |
-| `RP0605304` | media | image_gif: unsupported-format |
 | `RP0605318` | video | Interactive video or redistribution terms require separate review |
-| `RP0605331` | media | image_gif: unsupported-format |
 | `RP0605422` | video | Interactive video or redistribution terms require separate review |
 | `RP0605454` | video | Interactive video or redistribution terms require separate review |
 | `RP0605455` | video | Interactive video or redistribution terms require separate review |
@@ -134,42 +131,16 @@ Catalogue coverage and verified Group B membership have separate scopes. The pap
 | `RP1011044` | video | Interactive video or redistribution terms require separate review |
 | `RP1011045` | video | Interactive video or redistribution terms require separate review |
 | `RP1102031` | video | Interactive video or redistribution terms require separate review |
-| `RP1104007` | media | image_gif: unsupported-format |
 | `RP1401014` | video | Interactive video or redistribution terms require separate review |
 | `RP1401016` | disputed | option A wording or order; option B wording or order; option C wording or order; choice A exact wording; choice B exact wording; choice C exact wording |
-| `RP1401018` | media | image_gif: unsupported-format |
-| `RP1401022` | media | image_gif: unsupported-format |
-| `RP1401024` | media | image_gif: unsupported-format |
 | `RP1401032` | video | Interactive video or redistribution terms require separate review |
 | `RP1401058` | video | Interactive video or redistribution terms require separate review |
 | `RP1401059` | video | Interactive video or redistribution terms require separate review |
-| `RP1401085` | media | image_gif: unsupported-format |
-| `RP1401086` | media | image_gif: unsupported-format |
-| `RP1401087` | media | image_gif: unsupported-format |
-| `RP1401088` | media | image_gif: unsupported-format |
-| `RP1401089` | media | image_gif: unsupported-format |
-| `RP1401092` | media | image_gif: unsupported-format |
-| `RP1401093` | media | image_gif: unsupported-format |
-| `RP1401100` | media | image_gif: unsupported-format |
-| `RP1401101` | media | image_gif: unsupported-format |
-| `RP1401110` | media | image_gif: unsupported-format |
 | `RP1401112` | video | Interactive video or redistribution terms require separate review |
-| `RP1401115` | media | image_gif: unsupported-format |
-| `RP1401123` | media | image_gif: unsupported-format |
-| `RP1401126` | media | image_gif: unsupported-format |
-| `RP1401128` | media | image_gif: unsupported-format |
-| `RP1401129` | media | image_gif: unsupported-format |
 | `RP1401130` | video | Interactive video or redistribution terms require separate review |
 | `RP1401139` | video | Interactive video or redistribution terms require separate review |
 | `RP1401140` | video | Interactive video or redistribution terms require separate review |
-| `RP1401144` | media | image_gif: unsupported-format |
-| `RP1401148` | media | image_gif: unsupported-format |
-| `RP1401150` | media | image_gif: unsupported-format |
 | `RP1512002` | video | Interactive video or redistribution terms require separate review |
-| `RP1512004` | media | image_gif: unsupported-format |
-| `RP1601012` | media | image_gif: unsupported-format |
-| `RP1601017` | media | image_gif: unsupported-format |
-| `RP1601018` | media | image_gif: unsupported-format |
 | `RP2110003` | disputed | option A wording or order; option B wording or order; option C wording or order; choice A exact wording; choice B exact wording; choice C exact wording |
 | `RP2202001` | video | Interactive video or redistribution terms require separate review |
 | `RP2202002` | video | Interactive video or redistribution terms require separate review |

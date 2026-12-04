@@ -1,10 +1,11 @@
 {
   "schema": 1,
-  "version": "catalogue-2026-10-08-0cc942e2829f346c",
+  "version": "catalogue-2026-10-08-04afc0bf9cb89a77",
   "officialRelease": "2026-10-08",
   "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin",
   "examPoolComplete": false,
   "compatibleVersions": [
+    "catalogue-2026-10-08-0cc942e2829f346c",
     "preview-b-safe-driving-and-paper-2026-10-08-385c5f073045",
     "preview-b-safe-driving-2026-10-08-584d99dd4dfe",
     "preview-b-safe-driving-2026-10-08-d7d1d93b3643"
@@ -789,14 +790,29 @@
       "text": "Vyobrazená dopravní značka:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=4",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1803.gif",
-          "slot": "prompt"
+          "id": "17129",
+          "text": "Přikazuje řidiči motorového vozidla o třech a více kolech pokračovat v jízdě až po nasazení sněhových řetězů na nejméně dvě hnací kola."
+        },
+        {
+          "id": "17130",
+          "text": "Doporučuje řidiči motorového vozidla o třech a více kolech pokračovat v jízdě až po nasazení sněhových řetězů."
+        },
+        {
+          "id": "17131",
+          "text": "Zakazuje vjezd vozidlům s nasazenými sněhovými řetězy."
         }
-      ]
+      ],
+      "correctId": "17129",
+      "image": {
+        "src": "./media/88f3746218fc20829a35f3ecaa44e1642de0b112c83bc86ef7f3a33211eedbb6.gif",
+        "sha256": "88f3746218fc20829a35f3ecaa44e1642de0b112c83bc86ef7f3a33211eedbb6",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "07b6b916ca35e2479dcc399e28ac8eb538375337a44c01e9c69d8733b43857e3"
     },
     {
       "id": "RP0605087",
@@ -1780,24 +1796,41 @@
       "text": "Která z vyobrazených dodatkových tabulek vyznačuje směr k místu, ke kterému se vztahuje dopravní značka, pod kterou je tato tabulka umístěna:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=1",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_2227_22207.gif",
-          "slot": "A"
+          "id": "22207",
+          "text": "",
+          "image": {
+            "src": "./media/3bb7f9e5a4d9bd5566a9350b382c2abc985abbe7f75a6dd27332e8e1c2f44efc.gif",
+            "sha256": "3bb7f9e5a4d9bd5566a9350b382c2abc985abbe7f75a6dd27332e8e1c2f44efc",
+            "width": 200,
+            "height": 300
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_2227_22208.gif",
-          "slot": "B"
+          "id": "22208",
+          "text": "",
+          "image": {
+            "src": "./media/1dc116d6d9bd54d1e9d98a02a4086b74562be45165dfa3013f43abe8ebee8e6e.gif",
+            "sha256": "1dc116d6d9bd54d1e9d98a02a4086b74562be45165dfa3013f43abe8ebee8e6e",
+            "width": 200,
+            "height": 300
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_2227_22209.gif",
-          "slot": "C"
+          "id": "22209",
+          "text": "",
+          "image": {
+            "src": "./media/3d752cdc0079343d7b77ec16f6bd46b9a487ac378cdf00e0b41b817077a7336f.gif",
+            "sha256": "3d752cdc0079343d7b77ec16f6bd46b9a487ac378cdf00e0b41b817077a7336f",
+            "width": 200,
+            "height": 300
+          }
         }
-      ]
+      ],
+      "correctId": "22209",
+      "revision": "ea38bb3e8618b2efee476fc6c59b74a5455d960e83a8d98043e1c48c84629d9d"
     },
     {
       "id": "RP0605318",
@@ -1897,24 +1930,41 @@
       "text": "Která z vyobrazených dopravních značek označuje hlavní pozemní komunikaci.",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=5",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_2215_22261.gif",
-          "slot": "A"
+          "id": "22261",
+          "text": "",
+          "image": {
+            "src": "./media/dbd0fa6c08e2e041f1a86ddddb94dfcb11fbd171c7ab51635ceafebb2bef4a80.gif",
+            "sha256": "dbd0fa6c08e2e041f1a86ddddb94dfcb11fbd171c7ab51635ceafebb2bef4a80",
+            "width": 200,
+            "height": 300
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_2215_22262.gif",
-          "slot": "B"
+          "id": "22262",
+          "text": "",
+          "image": {
+            "src": "./media/ffaf1380b9d465a40eb928711f807f70fade317821040287ac90f4f805fcb0e7.gif",
+            "sha256": "ffaf1380b9d465a40eb928711f807f70fade317821040287ac90f4f805fcb0e7",
+            "width": 200,
+            "height": 300
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_2215_22263.gif",
-          "slot": "C"
+          "id": "22263",
+          "text": "",
+          "image": {
+            "src": "./media/8c68eb29435a4ccedd68ac62504bb8c116a42e9e0336677280c820f242b5789a.gif",
+            "sha256": "8c68eb29435a4ccedd68ac62504bb8c116a42e9e0336677280c820f242b5789a",
+            "width": 200,
+            "height": 300
+          }
         }
-      ]
+      ],
+      "correctId": "22261",
+      "revision": "71e4608322930570d54aaf430929db46e5ab423d0456e6c399ff948e4520c230"
     },
     {
       "id": "RP0605332",
@@ -15452,14 +15502,29 @@
       "text": "Tato značka upozorňuje:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=4",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4511.gif",
-          "slot": "prompt"
+          "id": "3425817",
+          "text": "Na změnu dopravního okruhu zřízeného pro objíždění obce nebo její části."
+        },
+        {
+          "id": "3425818",
+          "text": "Na směr k výjezdu z kruhového parkoviště."
+        },
+        {
+          "id": "3425819",
+          "text": "Na křižovatku s kruhovým objezdem."
         }
-      ]
+      ],
+      "correctId": "3425819",
+      "image": {
+        "src": "./media/17833423c076e1d3e783b1b02956d6aaef59037074a14608384c5c54c7a1fc29.gif",
+        "sha256": "17833423c076e1d3e783b1b02956d6aaef59037074a14608384c5c54c7a1fc29",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "2cf084655d04483e225e67b82e0a8c739c382c0e48de252e7ac3d1993752e113"
     },
     {
       "id": "RP1104008",
@@ -16439,24 +16504,41 @@
       "text": "Která z vyobrazených dopravních značek zakazuje řidiči jet rychlostí 40 km/h:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=2",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_2228_22210.gif",
-          "slot": "A"
+          "id": "22210",
+          "text": "",
+          "image": {
+            "src": "./media/0544fa90d6462ec2af68df2324eb39e9b259f98179522d3aa45746b12965e969.gif",
+            "sha256": "0544fa90d6462ec2af68df2324eb39e9b259f98179522d3aa45746b12965e969",
+            "width": 180,
+            "height": 180
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_2228_22211.gif",
-          "slot": "B"
+          "id": "22211",
+          "text": "",
+          "image": {
+            "src": "./media/36fc53296fc126fc9494ef061b68ef20c365975cb6bd7f14faddc83d87f896a8.gif",
+            "sha256": "36fc53296fc126fc9494ef061b68ef20c365975cb6bd7f14faddc83d87f896a8",
+            "width": 180,
+            "height": 180
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_2228_22212.gif",
-          "slot": "C"
+          "id": "22212",
+          "text": "",
+          "image": {
+            "src": "./media/3392586a34edff810ce3dacf89792687ae763342a6ceb3b3179058974dbcf323.gif",
+            "sha256": "3392586a34edff810ce3dacf89792687ae763342a6ceb3b3179058974dbcf323",
+            "width": 180,
+            "height": 180
+          }
         }
-      ]
+      ],
+      "correctId": "22212",
+      "revision": "2a9290c00f1ad0b11056dcc079e644e9f000dba0bab0ed2c9fcb3d8c336c2318"
     },
     {
       "id": "RP1401020",
@@ -16521,14 +16603,29 @@
       "text": "Tato dopravní značka řidiče:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=1",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2179.gif",
-          "slot": "prompt"
+          "id": "22396",
+          "text": "Upozorňuje na hrboly, výtluky, díry a jiné nerovnosti ve vozovce nebo na úsek s nerovným povrchem vozovky, vyžadující zvýšenou opatrnost nebo výrazné snížení rychlosti jízdy."
+        },
+        {
+          "id": "22397",
+          "text": "Upozorňuje na umělou nerovnost na vozovce, jejímž účelem je zejména snížení rychlosti jedoucích vozidel."
+        },
+        {
+          "id": "22398",
+          "text": "Bezprostředně označuje umělou nerovnost na vozovce, jejímž účelem je snížení rychlosti jedoucích vozidel."
         }
-      ]
+      ],
+      "correctId": "22397",
+      "image": {
+        "src": "./media/78ec583fa03bf99b37a48c753fb9765b4e6e7d44f04e287610b25b0eb37a6592.gif",
+        "sha256": "78ec583fa03bf99b37a48c753fb9765b4e6e7d44f04e287610b25b0eb37a6592",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "ea8206099e28cc335f6dcb94ffa29482c509f42dcd14f7c7c0764579a738ca01"
     },
     {
       "id": "RP1401023",
@@ -16562,14 +16659,29 @@
       "text": "Tato značka:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=1",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2190.gif",
-          "slot": "prompt"
+          "id": "22334",
+          "text": "Zakazuje vjezd vozidel nebo jízdních souprav přepravujících sypké materiály, které nemají zakrytý nákladový prostor."
+        },
+        {
+          "id": "22335",
+          "text": "Zakazuje vjezd vozidlům, která přepravují výbušniny, snadno hořlavý nebo jinak nebezpečný náklad."
+        },
+        {
+          "id": "22336",
+          "text": "Zakazuje vjezd vozidlům přepravujícím ropu nebo ropné materiály nebo jiné látky, které by mohly způsobit ohrožení životního prostředí, zejména znečištění vody."
         }
-      ]
+      ],
+      "correctId": "22335",
+      "image": {
+        "src": "./media/cd3ad6ea63c4ebd47d2628b7adbb76d7469f66ab95c86eb219cd32721c518e5b.gif",
+        "sha256": "cd3ad6ea63c4ebd47d2628b7adbb76d7469f66ab95c86eb219cd32721c518e5b",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "900d7dd7a2fa4140f269975881024390b559162192c24634c4627dc66b05dae9"
     },
     {
       "id": "RP1401025",
@@ -18306,14 +18418,29 @@
       "text": "Tato značka upozorňuje řidiče:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=1",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2339.gif",
-          "slot": "prompt"
+          "id": "25030",
+          "text": "Na dopravní okruh zřízený pro objíždění obce nebo její části."
+        },
+        {
+          "id": "25031",
+          "text": "Na změnu místní úpravy provozu na pozemních komunikacích na dopravním okruhu."
+        },
+        {
+          "id": "25032",
+          "text": "Na křižovatku s kruhovým objezdem."
         }
-      ]
+      ],
+      "correctId": "25032",
+      "image": {
+        "src": "./media/17833423c076e1d3e783b1b02956d6aaef59037074a14608384c5c54c7a1fc29.gif",
+        "sha256": "17833423c076e1d3e783b1b02956d6aaef59037074a14608384c5c54c7a1fc29",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "482a42d4bb33e07eb0b461e1fb74d13b205673a35de7abf7b6341c8306a03694"
     },
     {
       "id": "RP1401086",
@@ -18322,14 +18449,29 @@
       "text": "Tato dopravní značka znamená:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=2",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2340.gif",
-          "slot": "prompt"
+          "id": "23239",
+          "text": "Zákaz vjezdu všech vozidel (v obou směrech)."
+        },
+        {
+          "id": "23240",
+          "text": "Zákaz vjezdu všech motorových vozidel (v obou směrech)."
+        },
+        {
+          "id": "23241",
+          "text": "Zákaz vjezdu všech nemotorových vozidel (v obou směrech)."
         }
-      ]
+      ],
+      "correctId": "23239",
+      "image": {
+        "src": "./media/c2344b0856eeb4e428e7df8c1080e9a4b986a11721149e88bff987d78b5d2f65.gif",
+        "sha256": "c2344b0856eeb4e428e7df8c1080e9a4b986a11721149e88bff987d78b5d2f65",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "c8432b1c2c0294a7cad598618d36459deacb552b1931a57b306d66838e04e173"
     },
     {
       "id": "RP1401087",
@@ -18338,14 +18480,29 @@
       "text": "Tato značka:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=1",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2333.gif",
-          "slot": "prompt"
+          "id": "23220",
+          "text": "Upozorňuje na místo nebo úsek pozemní komunikace, kde může dojít ke smyku vozidla pouze za ztížených povětrnostních podmínek."
+        },
+        {
+          "id": "23221",
+          "text": "Upozorňuje na místo nebo úsek pozemní komunikace, kde může dojít ke smyku vozidla i za neztížených povětrnostních podmínek."
+        },
+        {
+          "id": "23222",
+          "text": "Upozorňuje na místo nebo úsek pozemní komunikace, kde může dojít ke smyku vozidla pouze za deště, sněhu nebo náledí."
         }
-      ]
+      ],
+      "correctId": "23221",
+      "image": {
+        "src": "./media/932d2dbc6338a60d2daf3bbb43120f3b37d89790625144bffc655eac1a684452.gif",
+        "sha256": "932d2dbc6338a60d2daf3bbb43120f3b37d89790625144bffc655eac1a684452",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "d6a13bfe9ddb904d6f3642d6abbd9b077a8f498bf4f5b230154300b6eac5333a"
     },
     {
       "id": "RP1401088",
@@ -18354,14 +18511,29 @@
       "text": "Tato značka zakazuje vjezd:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=2",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2334.gif",
-          "slot": "prompt"
+          "id": "23226",
+          "text": "Vozidlům, která přepravují výbušniny, snadno hořlavý nebo jinak nebezpečný náklad"
+        },
+        {
+          "id": "23227",
+          "text": "Vozidlům přepravujícím ropu nebo ropné materiály nebo jiné látky, které by mohly způsobit ohrožení životního prostředí."
+        },
+        {
+          "id": "23228",
+          "text": "Vozidlům, jejichž okamžitá hmotnost připadající na nápravu přesahuje hodnoty stanovené výrobcem vozidla."
         }
-      ]
+      ],
+      "correctId": "23226",
+      "image": {
+        "src": "./media/cd3ad6ea63c4ebd47d2628b7adbb76d7469f66ab95c86eb219cd32721c518e5b.gif",
+        "sha256": "cd3ad6ea63c4ebd47d2628b7adbb76d7469f66ab95c86eb219cd32721c518e5b",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "3983e2df3295e231c7e6dcafd899a2887f3b5c6e44846b5839162ebbcc017b12"
     },
     {
       "id": "RP1401089",
@@ -18370,14 +18542,29 @@
       "text": "Tato výstražná dopravní značka upozorňuje na:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=2",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2331.gif",
-          "slot": "prompt"
+          "id": "23208",
+          "text": "Zatáčku vpravo."
+        },
+        {
+          "id": "23209",
+          "text": "Směr pro opuštění křižovatky s kruhovým objezdem."
+        },
+        {
+          "id": "23210",
+          "text": "Zatáčku vlevo."
         }
-      ]
+      ],
+      "correctId": "23208",
+      "image": {
+        "src": "./media/2e86dc78e24af6ac715282f4bad34c421b74e33d3c0d9e259c2b25113a35f16d.gif",
+        "sha256": "2e86dc78e24af6ac715282f4bad34c421b74e33d3c0d9e259c2b25113a35f16d",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "568a60c869d45174f15425b2e3ff46fddc1887e5deea3554fcd71b727ecbaca4"
     },
     {
       "id": "RP1401091",
@@ -18417,14 +18604,29 @@
       "text": "Tato značka:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=4",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2321.gif",
-          "slot": "prompt"
+          "id": "23281",
+          "text": "Upozorňuje na umělou nerovnost na vozovce, jejímž účelem je zejména snížení rychlosti jedoucích vozidel."
+        },
+        {
+          "id": "23282",
+          "text": "Bezprostředně označuje umělou nerovnost na vozovce, jejímž účelem je snížení rychlosti jedoucích vozidel a je zpravidla označena žlutočernými pruhy."
+        },
+        {
+          "id": "23283",
+          "text": "Upozorňuje na hrboly, výtluky, díry a jiné nerovnosti ve vozovce nebo na úsek s nerovným povrchem vozovky, vyžadující zvýšenou opatrnost nebo výrazné snížení rychlosti jízdy."
         }
-      ]
+      ],
+      "correctId": "23281",
+      "image": {
+        "src": "./media/78ec583fa03bf99b37a48c753fb9765b4e6e7d44f04e287610b25b0eb37a6592.gif",
+        "sha256": "78ec583fa03bf99b37a48c753fb9765b4e6e7d44f04e287610b25b0eb37a6592",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "0c350420f918df928478cae7d35bf666e0481bb7ee274ea4c126a37f1ebb8f05"
     },
     {
       "id": "RP1401093",
@@ -18433,14 +18635,29 @@
       "text": "Tato dopravní značka upozorňuje na:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=1",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2322.gif",
-          "slot": "prompt"
+          "id": "23284",
+          "text": "Zatáčku (směrový oblouk) vlevo, jehož bezpečné projetí vyžaduje výrazné snížení rychlosti jízdy."
+        },
+        {
+          "id": "23285",
+          "text": "Zatáčku (směrový oblouk) vpravo, jehož bezpečné projetí vyžaduje výrazné snížení rychlosti jízdy."
+        },
+        {
+          "id": "23286",
+          "text": "Směr dopravního okruhu zřízeného pro objíždění obce nebo její části."
         }
-      ]
+      ],
+      "correctId": "23284",
+      "image": {
+        "src": "./media/a2b9be6ca53bdbe2ba210748f2db6c690dd8cce8caef3e28505b024ebdfca74a.gif",
+        "sha256": "a2b9be6ca53bdbe2ba210748f2db6c690dd8cce8caef3e28505b024ebdfca74a",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "46b0219067fad044c7adaaa791c2eeeecd725631a770f41218b853a36cfc2746"
     },
     {
       "id": "RP1401099",
@@ -18474,14 +18691,29 @@
       "text": "Tato dopravní značka znamená:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=4",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2487.gif",
-          "slot": "prompt"
+          "id": "24577",
+          "text": "Nebezpečí smyku na místě nebo úseku pozemní komunikace, za ztížených povětrnostních podmínek."
+        },
+        {
+          "id": "24578",
+          "text": "Dvě nebo více po sobě následujících zatáček (směrových oblouků), z nichž první je vpravo."
+        },
+        {
+          "id": "24579",
+          "text": "Dvě nebo více po sobě následujících zatáček (směrových oblouků), z nichž první je vlevo."
         }
-      ]
+      ],
+      "correctId": "24578",
+      "image": {
+        "src": "./media/6dbbaf95f96768c3cb4695c7f5ef724c31cafe1b6c7294a735c119d729c25aed.gif",
+        "sha256": "6dbbaf95f96768c3cb4695c7f5ef724c31cafe1b6c7294a735c119d729c25aed",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "4c55f757f3f33bdf6df08d13f628bfee60b157ff0f05843ff16bf5bf747aaf0f"
     },
     {
       "id": "RP1401101",
@@ -18490,14 +18722,29 @@
       "text": "Tato dopravní značka upozorňuje:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=1",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2488.gif",
-          "slot": "prompt"
+          "id": "24583",
+          "text": "Na hrboly, výtluky, díry a jiné nerovnosti ve vozovce nebo na úsek s nerovným povrchem vozovky, vyžadující zvýšenou opatrnost nebo výrazné snížení rychlosti jízdy."
+        },
+        {
+          "id": "24584",
+          "text": "Na vyjeté koleje ve vozovce."
+        },
+        {
+          "id": "24585",
+          "text": "Na umělou nerovnost na vozovce, jejímž účelem je zejména snížení rychlosti jedoucích vozidel."
         }
-      ]
+      ],
+      "correctId": "24585",
+      "image": {
+        "src": "./media/78ec583fa03bf99b37a48c753fb9765b4e6e7d44f04e287610b25b0eb37a6592.gif",
+        "sha256": "78ec583fa03bf99b37a48c753fb9765b4e6e7d44f04e287610b25b0eb37a6592",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "914a89bb0cf2e82cedf6ba807066ca77dd22a6822cd933459103128fccca5c3b"
     },
     {
       "id": "RP1401102",
@@ -18537,24 +18784,41 @@
       "text": "Vyberte dopravní značku, která řidiče upozorňuje na místo, kde je provoz na pozemní komunikaci řízen světelnými signály, které by řidič jinak neočekával, nebo které nejsou s ohledem na místní podmínky viditelné z dostatečné vzdálenosti. :",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=3",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_2566_25352.gif",
-          "slot": "A"
+          "id": "25352",
+          "text": "",
+          "image": {
+            "src": "./media/a2b9be6ca53bdbe2ba210748f2db6c690dd8cce8caef3e28505b024ebdfca74a.gif",
+            "sha256": "a2b9be6ca53bdbe2ba210748f2db6c690dd8cce8caef3e28505b024ebdfca74a",
+            "width": 200,
+            "height": 300
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_2566_25353.gif",
-          "slot": "B"
+          "id": "25353",
+          "text": "",
+          "image": {
+            "src": "./media/a6be2ccb4fb8cc0e1a80e5bda11caf86cad5892ce85f8a7ed773bc10a050a195.gif",
+            "sha256": "a6be2ccb4fb8cc0e1a80e5bda11caf86cad5892ce85f8a7ed773bc10a050a195",
+            "width": 200,
+            "height": 300
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_2566_25354.gif",
-          "slot": "C"
+          "id": "25354",
+          "text": "",
+          "image": {
+            "src": "./media/ab605446a7c013cc08f2110b9441f8816b6138f292618128207d33d9f3ae6576.gif",
+            "sha256": "ab605446a7c013cc08f2110b9441f8816b6138f292618128207d33d9f3ae6576",
+            "width": 200,
+            "height": 300
+          }
         }
-      ]
+      ],
+      "correctId": "25353",
+      "revision": "4a7ce84264fb830418d37c3fed3b6b655bbdad3bac092df25800931cdd77da60"
     },
     {
       "id": "RP1401112",
@@ -18629,14 +18893,29 @@
       "text": "Tato dopravní značka:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=4",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_269.gif",
-          "slot": "prompt"
+          "id": "16914",
+          "text": "Upozorňuje na dvě nebo více po sobě následujících zatáček (směrových oblouků), z nichž první je vlevo, a jejichž bezpečné projetí vyžaduje výrazné snížení rychlosti jízdy."
+        },
+        {
+          "id": "16915",
+          "text": "Upozorňuje na místo nebo úsek pozemní komunikace, kde může dojít ke smyku vozidla i za neztížených povětrnostních podmínek."
+        },
+        {
+          "id": "16916",
+          "text": "Upozorňuje na dvě nebo více po sobě následujících zatáček (směrových oblouků), z nichž první je vpravo, a jejichž bezpečné projetí vyžaduje výrazné snížení rychlosti jízdy."
         }
-      ]
+      ],
+      "correctId": "16914",
+      "image": {
+        "src": "./media/7de3ac5436382164feb85bbe1439fc73b8fed93c0ffe27d44f8f01cebb5d989c.gif",
+        "sha256": "7de3ac5436382164feb85bbe1439fc73b8fed93c0ffe27d44f8f01cebb5d989c",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "71c3fd37b11b43210f6f879a0800bd04388aac14338456f762bf773d58027918"
     },
     {
       "id": "RP1401116",
@@ -18831,14 +19110,29 @@
       "text": "Tato dopravní značka označuje:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=1",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1446.gif",
-          "slot": "prompt"
+          "id": "14286",
+          "text": "Vedlejší pozemní komunikaci."
+        },
+        {
+          "id": "14287",
+          "text": "Konec hlavní pozemní komunikace."
+        },
+        {
+          "id": "14288",
+          "text": "Hlavní pozemní komunikaci"
         }
-      ]
+      ],
+      "correctId": "14288",
+      "image": {
+        "src": "./media/3f208914fbb26ef07a4512f6b62ec0e3ba4a8d75065e434639b97a825ba9f68d.gif",
+        "sha256": "3f208914fbb26ef07a4512f6b62ec0e3ba4a8d75065e434639b97a825ba9f68d",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "69b8f9d320926749314fe0fc02a35d335d9009326a9a971e759633bc2ed19341"
     },
     {
       "id": "RP1401125",
@@ -18878,14 +19172,29 @@
       "text": "Tato značka označuje:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=1",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3209.gif",
-          "slot": "prompt"
+          "id": "31287",
+          "text": "Místo dopravní nehody."
+        },
+        {
+          "id": "31288",
+          "text": "Místo nebezpečí pádu vozidla z nezpevněné krajnice."
+        },
+        {
+          "id": "31289",
+          "text": "Úsek častých dopravních nehod."
         }
-      ]
+      ],
+      "correctId": "31287",
+      "image": {
+        "src": "./media/aab95b580723734e30a60148b2e5ca8b312ea4f5fc1cb2349e488ae14d155b80.gif",
+        "sha256": "aab95b580723734e30a60148b2e5ca8b312ea4f5fc1cb2349e488ae14d155b80",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "a5baa56b20d67760e13acfd712c2bbb83d9228dcaa8d731fad096dd65e88a2c9"
     },
     {
       "id": "RP1401127",
@@ -18925,24 +19234,41 @@
       "text": "Vyberte dopravní značku, která řidiče upozorňuje na místo, kde je provoz na pozemní komunikaci řízen světelnými signály, které by řidič jinak neočekával, nebo které nejsou s ohledem na místní podmínky viditelné z dostatečné vzdálenosti:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=3",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_3583_3418645.gif",
-          "slot": "A"
+          "id": "3418645",
+          "text": "",
+          "image": {
+            "src": "./media/a2b9be6ca53bdbe2ba210748f2db6c690dd8cce8caef3e28505b024ebdfca74a.gif",
+            "sha256": "a2b9be6ca53bdbe2ba210748f2db6c690dd8cce8caef3e28505b024ebdfca74a",
+            "width": 200,
+            "height": 300
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_3583_3418646.gif",
-          "slot": "B"
+          "id": "3418646",
+          "text": "",
+          "image": {
+            "src": "./media/a6be2ccb4fb8cc0e1a80e5bda11caf86cad5892ce85f8a7ed773bc10a050a195.gif",
+            "sha256": "a6be2ccb4fb8cc0e1a80e5bda11caf86cad5892ce85f8a7ed773bc10a050a195",
+            "width": 200,
+            "height": 300
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_3583_3418647.gif",
-          "slot": "C"
+          "id": "3418647",
+          "text": "",
+          "image": {
+            "src": "./media/ab605446a7c013cc08f2110b9441f8816b6138f292618128207d33d9f3ae6576.gif",
+            "sha256": "ab605446a7c013cc08f2110b9441f8816b6138f292618128207d33d9f3ae6576",
+            "width": 200,
+            "height": 300
+          }
         }
-      ]
+      ],
+      "correctId": "3418646",
+      "revision": "eceb00cc6005a067d57ef34d76eb29553f5995e6b44e9a3748c35fafbd551e20"
     },
     {
       "id": "RP1401129",
@@ -18951,24 +19277,41 @@
       "text": "Která z vyobrazených dopravních značek neumožňuje řidiči, pokud to ostatní okolnosti provozu na pozemních komunikacích dovolují, jet rychlostí 25 km/h :",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=4",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_3634_3418886.gif",
-          "slot": "A"
+          "id": "3418886",
+          "text": "",
+          "image": {
+            "src": "./media/0544fa90d6462ec2af68df2324eb39e9b259f98179522d3aa45746b12965e969.gif",
+            "sha256": "0544fa90d6462ec2af68df2324eb39e9b259f98179522d3aa45746b12965e969",
+            "width": 180,
+            "height": 180
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_3634_3418887.gif",
-          "slot": "B"
+          "id": "3418887",
+          "text": "",
+          "image": {
+            "src": "./media/36fc53296fc126fc9494ef061b68ef20c365975cb6bd7f14faddc83d87f896a8.gif",
+            "sha256": "36fc53296fc126fc9494ef061b68ef20c365975cb6bd7f14faddc83d87f896a8",
+            "width": 180,
+            "height": 180
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_3634_3418888.gif",
-          "slot": "C"
+          "id": "3418888",
+          "text": "",
+          "image": {
+            "src": "./media/3392586a34edff810ce3dacf89792687ae763342a6ceb3b3179058974dbcf323.gif",
+            "sha256": "3392586a34edff810ce3dacf89792687ae763342a6ceb3b3179058974dbcf323",
+            "width": 180,
+            "height": 180
+          }
         }
-      ]
+      ],
+      "correctId": "3418886",
+      "revision": "6a38191557c65c7a78d448ad3c55648b2c5971a6bac504f7df34c17fdd653327"
     },
     {
       "id": "RP1401130",
@@ -19161,24 +19504,41 @@
       "text": "Vyberte dopravní značku, která označuje konec úseku pozemní komunikace s nejnižší dovolenou rychlostí:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=3",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_3030_29446.gif",
-          "slot": "A"
+          "id": "29446",
+          "text": "",
+          "image": {
+            "src": "./media/c8f4b58cd520a73d7aee4753c1ba253cab595b7bea1f6252826279dbf76ba5a2.gif",
+            "sha256": "c8f4b58cd520a73d7aee4753c1ba253cab595b7bea1f6252826279dbf76ba5a2",
+            "width": 200,
+            "height": 200
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_3030_29447.gif",
-          "slot": "B"
+          "id": "29447",
+          "text": "",
+          "image": {
+            "src": "./media/72ca053288f61c3fa85c6881d69250935c605224c8edc7106c0e8e1c601fdb2c.gif",
+            "sha256": "72ca053288f61c3fa85c6881d69250935c605224c8edc7106c0e8e1c601fdb2c",
+            "width": 200,
+            "height": 199
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_3030_29448.gif",
-          "slot": "C"
+          "id": "29448",
+          "text": "",
+          "image": {
+            "src": "./media/64b1fdfa77f4483dc2129ec7c3976eff9765a6959594f0d6aa8d870cde587062.gif",
+            "sha256": "64b1fdfa77f4483dc2129ec7c3976eff9765a6959594f0d6aa8d870cde587062",
+            "width": 200,
+            "height": 200
+          }
         }
-      ]
+      ],
+      "correctId": "29447",
+      "revision": "ec1370973e9b8046efa2b08282d1417efc00c6fd04b61a667f1f48d0d484fd87"
     },
     {
       "id": "RP1401148",
@@ -19187,14 +19547,29 @@
       "text": "Tato značka upozorňuje na:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=2",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3021.gif",
-          "slot": "prompt"
+          "id": "29374",
+          "text": "Místo, kde často dochází k dopravním nehodám."
+        },
+        {
+          "id": "29375",
+          "text": "Místo dopravní nehody."
+        },
+        {
+          "id": "29376",
+          "text": "Usek pozemní komunikace směřující na nechráněné nábřeží nebo břeh vodní plochy."
         }
-      ]
+      ],
+      "correctId": "29375",
+      "image": {
+        "src": "./media/aab95b580723734e30a60148b2e5ca8b312ea4f5fc1cb2349e488ae14d155b80.gif",
+        "sha256": "aab95b580723734e30a60148b2e5ca8b312ea4f5fc1cb2349e488ae14d155b80",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "50a6b7684aa547b38c6ff5a673cb4bd42f0a7ece64c5c2753b6dcd5eeba5547c"
     },
     {
       "id": "RP1401149",
@@ -19234,14 +19609,29 @@
       "text": "Tato značka:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=2",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2998.gif",
-          "slot": "prompt"
+          "id": "29011",
+          "text": "Zakazuje vjezd vozidel nebo jízdních souprav, jejichž okamžitá délka včetně nákladu je větší než údaj uvedený na značce."
+        },
+        {
+          "id": "29012",
+          "text": "Informuje o bezpečném odstupu mezi jedoucími nákladními vozidly včetně vyznačení vzdálenosti."
+        },
+        {
+          "id": "29013",
+          "text": "Zakazuje řidiči vozidla udržovat od vozidla jedoucího před ním vzdálenost menší, než je stanovena údajem uvedeným na značce."
         }
-      ]
+      ],
+      "correctId": "29011",
+      "image": {
+        "src": "./media/9940d4edd1f728afd38f84aa2aed87da9735c46be163c7fdeb35f4556e74c0ac.gif",
+        "sha256": "9940d4edd1f728afd38f84aa2aed87da9735c46be163c7fdeb35f4556e74c0ac",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "18ba282df7ddaab8f4a3941358da8834eeac3b3a408838ab476c98c5ac406e0b"
     },
     {
       "id": "RP1401151",
@@ -19632,14 +20022,29 @@
       "text": "Tato výstražná dopravní značka:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=1",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5290.gif",
-          "slot": "prompt"
+          "id": "3429067",
+          "text": "Upozorňuje na dvě nebo více po sobě následujících zatáček (směrových oblouků), z nichž první je vpravo, a jejichž bezpečné projetí vyžaduje výrazné snížení rychlosti jízdy."
+        },
+        {
+          "id": "3429068",
+          "text": "Upozorňuje na zatáčku (směrový oblouk) vlevo, jehož bezpečné projetí vyžaduje výrazné snížení rychlosti jízdy."
+        },
+        {
+          "id": "3429069",
+          "text": "Upozorňuje na zatáčku (směrový oblouk) vpravo, jehož bezpečné projetí vyžaduje výrazné snížení rychlosti jízdy."
         }
-      ]
+      ],
+      "correctId": "3429069",
+      "image": {
+        "src": "./media/2e86dc78e24af6ac715282f4bad34c421b74e33d3c0d9e259c2b25113a35f16d.gif",
+        "sha256": "2e86dc78e24af6ac715282f4bad34c421b74e33d3c0d9e259c2b25113a35f16d",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "99fb9cb7f3918d7c07a6633f624c44394618f3dd354ef340e8028a32456e4edd"
     },
     {
       "id": "RP1601003",
@@ -19999,14 +20404,29 @@
       "text": "Jestliže je vyobrazená dopravní značka umístěna na pozemní komunikaci u křižovatky a není doplněna vodorovnou příčnou čárou souvislou s nápisem \"STOP\":",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=4",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2664.gif",
-          "slot": "prompt"
+          "id": "26412",
+          "text": "Má řidič povinnost zastavit vozidlo před touto dopravní značkou a dát přednost v jízdě."
+        },
+        {
+          "id": "26413",
+          "text": "Má řidič povinnost zastavit vozidlo na takovém místě, odkud má do křižovatky náležitý rozhled, a dát přednost v jízdě."
+        },
+        {
+          "id": "26414",
+          "text": "Má řidič povinnost zastavit vozidlo na hranici křižovatky a dát přednost v jízdě."
         }
-      ]
+      ],
+      "correctId": "26413",
+      "image": {
+        "src": "./media/b2d5a45eff6916ace8c1d9e2f70b1e9f5641500d7139a465427cf4a38f317e02.gif",
+        "sha256": "b2d5a45eff6916ace8c1d9e2f70b1e9f5641500d7139a465427cf4a38f317e02",
+        "width": 200,
+        "height": 300
+      },
+      "revision": "b26cf718edaadb6ddd8b3e2122bbef789b0e6e2efc527aa109ebecf289fcec54"
     },
     {
       "id": "RP1601015",
@@ -20046,24 +20466,41 @@
       "text": "Vyberte dopravní značku \"Nejnižší dovolená rychlost\", která řidiči přikazuje, pokud to ostatní okolnosti provozu na pozemních komunikacích dovolují, jet nejméně rychlostí vyjádřenou na značce číslem v kilometrech za hodinu.",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=3",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_1991_26399.gif",
-          "slot": "A"
+          "id": "26399",
+          "text": "",
+          "image": {
+            "src": "./media/c8f4b58cd520a73d7aee4753c1ba253cab595b7bea1f6252826279dbf76ba5a2.gif",
+            "sha256": "c8f4b58cd520a73d7aee4753c1ba253cab595b7bea1f6252826279dbf76ba5a2",
+            "width": 200,
+            "height": 200
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_1991_26400.gif",
-          "slot": "B"
+          "id": "26400",
+          "text": "",
+          "image": {
+            "src": "./media/df3d0833f19d703af54d49d27e9fbb79259ef53ccec47c82b1ac6e5e71157af6.gif",
+            "sha256": "df3d0833f19d703af54d49d27e9fbb79259ef53ccec47c82b1ac6e5e71157af6",
+            "width": 200,
+            "height": 200
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_1991_26401.gif",
-          "slot": "C"
+          "id": "26401",
+          "text": "",
+          "image": {
+            "src": "./media/d9da6b6c7d9fbac1b719886f0edaec89059722c09de7a202511336fbc7182735.gif",
+            "sha256": "d9da6b6c7d9fbac1b719886f0edaec89059722c09de7a202511336fbc7182735",
+            "width": 200,
+            "height": 300
+          }
         }
-      ]
+      ],
+      "correctId": "26399",
+      "revision": "7a6890199888c85db43716574c1482b9584cf4257b99b0446b5a5c901a0e24fc"
     },
     {
       "id": "RP1601018",
@@ -20072,24 +20509,41 @@
       "text": "Která z vyobrazených dopravních značek neumožňuje řidiči, pokud si to nevynutí ostatní okolnosti provozu na pozemních komunikacích, jet rychlostí 25 km/h:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=4",
       "groups": [],
-      "status": "media",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_5295_3429082.gif",
-          "slot": "A"
+          "id": "3429082",
+          "text": "",
+          "image": {
+            "src": "./media/0544fa90d6462ec2af68df2324eb39e9b259f98179522d3aa45746b12965e969.gif",
+            "sha256": "0544fa90d6462ec2af68df2324eb39e9b259f98179522d3aa45746b12965e969",
+            "width": 180,
+            "height": 180
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_5295_3429083.gif",
-          "slot": "B"
+          "id": "3429083",
+          "text": "",
+          "image": {
+            "src": "./media/36fc53296fc126fc9494ef061b68ef20c365975cb6bd7f14faddc83d87f896a8.gif",
+            "sha256": "36fc53296fc126fc9494ef061b68ef20c365975cb6bd7f14faddc83d87f896a8",
+            "width": 180,
+            "height": 180
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_5295_3429084.gif",
-          "slot": "C"
+          "id": "3429084",
+          "text": "",
+          "image": {
+            "src": "./media/12b76230a4422ffbc0a7cdcd52ebbee5332d8df044ecc0748780e50a8c30c564.gif",
+            "sha256": "12b76230a4422ffbc0a7cdcd52ebbee5332d8df044ecc0748780e50a8c30c564",
+            "width": 199,
+            "height": 203
+          }
         }
-      ]
+      ],
+      "correctId": "3429082",
+      "revision": "c7df9657f0e0c0d47f77f5cc24b1d8deec64ad27ff8dca619861d66ea5758848"
     },
     {
       "id": "RP2110001",
