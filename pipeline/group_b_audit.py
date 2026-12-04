@@ -11,14 +11,20 @@ import sys
 from pipeline.__main__ import PAGE_SIZE, acquire_candidate, html, read_category
 from pipeline.preview import LESSON, LESSON_SCOPE, PLAIN_TEXT_DISPLAY, PRAGUE, local_datetime
 from pipeline.sources.bulletin import BULLETIN, content_hash, discover_release
-from pipeline.sources.http import OfficialSource, SourceError, official_url, write_atomic
+from pipeline.sources.http import OfficialSource, SourceAccessError, SourceError, official_url, write_atomic
 from pipeline.sources.lesson import compare_question, parse_lesson_ids, parse_question, question_snapshot
-from pipeline.sources.media import IMAGE_LIMIT, MEDIA_FORMATS, describe_reference, fetch_media
+from pipeline.sources.media import (
+    IMAGE_LIMIT,
+    MEDIA_FORMATS,
+    STATIC_IMAGE_FORMATS,
+    STATIC_IMAGE_STATUSES,
+    describe_reference,
+    fetch_media,
+)
 
 
 DISPLAY_WHITESPACE = re.compile(r"[ \t\r\n\f\u00a0\u202f]+")
 IMAGE_SCOPE = LESSON_SCOPE + "-verified-still-images"
-IMAGE_ASSET_MIME = {"image/jpeg"}
 
 
 def display_text(text: str) -> str:
@@ -98,7 +104,7 @@ def check_assets(
 ) -> list[dict]:
     result = []
     for reference in references:
-        image = reference["format"] == "image_jpg"
+        image = reference["format"] in STATIC_IMAGE_FORMATS
         video = reference["format"] == "video_mp4"
         if not (image and images or video and videos):
             result.append(reference)
@@ -113,6 +119,8 @@ def check_assets(
             continue
         try:
             proof, _ = fetch_media(source, reference)
+        except SourceAccessError:
+            raise
         except (OSError, SourceError) as error:
             proof = {**reference, "status": "bytes-unavailable-or-invalid", "reason": str(error)}
         checked[url] = proof
@@ -134,6 +142,8 @@ def audit_record(
     }
     try:
         snapshot = question_snapshot(source, numeric_id)
+    except SourceAccessError:
+        raise
     except (OSError, SourceError) as error:
         return {**row, "contentStatus": "missing", "reason": str(error)}, None
 
@@ -174,7 +184,7 @@ def audit_record(
         return {**row, "practiceStatus": "unsupported-media-format"}, None
     if any(asset["status"] == "bytes-unavailable-or-invalid" for asset in references):
         return {**row, "practiceStatus": "image-unavailable-or-invalid"}, None
-    if any(asset["status"] != "jpeg-decoded" for asset in references):
+    if any(asset["status"] not in STATIC_IMAGE_STATUSES for asset in references):
         return {**row, "practiceStatus": "image-bytes-unverified"}, None
     if not still_image_layout(record["raw_details"]):
         return {**row, "practiceStatus": "conditional-layout"}, None
@@ -182,8 +192,9 @@ def audit_record(
     public_images = {}
     for asset in references:
         checksum = asset["officialSha256"]
+        _, extension = STATIC_IMAGE_FORMATS[asset["format"]]
         public_images[asset["choiceId"]] = {
-            "src": f"./media/{checksum}.jpg",
+            "src": f"./media/{checksum}.{extension}",
             "sha256": checksum,
             "width": asset["width"],
             "height": asset["height"],
@@ -304,7 +315,7 @@ def audit_group_b(
     dated_evidence.extend(row["structuredEvidence"] for row in lesson_rows if "structuredEvidence" in row)
     dated_evidence.extend(
         asset["evidence"] for row in lesson_rows for asset in row.get("media", [])
-        if asset["status"] == "jpeg-decoded"
+        if asset["status"] in STATIC_IMAGE_STATUSES
     )
     oldest = min(datetime.fromisoformat(item["retrieved_at"]) for item in dated_evidence)
     candidate = {
@@ -339,13 +350,15 @@ def stage_images(source: OfficialSource, candidate: dict, proofs: dict[str, dict
         if "image" in entry
     }
     by_hash = {proof["officialSha256"]: proof for proof in proofs.values()
-               if proof["status"] == "jpeg-decoded"}
+               if proof["status"] in STATIC_IMAGE_STATUSES}
     for checksum in sorted(images):
         proof = by_hash[checksum]
-        snapshot = source.get(proof["sourceUrl"], content_types=IMAGE_ASSET_MIME, max_bytes=IMAGE_LIMIT)
+        _, content_type = MEDIA_FORMATS[proof["format"]]
+        _, extension = STATIC_IMAGE_FORMATS[proof["format"]]
+        snapshot = source.get(proof["sourceUrl"], content_types={content_type}, max_bytes=IMAGE_LIMIT)
         if snapshot.evidence() != proof["evidence"] or snapshot.sha256 != checksum:
             raise SourceError("Cached image evidence changed before candidate staging")
-        write_atomic(path / f"{checksum}.jpg", snapshot.body)
+        write_atomic(path / f"{checksum}.{extension}", snapshot.body)
 
 
 def save_json(path: Path, value: dict) -> None:

@@ -4,6 +4,7 @@ from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
@@ -48,14 +49,14 @@ for question_id in sorted(new_questions):
         proof = proofs[slot]
         digest = image["sha256"]
         if (
-            proof["status"] != "jpeg-decoded"
+            proof["status"] not in {"jpeg-decoded", "png-decoded", "gif-decoded", "webp-decoded", "still-image-decoded"}
             or proof["officialSha256"] != digest
             or proof["width"] != image["width"]
             or proof["height"] != image["height"]
-            or image["src"] != f"./media/{digest}.jpg"
+            or not re.fullmatch(rf"\./media/{re.escape(digest)}\.(jpg|png|gif|webp)", image["src"])
         ):
             raise SystemExit("Official image metadata disagrees with stage data")
-        origin = Path(".work/scoped-assets") / f"{digest}.jpg"
+        origin = Path(".work/scoped-assets") / Path(image["src"]).name
         if sha256(origin.read_bytes()).hexdigest() != digest:
             raise SystemExit("Image bytes disagreed with the official checksum")
         media.mkdir(exist_ok=True)
@@ -97,5 +98,5 @@ if new_questions:
     if content.count(old) != 1:
         raise SystemExit("Unexpected changelog")
     line = ("Přibyly ověřené obrazové otázky ze zásad bezpečné jízdy. "
-            f"Tato lekce nyní obsahuje {len(revised)} otázek.")
+            f"Počet dostupných otázek v této lekci vzrostl z {len(previous['questions'])} na {len(revised)}.")
     changelog.write_text(content.replace(old, line), encoding="utf-8")
