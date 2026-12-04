@@ -409,6 +409,8 @@ function progress() {
 }
 
 function about() {
+  const paperSource = dataset.paperQuestionCount ? ` · <a href="https://etesty.md.gov.cz/ro/PrintPaperTests"
+    target="_blank" rel="noopener noreferrer">Papírové vzory eTesty</a>` : "";
   return `${heading("Nápověda a zdroje", "Řidičák volně je nezávislý a bezplatný projekt pro přípravu do autoškoly.")}
     <section class="card stack">
       <h2>Ověřené otázky</h2>
@@ -417,7 +419,7 @@ function about() {
         <dt>Vydání věstníku</dt><dd>${dateFormat.format(new Date(dataset.officialRelease + "T12:00:00Z"))}</dd>
         <dt>Verze otázek</dt><dd>${escapeHtml(dataset.version)}</dd>
       </dl>
-      <p><a href="${escapeHtml(dataset.sourceUrl)}" target="_blank" rel="noopener noreferrer">Oficiální lekce eTesty</a> · <a href="https://github.com/Jyskra/ridicak-volne" target="_blank" rel="noopener noreferrer">Zdrojový kód</a></p>
+      <p><a href="${escapeHtml(dataset.sourceUrl)}" target="_blank" rel="noopener noreferrer">Oficiální lekce eTesty</a>${paperSource} · <a href="https://github.com/Jyskra/ridicak-volne" target="_blank" rel="noopener noreferrer">Zdrojový kód</a></p>
       <h2>Offline a soukromí</h2>
       <p>Po prvním úplném načtení může procvičování fungovat bez připojení. Odpovědi a pokrok se ukládají do tohoto prohlížeče. Vymazáním dat webu je smažeš.</p>
       <p>Na telefonu si web můžeš přidat na plochu přes nabídku prohlížeče.</p>
