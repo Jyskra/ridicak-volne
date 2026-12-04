@@ -133,6 +133,10 @@ class BrowserSmokeTests(unittest.TestCase):
         self.page.get_by_role("link", name="Trénink na čas", exact=True).click()
         self.page.get_by_role("button", name="Spustit časovaný trénink").click()
         expect(self.page.get_by_role("link", name="Co se změnilo")).to_be_hidden()
+        if self.catalogue:
+            for code in self.state()["session"]["questionIds"]:
+                self.assertIn("B", self.questions[code]["groups"])
+                self.assertEqual(self.questions[code]["category"], "safe-driving")
         self.answer()
         self.assertFalse(self.page.locator(".choice-state").count())
         self.page.get_by_role("button", name="Označit otázku").click()
@@ -336,6 +340,59 @@ class BrowserSmokeTests(unittest.TestCase):
                 expect(page.get_by_role("heading", name="Chybné otázky")).to_be_focused()
                 self.assert_fits(page)
                 self.assertFalse(errors)
+
+    def test_other_catalogue_images_are_cached_on_demand(self):
+        if not self.catalogue:
+            self.skipTest("Full catalogue has not been generated")
+        b_images = {
+            entry["image"]["src"] for question in self.questions.values() if "B" in question["groups"]
+            for entry in [question, *question["choices"]] if "image" in entry
+        }
+        question = next((q for q in self.questions.values()
+                         if q.get("image") and q["image"]["src"] not in b_images), None)
+        if question is None:
+            self.skipTest("The current build has no catalogue-only prompt images")
+        image_path = question["image"]["src"]
+        self.page.wait_for_function("navigator.serviceWorker.controller !== null")
+        self.assertFalse(self.page.evaluate(
+            "async (path) => Boolean(await caches.match(new URL(path, location.href)))", image_path,
+        ))
+        self.page.get_by_role("link", name="Otázky", exact=True).click()
+        self.page.get_by_role("searchbox", name="Najít otázku").fill(question["id"])
+        self.page.locator(".catalogue-item summary").click()
+        self.page.wait_for_function(
+            "async (path) => Boolean(await caches.match(new URL(path, location.href)))", arg=image_path,
+        )
+        self.context.set_offline(True)
+        self.page.reload()
+        self.page.get_by_role("searchbox", name="Najít otázku").fill(question["id"])
+        self.page.locator(".catalogue-item summary").click()
+        self.page.wait_for_function("document.querySelector('.question-media img').naturalWidth > 0")
+
+    def test_existing_progress_and_session_restore_in_catalogue_release(self):
+        if not self.catalogue:
+            self.skipTest("Full catalogue has not been generated")
+        previous = self.dataset["questions"][0]
+        code = previous["id"]
+        self.page.evaluate("""([key, version, question]) => {
+            const progress = { schema: 1, history: [], questions: {} };
+            progress.questions[question.id] = {
+                revision: question.revision, correctCount: 1, incorrectCount: 0, lastCorrect: true,
+            };
+            const session = {
+                schema: 1, id: "stored-attempt", datasetVersion: version, mode: "practice",
+                questionIds: [question.id], answers: { [question.id]: question.correctId },
+                startedAt: Date.now() - 180000, deadline: null, status: "active", finishedAt: null,
+            };
+            localStorage.setItem(key, JSON.stringify({ progress, session, index: 0, marked: [question.id] }));
+        }""", [STORAGE_KEY, self.dataset["version"], previous])
+        self.page.goto(self.origin + "/#lekce")
+        self.page.reload()
+        expect(self.page.get_by_role("status")).to_contain_text("Správná odpověď")
+        expect(self.page.get_by_role("button", name="Zrušit označení")).to_be_visible()
+        self.page.get_by_role("button", name="Odevzdat", exact=True).click()
+        expect(self.page.get_by_role("heading", name="Výsledek tréninku")).to_be_visible()
+        self.assertEqual(self.state()["progress"]["questions"][code]["correctCount"], 2)
 
     def assert_fits(self, page):
         self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"))
