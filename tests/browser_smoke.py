@@ -200,12 +200,46 @@ class BrowserSmokeTests(unittest.TestCase):
             expect(dialog.get_by_role("img", name=label)).to_be_visible()
             page.wait_for_function("document.querySelector('dialog img').naturalWidth > 0")
             expect(dialog.get_by_role("button", name="Zavřít")).to_be_focused()
+            scale = dialog.get_by_role("button", name="Zvětšení 200 %")
+            scale.click()
+            expect(scale).to_have_attribute("aria-pressed", "true")
+            frame = dialog.get_by_role("region", name="Detail obrázku")
+            self.assertTrue(frame.evaluate("(node) => node.scrollWidth > node.clientWidth"))
             page.keyboard.press("Escape")
             expect(dialog).to_be_hidden()
             expect(trigger).to_be_focused()
         self.assertTrue(page.evaluate(
             "document.documentElement.scrollWidth <= document.documentElement.clientWidth"
         ))
+
+    def test_published_images_load_from_the_offline_cache(self):
+        examples = {}
+        for question in self.questions.values():
+            if "image" in question:
+                examples.setdefault("Obrázek k zadání", question["id"])
+            for index, choice in enumerate(question["choices"]):
+                if "image" in choice:
+                    examples.setdefault(f"Obrázek k možnosti {chr(65 + index)}", question["id"])
+        if not examples:
+            self.skipTest("Practice set contains no approved question images")
+
+        self.page.set_viewport_size({"width": 390, "height": 780})
+        self.page.wait_for_function("navigator.serviceWorker.controller !== null")
+        self.context.set_offline(True)
+        self.page.reload()
+        self.page.get_by_role("link", name="Otázky", exact=True).click()
+        for label, question_id in examples.items():
+            self.page.get_by_role("searchbox", name="Najít otázku").fill(question_id)
+            details = self.page.locator(".catalogue-item")
+            if details.get_attribute("open") is None:
+                details.locator("summary").click()
+            self.page.get_by_role("button", name=f"Zvětšit · {label.lower()}", exact=True).click()
+            dialog = self.page.get_by_role("dialog", name="Zvětšený obrázek")
+            expect(dialog).to_be_visible()
+            self.page.wait_for_function("document.querySelector('dialog img').naturalWidth > 0")
+            dialog.get_by_role("button", name="Zavřít").click()
+            expect(dialog).to_be_hidden()
+        self.assertFalse(self.errors)
 
 
 if __name__ == "__main__":

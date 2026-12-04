@@ -9,9 +9,9 @@ from unittest.mock import patch
 
 from pipeline import group_b_audit as audit
 from pipeline.sources.bulletin import BULLETIN, Release, content_hash
-from pipeline.sources.http import Snapshot, SourceError, digest
+from pipeline.sources.http import Snapshot, SourceAccessError, SourceError, digest
 from pipeline.sources.lesson import QUESTION_URL
-from pipeline.sources.media import describe_reference, fetch_media, video_details
+from pipeline.sources.media import describe_reference, fetch_media, still_image_dimensions, video_details
 
 
 NOW = datetime(2026, 12, 4, 12, tzinfo=audit.PRAGUE)
@@ -126,6 +126,21 @@ class GroupBAuditTests(unittest.TestCase):
             self.assertEqual(row["contentStatus"], expected)
             self.assertIsNone(question)
 
+    @patch("pipeline.group_b_audit.question_snapshot", side_effect=SourceAccessError("HTTP 403"))
+    def test_structured_access_challenge_stops_audit(self, _snapshot):
+        with self.assertRaisesRegex(SourceAccessError, "403"):
+            audit.audit_record(
+                FixtureSource({}), bulletin(), listed_for_b=True, now=NOW, checked_assets={}
+            )
+
+    @patch("pipeline.group_b_audit.fetch_media", side_effect=SourceAccessError("HTTP 429"))
+    def test_binary_access_challenge_stops_audit(self, _fetch):
+        references = [describe_reference(
+            [{"kind": "image", "url": IMAGE_URL}], IMAGE_REFERENCE, "prompt", None
+        )]
+        with self.assertRaisesRegex(SourceAccessError, "429"):
+            audit.check_assets(FixtureSource({}), references, {}, images=True, videos=False)
+
     @unittest.skipUnless(find_spec("PIL"), "Pillow is needed for full JPEG decoding")
     def test_prompt_and_choice_images_are_both_decoded_and_associated(self):
         from PIL import Image
@@ -169,10 +184,52 @@ class GroupBAuditTests(unittest.TestCase):
     def test_a_matching_checksum_is_required_before_any_decode(self):
         reference = describe_reference([{"kind": "image", "url": IMAGE_URL}], IMAGE_REFERENCE, "prompt", None)
         source = FixtureSource({IMAGE_URL: snapshot(IMAGE_URL, b"wrong bytes", "image/jpeg")})
-        with patch("pipeline.sources.media.jpeg_dimensions") as decode:
+        with patch("pipeline.sources.media.still_image_dimensions") as decode:
             with self.assertRaisesRegex(SourceError, "official checksum"):
                 fetch_media(source, reference)
             decode.assert_not_called()
+
+    def test_unknown_format_codes_are_reportable_without_raw_field_values(self):
+        online = [{"kind": "image", "url": IMAGE_URL}]
+        for value, expected in (("image_example", "image_example"), ("<script>", "unrecognized-format-code")):
+            with self.subTest(value=value):
+                raw = {**IMAGE_REFERENCE, "mediaFormatCode": value}
+                reference = describe_reference(online, raw, "prompt", None)
+                self.assertEqual(reference["format"], expected)
+                self.assertEqual(reference["status"], "unsupported-format")
+
+    @unittest.skipUnless(find_spec("PIL"), "Pillow is needed for full PNG decoding")
+    def test_static_png_is_decoded_and_animation_is_rejected(self):
+        from PIL import Image
+
+        png_url = "https://etesty.md.gov.cz/binary_content_storage/fixture.png"
+        still = Image.new("RGB", (4, 7))
+        encoded = BytesIO()
+        still.save(encoded, format="PNG")
+        png = encoded.getvalue()
+        payload = structured()
+        payload["mediaContent"] = {
+            **IMAGE_REFERENCE, "mediaFormatCode": "image_png", "mediaDataHash": digest(png),
+            "mediaUrl": png_url,
+        }
+        source = record_source(payload)
+        source.urls[png_url] = snapshot(png_url, png, "image/png")
+        online = bulletin()
+        online["media"] = [{"kind": "image", "url": png_url}]
+        row, question = audit.audit_record(
+            source, online, listed_for_b=True, now=NOW, checked_assets={}, images=True
+        )
+        self.assertEqual(row["practiceStatus"], "verified-static-image")
+        self.assertEqual(row["media"][0]["status"], "png-decoded")
+        self.assertEqual(question["image"]["src"], f"./media/{digest(png)}.png")
+        with self.assertRaisesRegex(SourceError, "JPEG"):
+            still_image_dimensions(png, "image_jpg")
+
+        encoded = BytesIO()
+        animation_frame = Image.new("RGB", still.size, "red")
+        still.save(encoded, format="PNG", save_all=True, append_images=[animation_frame])
+        with self.assertRaisesRegex(SourceError, "Animated"):
+            still_image_dimensions(encoded.getvalue(), "image_png")
 
     @patch("pipeline.sources.media.subprocess.run")
     def test_ffprobe_reports_container_metadata_and_missing_command_distinctly(self, run):
@@ -207,6 +264,7 @@ class GroupBAuditTests(unittest.TestCase):
         self.assertEqual(report["auditedBulletinQuestionCount"], 2)
         self.assertEqual(report["groupBMembershipUnresolved"], 1)
         self.assertEqual(report["contentCounts"], {"matched": 2, "missing": 1, "disputed": 0})
+        self.assertEqual(report["mediaFormatCounts"], {})
         self.assertEqual(candidate["scopeCounts"]["missing"], 1)
         self.assertEqual([entry["id"] for entry in candidate["questions"]], ["RP0000042"])
 

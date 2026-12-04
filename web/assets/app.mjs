@@ -17,6 +17,8 @@ const titles = {
 const main = document.querySelector("main");
 const footer = document.querySelector(".site-footer");
 const zoom = document.querySelector("#image-zoom");
+const zoomFrame = zoom.querySelector(".zoom-frame");
+const zoomScale = zoom.querySelector("#zoom-scale");
 let dataset;
 let questions;
 let state = { progress: emptyProgress(), session: null, index: 0, marked: [] };
@@ -203,6 +205,17 @@ function zoomButton(image, label, withImage = false) {
     ${withImage ? imageMarkup(image, label) : ""}<span>${withImage ? "Zvětšit obrázek" : "Zvětšit"}</span>
   </button>`;
 }
+
+function setZoomScale(magnified) {
+  zoomScale.setAttribute("aria-pressed", String(magnified));
+  zoomFrame.classList.toggle("is-magnified", magnified);
+  zoomFrame.scrollLeft = (zoomFrame.scrollWidth - zoomFrame.clientWidth) / 2;
+  zoomFrame.scrollTop = (zoomFrame.scrollHeight - zoomFrame.clientHeight) / 2;
+}
+
+zoomScale.addEventListener("click", () => {
+  setZoomScale(zoomScale.getAttribute("aria-pressed") !== "true");
+});
 
 function explanation(question) {
   return question.explanation ? `<aside class="notice">
@@ -499,6 +512,7 @@ main.addEventListener("click", (event) => {
       image.src = value;
       image.alt = element.dataset.label;
       zoom.showModal();
+      setZoomScale(false);
       return;
     }
     if (action === "review-errors") {

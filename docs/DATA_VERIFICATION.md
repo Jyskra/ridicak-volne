@@ -11,7 +11,7 @@ Research updated 4 December 2026.
 | [Paper tests](https://etesty.md.gov.cz/ro/PrintPaperTests) | The group B route produces a random 25-question sample with a points and answer-key grid. Prompts can establish individual sample membership when wording, choices and points match a unique official record. | The printed sample omits stable question IDs and cannot establish the complete group B pool. |
 | [Ministry information response](https://md.gov.cz/Ministerstvo/Zadost-o-poskytnuti-informace-(1)/Poskytnute-informace/Testove-otazky-(1)) | The search index reproduces the Ministry's discussion of rights, hosting and the absence of a public API. The live page presented a verification challenge. | Retain the complete response as review evidence and obtain explicit coverage for intended multimedia uses. |
 
-The initial approved group B count is zero. The web listing's page total is not an authoritative question count. Candidate data require exact IDs and independent field verification. A fixture result is not live or independent source evidence.
+The practice preview includes 65 reviewed Group B safe-driving items. Approval of a complete Group B examination dataset still requires exact applicability and independent field verification. The page total is only navigation metadata. Live audit evidence and fixture results have separate records.
 
 The public listing contains at least one two-choice question with two complete statements, [RP2110009](https://etesty.md.gov.cz/co/DLTest/AnswerDetailSt?id=5378&qn=7). Preserve the official alternatives and flag such records for independent review. The group B safe-driving lesson is only one part of group applicability. Section 17 also sets group-specific topic scope for vehicle conditions and related regulations.
 
@@ -22,6 +22,7 @@ The public listing contains at least one two-choice question with two complete s
 - The same run verified the published digests of three image-only options on one official question.
 - The [first PDF comparison](https://github.com/Jyskra/ridicak-volne/actions/runs/47187499204) retrieved the dated PDF and extracted text. The strict bracketed-header parser recognized zero question IDs. Keep this release unapproved until the independent representation can be reconciled.
 - The [second PDF comparison](https://github.com/Jyskra/ridicak-volne/actions/runs/47189181573) independently found all 1,136 online question codes somewhere in the 641,029 extracted PDF characters. Its header layout checks still failed. Token coverage does not establish exact PDF question blocks, absence of additional IDs or agreement on answer wording, the key and multimedia. PDF SHA-256 `c50ac53afb63821d6baa68b4008031c6fe40ae7fe3cdd0fac3aad8af84018af9`.
+- The [first expanded lesson audit](https://github.com/Jyskra/ridicak-volne/actions/runs/47367855624) matched all 101 records, with zero missing or disputed. It found 65 text questions, 33 questions with image formats awaiting decoder support, and 3 MP4 questions. The three MP4 files matched their published hashes. Video metadata probing was unavailable on that runner.
 - [CI](https://github.com/Jyskra/ridicak-volne/actions/runs/47188971512) passed the 39 Python tests covering source parsing, verification, release consistency and failure handling.
 
 The official group B exam pool still needs an authoritative applicability mapping beyond the safe-driving lesson. Ask for the exact active question codes, categories, applicability, validity dates and any applicable media redistribution terms before promoting this candidate.
@@ -40,7 +41,7 @@ python -m pipeline.group_b_audit \
   --expected-release 2026-10-08
 ```
 
-Add `--audit-all` to enumerate the entire online bulletin and fetch each structured record. This checks content outside the Group B lesson while leaving those records’ group applicability unresolved. It can take about half an hour at the pipeline’s request interval. Use `--offline` to replay the same audit from a populated evidence cache.
+Add `--audit-all` to enumerate the entire online bulletin and fetch each structured record. This checks content outside the Group B lesson while leaving those records’ group applicability unresolved. It can take about half an hour at the pipeline’s request interval. An access refusal, rate limit or HTML challenge from a structured or binary endpoint stops acquisition. Use `--offline` to replay the same audit from a populated evidence cache.
 
 The audit compares the official question code, numeric source ID, point value, prompt, answer options in order, and correct choice. It compares media URLs and formats in the exact prompt or choice slot. It records display-only whitespace differences separately and retains the bulletin wording. It checks the lesson ID set and bulletin release again before producing results. The report distinguishes matching content, missing responses, and disputed content. These are separately acquired forms of the same official service. The independent PDF coverage work remains a separate check.
 
@@ -56,6 +57,6 @@ python -m pipeline.group_b_audit \
   --verify-images --verify-videos
 ```
 
-Image checks require the official URL, expected MIME type, matching published SHA-256 and a successful full JPEG decode. They apply to prompt images and every image choice. The still-image candidate also requires static presentation settings and a valid current question interval. It omits unresolved or unavailable images and keeps a separate count of each classification.
+Image checks require the official URL, expected MIME type, matching published SHA-256 and a successful full JPEG or PNG decode. They apply to prompt images and every image choice. The still-image candidate also requires static presentation settings and a valid current question interval. It excludes animations and omits unresolved or unavailable images. The report keeps a separate count of each classification.
 
 The video audit verifies the official SHA-256 and MP4 file header. When `ffprobe` is installed, it also records stream dimensions and duration. Played-through content and exact examination controls still require manual verification. The practice candidate excludes all videos. The audit leaves image and video redistribution approvals to the maintainer’s review. Reports and media remain outside Git.

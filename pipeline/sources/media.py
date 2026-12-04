@@ -16,16 +16,25 @@ from pipeline.sources.lesson import MEDIA_LIMIT, QUESTION_URL
 
 MEDIA_FORMATS = {
     "image_jpg": ("image", "image/jpeg"),
+    "image_png": ("image", "image/png"),
     "video_mp4": ("video", "video/mp4"),
 }
+STATIC_IMAGE_FORMATS = {
+    "image_jpg": ("JPEG", "jpg"),
+    "image_png": ("PNG", "png"),
+}
+STATIC_IMAGE_STATUSES = {"jpeg-decoded", "png-decoded"}
 CHECKSUM = re.compile(r"[a-f0-9]{64}")
+FORMAT_CODE = re.compile(r"[a-z0-9_]{1,48}")
 IMAGE_LIMIT = 12 * 1024 * 1024
 MAX_IMAGE_PIXELS = 16_000_000
 
 
 def describe_reference(online: list[dict], raw: dict, slot: str, choice_id: str | None) -> dict:
     format_code = raw.get("mediaFormatCode")
-    mime = MEDIA_FORMATS.get(format_code) if isinstance(format_code, str) else None
+    if not isinstance(format_code, str) or not FORMAT_CODE.fullmatch(format_code):
+        format_code = "unrecognized-format-code"
+    mime = MEDIA_FORMATS.get(format_code)
     expected_hash = raw.get("mediaDataHash")
     if not isinstance(expected_hash, str) or not CHECKSUM.fullmatch(expected_hash):
         raise SourceError(f"Missing official media checksum for {slot}")
@@ -52,24 +61,29 @@ def describe_reference(online: list[dict], raw: dict, slot: str, choice_id: str 
     }
 
 
-def jpeg_dimensions(body: bytes) -> tuple[int, int]:
+def still_image_dimensions(body: bytes, format_code: str) -> tuple[int, int]:
+    image_format, _ = STATIC_IMAGE_FORMATS[format_code]
     try:
         from PIL import Image
     except ImportError as error:
-        raise SourceError("Pillow is required to decode official JPEG files") from error
+        raise SourceError("Pillow is required to decode official image files") from error
 
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("error", Image.DecompressionBombWarning)
-            with Image.open(BytesIO(body), formats=["JPEG"]) as image:
+            with Image.open(BytesIO(body), formats=[image_format]) as image:
                 width, height = image.size
                 if width < 1 or height < 1 or width * height > MAX_IMAGE_PIXELS:
                     raise SourceError("Official image dimensions exceed the preview limits")
+                if getattr(image, "is_animated", False) or getattr(image, "n_frames", 1) != 1:
+                    raise SourceError("Animated images cannot enter the still-image candidate")
                 image.load()
                 orientation = image.getexif().get(274, 1)
                 return (height, width) if orientation in {5, 6, 7, 8} else (width, height)
+    except SourceError:
+        raise
     except (OSError, ValueError, Image.DecompressionBombError, Image.DecompressionBombWarning) as error:
-        raise SourceError("Official JPEG did not decode safely") from error
+        raise SourceError(f"Official {image_format} did not decode safely") from error
 
 
 def video_details(body: bytes) -> dict:
@@ -112,8 +126,9 @@ def fetch_media(source: OfficialSource, reference: dict) -> tuple[dict, Snapshot
         raise SourceError(f"Downloaded media differs from the official checksum at {url}")
     proof = {**reference, "status": "bytes-verified", "evidence": snapshot.evidence()}
     if kind == "image":
-        width, height = jpeg_dimensions(snapshot.body)
-        proof.update({"status": "jpeg-decoded", "width": width, "height": height})
+        image_format, _ = STATIC_IMAGE_FORMATS[reference["format"]]
+        width, height = still_image_dimensions(snapshot.body, reference["format"])
+        proof.update({"status": f"{image_format.lower()}-decoded", "width": width, "height": height})
     else:
         if len(snapshot.body) < 12 or snapshot.body[4:8] != b"ftyp":
             raise SourceError(f"Official MP4 has no valid file-type header at {url}")

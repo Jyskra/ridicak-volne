@@ -419,7 +419,7 @@ progress::-moz-progress-bar { border-radius: var(--tile-radius); background: var
 .question-meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: .32rem .65rem;
   min-width: 0;
@@ -430,15 +430,28 @@ progress::-moz-progress-bar { border-radius: var(--tile-radius); background: var
 }
 
 .question-badge {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  padding: .2rem .43rem;
-  border: 1px solid var(--rule);
+  justify-content: center;
+  min-width: 2.45rem;
+  min-height: 2.45rem;
+  margin-inline-end: .38rem;
+  padding-inline: .35rem;
   border-radius: var(--tile-radius);
-  background: var(--surface);
-  color: var(--primary);
-  font-size: .77rem;
+  background: var(--primary);
+  color: var(--surface);
+  font-size: 1.24rem;
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
+}
+
+.question-badge::after {
+  position: absolute;
+  inset-inline-start: calc(100% - 1px);
+  content: "";
+  border-block: .52rem solid transparent;
+  border-inline-start: .49rem solid var(--primary);
 }
 
 .question-status { font-variant-numeric: tabular-nums; }
@@ -457,6 +470,7 @@ progress::-moz-progress-bar { border-radius: var(--tile-radius); background: var
 .timer {
   display: inline-flex;
   align-items: center;
+  margin-inline-start: auto;
   min-height: 2rem;
   padding-inline: .46rem;
   border: 1px solid var(--outline);
@@ -493,8 +507,7 @@ progress::-moz-progress-bar { border-radius: var(--tile-radius); background: var
 .media-button span { padding: .16rem .24rem; text-decoration: underline; text-underline-offset: .18em; }
 
 .zoom-dialog {
-  width: fit-content;
-  max-width: min(74rem, calc(100vw - 1.5rem));
+  width: min(74rem, calc(100vw - 1.5rem));
   max-height: calc(100vh - 1.5rem);
   padding: .7rem;
   border: 1px solid var(--outline);
@@ -504,13 +517,20 @@ progress::-moz-progress-bar { border-radius: var(--tile-radius); background: var
 }
 
 .zoom-dialog::backdrop { background: rgb(32 41 35 / .63); }
-.zoom-dialog :is(img, video) {
-  max-height: calc(100vh - 7rem);
-  max-height: calc(100dvh - 7rem);
-  width: auto;
+.zoom-frame {
+  max-height: min(65dvh, 42rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.zoom-frame img {
+  width: 100%;
+  height: min(65dvh, 42rem);
   object-fit: contain;
   border-radius: var(--panel-radius);
 }
+
+.zoom-frame.is-magnified img { width: 200%; max-width: none; height: min(130dvh, 84rem); }
 
 .zoom-dialog .button { margin-bottom: .55rem; }
 .zoom-dialog .media-close { margin-top: .55rem; margin-bottom: 0; }

@@ -39,8 +39,11 @@
   </footer>
   <dialog class="zoom-dialog" id="image-zoom" aria-labelledby="zoom-title">
     <h2 id="zoom-title">Zvětšený obrázek</h2>
-    <form method="dialog"><button class="button" autofocus>Zavřít</button></form>
-    <img alt="">
+    <form method="dialog" class="button-row">
+      <button class="button" autofocus>Zavřít</button>
+      <button class="button" id="zoom-scale" type="button" aria-pressed="false">Zvětšení 200 %</button>
+    </form>
+    <div class="zoom-frame" role="region" aria-label="Detail obrázku" tabindex="0"><img alt=""></div>
   </dialog>
 </body>
 </html>
