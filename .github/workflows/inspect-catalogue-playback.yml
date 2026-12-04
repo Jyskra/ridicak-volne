@@ -1,0 +1,24 @@
+name: Inspect official media and narrow catalogue exclusions
+on:
+  push:
+    branches: [audit/catalogue-playback]
+    paths: [.github/workflows/inspect-catalogue-playback.yml]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install -r requirements-pipeline.txt Pillow==13.0.0
+      - name: Install decoder
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Inspect exact official fields and check remaining video files
+        run: PYTHONPATH=. python3 scripts/inspect-catalogue-playback.py
