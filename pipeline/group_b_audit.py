@@ -88,7 +88,7 @@ def candidate_question(online: dict, record: dict, images: dict[str | None, dict
         choices.append(choice)
     content = {
         "id": online["id"],
-        "category": "safe-driving",
+        "category": online["category"],
         "text": online["text"],
         "choices": choices,
         "correctId": str(record["correct_answer_id"]),
@@ -131,6 +131,7 @@ def check_assets(
 def audit_record(
     source: OfficialSource, online: dict, *, listed_for_b: bool, now: datetime,
     checked_assets: dict[str, dict], images: bool = False, videos: bool = False,
+    catalogue: bool = False,
 ) -> tuple[dict, dict | None]:
     numeric_id = online["source_record_id"]
     row = {
@@ -162,7 +163,7 @@ def audit_record(
         "rawBasketScopeId": record["raw_basket_scope_id"],
         "media": references,
     })
-    if differences or not listed_for_b:
+    if differences or not (listed_for_b or catalogue):
         return row, None
 
     if (date.fromisoformat(online["change_date"]) > now.date()

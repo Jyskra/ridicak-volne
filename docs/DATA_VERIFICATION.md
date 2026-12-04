@@ -1,5 +1,7 @@
 # Verification evidence
 
+The [catalogue audit](CATALOGUE_AUDIT.md) records the current all-groups release and the codes that require an official-source fallback. Run `python -m pipeline.catalogue` with Pillow and FFmpeg installed to reproduce the audit in `.work/catalogue`. Compare the report and staged assets before incorporating the catalogue. The complete Group B exam pool remains a separate verification task.
+
 Research updated 4 December 2026.
 
 | Official representation | Observation | Remaining question |

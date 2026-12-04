@@ -1,6 +1,7 @@
 import {
   chooseAnswer, createSession, emptyProgress, expireSession, finishSession, progressSummary,
-  recordSession, remainingMs, scoreSession, supportsSessionVersion, TOPICS, validateDataset, validateProgress, validateSession,
+  GROUPS, prepareCatalogue, recordSession, remainingMs, scoreSession, supportsSessionVersion, TOPICS,
+  validateProgress, validateSession,
 } from "./model.mjs";
 import { releases } from "./releases.mjs";
 
@@ -21,6 +22,8 @@ const zoomFrame = zoom.querySelector(".zoom-frame");
 const zoomScale = zoom.querySelector("#zoom-scale");
 let dataset;
 let questions;
+let groupBIds;
+let catalogueEntries;
 let state = { progress: emptyProgress(), session: null, index: 0, marked: [] };
 let storageProblem = false;
 let notice = "";
@@ -37,7 +40,7 @@ function escapeHtml(value) {
 }
 
 function route() {
-  const page = location.hash.slice(1);
+  const [page] = location.hash.slice(1).split("?");
   if (page === "obsah") return displayedPage;
   return routes.has(page) ? page : "domu";
 }
@@ -113,50 +116,66 @@ function progressRows() {
   </dl>`;
 }
 
-function topicRows() {
+function topicRows({ forB = false } = {}) {
   const counts = new Map();
-  for (const { category } of dataset.questions) {
+  for (const { category } of forB ? dataset.questions.filter(({ groups }) => groups.includes("B")) : dataset.entries) {
     counts.set(category, (counts.get(category) ?? 0) + 1);
   }
   return `<ul class="topic-list">${Object.entries(TOPICS).map(([id, label]) => {
     const count = counts.get(id);
-    return count
-      ? `<li class="topic-row"><button type="button" class="button" data-action="start" data-value="practice:10:${id}"><span>${label}</span> <span>${count}</span></button></li>`
-      : `<li class="topic-row"><span>${label}</span><small>Ověřuje se</small></li>`;
+    const row = `
+        <span>${label}</span>
+        <span class="topic-end"><span class="topic-count">${count}</span><span aria-hidden="true">→</span></span>`;
+    if (!count) return `<li class="topic-row"><div class="topic-unavailable"><span>${label}</span><small>Ověřuje se</small></div></li>`;
+    if (forB) return `<li class="topic-row"><button type="button" class="topic-action" data-action="start"
+      data-value="practice:10:${id}">${row}</button></li>`;
+    return `<li class="topic-row"><a class="topic-action" href="#otazky?tema=${id}">${row}</a></li>`;
   }).join("")}</ul>`;
 }
 
 function dashboard() {
   const active = state.session?.status === "active";
   const label = active || state.progress.history.length ? "Pokračovat v procvičování" : "Začít procvičovat";
+  const { seen, total } = progressSummary(state.progress, dataset);
   return `<section class="home-intro">
-    <p class="eyebrow">Autoškola · skupina B</p>
-    <h1 tabindex="-1">Příprava na řidičák</h1>
-    <p>Procvičuj si ověřené otázky z eTestů vlastním tempem.</p>
-    <div class="home-actions">
-      ${active
-        ? `<a class="button primary" href="#lekce">${label}</a>`
-        : button(label, "start", { primary: true, value: "practice:10" })}
-      <div class="home-links">
-        <a href="#zkouska">Zkouška nanečisto</a>
-        <a href="#chyby">Procvičit chyby</a>
+    <div class="home-copy">
+      <p class="eyebrow">Autoškola · skupina B</p>
+      <h1 tabindex="-1">Příprava na řidičák</h1>
+      <p>${dataset.fullCatalogue
+        ? "Procvičuj ověřené otázky pro skupinu B nebo si projdi celý věstník."
+        : "Procvičuj ověřené otázky pro skupinu B."}</p>
+      <div class="home-actions">
+        ${active
+          ? `<a class="button primary" href="#lekce">${label}</a>`
+          : button(label, "start", { primary: true, value: "practice:10" })}
+        <div class="home-links">
+          <a href="#zkouska">Trénink na čas</a>
+          <a href="#chyby">Procvičit chyby</a>
+        </div>
       </div>
     </div>
+    <a class="home-catalogue" href="#otazky">
+      <span class="home-catalogue-label">${dataset.fullCatalogue ? "Katalog všech otázek" : "Katalog otázek"}
+        <span aria-hidden="true">↗</span></span>
+      <strong>${dataset.entries.length.toLocaleString("cs-CZ")}</strong>
+      <span>${dataset.fullCatalogue ? "záznamů ve věstníku" : "otázek v dostupném výběru"}</span>
+    </a>
   </section>
   <div class="textbook-grid">
-    <section aria-labelledby="temata">
-      <header class="section-header"><h2 id="temata">Témata</h2><a href="#otazky">Katalog otázek</a></header>
+    <section class="textbook-panel" aria-labelledby="temata">
+      <header class="section-header"><h2 id="temata">Témata v katalogu</h2></header>
       ${topicRows()}
     </section>
-    <section aria-labelledby="prehled-pokroku">
+    <section class="textbook-panel home-progress" aria-labelledby="prehled-pokroku">
       <header class="section-header"><h2 id="prehled-pokroku">Tvůj pokrok</h2><a href="#pokrok">Historie</a></header>
+      <progress class="progress-track" value="${seen}" max="${total}" aria-label="Probrané otázky"></progress>
       ${progressRows()}
     </section>
   </div>`;
 }
 
 function launcher() {
-  return `${heading("Procvičování", "Správnou odpověď uvidíš hned po výběru.")}
+  return `${heading("Procvičování skupiny B", "Správnou odpověď uvidíš hned po výběru.")}
     ${activeNotice()}
     <div class="button-row" aria-label="Počet otázek">
       ${button("5 otázek", "start", { value: "practice:5" })}
@@ -165,16 +184,18 @@ function launcher() {
     </div>
     <section class="stack" aria-labelledby="vyber-tema">
       <h2 id="vyber-tema">Vyber téma</h2>
-      ${topicRows()}
+      ${topicRows({ forB: true })}
     </section>`;
 }
 
 function exam() {
-  return `${heading("Zkouška nanečisto", "Úplný rozsah zkoušky pro skupinu B se ještě ověřuje.")}
+  const count = dataset.questions.filter((question) => question.category === "safe-driving" &&
+    question.groups.includes("B")).length;
+  return `${heading("Trénink na čas", "Procvič si zásady bezpečné jízdy pro skupinu B s časovým limitem.")}
     ${activeNotice()}
     <section class="card stack">
-      <h2>Časovaný trénink</h2>
-      <p>25 otázek ze zásad bezpečné jízdy, 15 minut. Správné odpovědi uvidíš po odevzdání.</p>
+      <h2>${Math.min(25, count)} otázek · 15 minut</h2>
+      <p>Trénink vybírá z ${count} doložených otázek k bezpečné jízdě. Výsledek uvidíš po odevzdání.</p>
       ${button("Spustit časovaný trénink", "start", { value: "timed:25:safe-driving", primary: true })}
     </section>
     <p><a href="https://etesty.md.gov.cz/co/DLTest/SampleTest/B" target="_blank" rel="noopener noreferrer">Otevřít oficiální cvičnou zkoušku eTesty</a></p>`;
@@ -266,7 +287,7 @@ function lesson() {
       aria-label="Otázka ${index + 1}, ${answered ? "zodpovězená" : "nezodpovězená"}${marked ? ", označená" : ""}">${index + 1}${marked ? '<span aria-hidden="true"> •</span>' : ""}</button>`;
   }).join("");
 
-  return `<section class="question-shell" aria-label="${titles[session.mode]}">
+  return `<div class="lesson-layout"><section class="question-shell" aria-label="${titles[session.mode]}">
     <div class="question-meta">
       <span class="question-badge" aria-hidden="true">${state.index + 1}</span>
       <span class="question-status${isMarked ? " is-marked" : ""}">${titles[session.mode]} · Otázka ${state.index + 1} z ${session.questionIds.length}${isMarked ? " · Označená" : ""}</span>
@@ -286,13 +307,35 @@ function lesson() {
         aria-pressed="${isMarked}">${isMarked ? "Zrušit označení" : "Označit otázku"}</button>
       ${!last ? button("Ukončit a vyhodnotit", "finish") : ""}
     </nav>
-    <nav class="question-map" aria-label="Přehled otázek">${nav}</nav>
-  </section>`;
+  </section>
+  <nav class="lesson-index" aria-label="Přehled otázek">
+    <h2>Otázky</h2>
+    <div class="question-map">${nav}</div>
+  </nav></div>`;
 }
 
-function item(question, { selected } = {}) {
+function item(question, { selected, fromCatalogue = false } = {}) {
+  const status = {
+    missing: "Druhý oficiální záznam nebyl dostupný.",
+    disputed: "Oficiální záznamy se v některém poli rozcházejí.",
+    inactive: "Otázka je mimo interval platnosti uvedený ve zdroji.",
+    video: "Otázka vyžaduje video. Otevři ji v oficiálních eTestech.",
+    media: "Potřebné médium se nepodařilo ověřit nebo zpřístupnit.",
+    layout: "Otázka potřebuje způsob zobrazení z oficiálních eTestů.",
+  }[question.status];
+  const meta = fromCatalogue ? `<p class="catalogue-meta">
+    <span>${TOPICS[question.category]}</span>
+    <span>${question.points} ${question.points === 1 ? "bod" : "body"}</span>
+  </p>` : "";
+  const group = fromCatalogue ? `<span class="catalogue-group">${question.groups.length
+    ? `Ověřeno pro ${question.groups.join(", ")}` : "Skupina neověřená"}</span>` : "";
   return `<details class="catalogue-item">
-    <summary><span class="question-code">${escapeHtml(question.id)}</span><strong>${escapeHtml(question.text) || "Otázka s obrázkem"}</strong></summary>
+    <summary><span class="question-code">${escapeHtml(question.id)}</span><strong>${escapeHtml(question.text) || "Otázka s médiem"}</strong>
+      ${status ? '<span class="catalogue-source-label">Pouze v eTestech</span>' : ""}
+      ${group}
+    </summary>
+    ${meta}
+    ${status ? `<p class="notice">${status}</p>` : `
     ${question.image ? `<figure class="question-media">${zoomButton(question.image, "Obrázek k zadání", true)}</figure>` : ""}
     <ol type="A" class="answer-review">
       ${question.choices.map((choice, index) => `<li${choice.id === question.correctId ? ' class="is-correct"' : ""}>
@@ -302,8 +345,11 @@ function item(question, { selected } = {}) {
         ${choice.id === selected ? "<span>Tvoje odpověď</span>" : ""}
       </li>`).join("")}
     </ol>
-    ${explanation(question)}
-    <a href="${escapeHtml(question.sourceUrl)}" target="_blank" rel="noopener noreferrer">Oficiální zdroj</a>
+    ${explanation(question)}`}
+    <div class="catalogue-actions button-row">
+      ${fromCatalogue && !status ? button("Procvičit otázku", "catalogue-one", { value: question.id, primary: true }) : ""}
+      <a href="${escapeHtml(question.sourceUrl)}" target="_blank" rel="noopener noreferrer">${status ? "Otevřít v oficiálních eTestech" : "Oficiální zdroj"}</a>
+    </div>
   </details>`;
 }
 
@@ -341,20 +387,33 @@ function results() {
 }
 
 function catalogue() {
-  return `${heading("Katalog otázek", "Najdi ověřené otázky podle tématu, znění nebo kódu.")}
+  const topic = new URLSearchParams(location.hash.split("?")[1]).get("tema");
+  return `${heading("Katalog otázek", dataset.fullCatalogue
+    ? "Oficiální otázky napříč skupinami. Vyhledej kód nebo slovo ze zadání či odpovědi."
+    : "Zatím je dostupný ověřený výběr pro skupinu B.")}
     <div class="catalogue-toolbar">
       <label>Najít otázku <input id="query" type="search" placeholder="Znění nebo kód otázky" autocomplete="off"></label>
       <label>Téma <select id="topic-filter">
         <option value="all">Všechna témata</option>
-        ${Object.entries(TOPICS).map(([id, label]) => `<option value="${id}">${label}</option>`).join("")}
+        ${Object.entries(TOPICS).map(([id, label]) => `<option value="${id}"${topic === id ? " selected" : ""}>${label}</option>`).join("")}
+      </select></label>
+      <label>Ověřená skupina <select id="group-filter">
+        <option value="all">Všechny skupiny</option>
+        ${GROUPS.map((group) => `<option value="${group}">Skupina ${group}</option>`).join("")}
+        <option value="unknown">Skupina neověřená</option>
       </select></label>
       <label>Stav <select id="question-filter">
         <option value="all">Všechny</option>
+        <option value="ready">K procvičování</option>
+        <option value="source">Pouze oficiální zdroj</option>
         <option value="unseen">Ještě neprocvičené</option>
         <option value="mistakes">Poslední odpověď chybná</option>
       </select></label>
     </div>
-    <p aria-live="polite" id="catalogue-count"></p>
+    <div class="catalogue-summary">
+      <p aria-live="polite" id="catalogue-count"></p>
+      ${button("Procvičit z výběru", "catalogue-start", { primary: true })}
+    </div>
     <div class="catalogue" id="catalogue-list"></div>
     <nav class="button-row" aria-label="Stránky katalogu" id="catalogue-pages"></nav>`;
 }
@@ -363,30 +422,40 @@ function fold(value) {
   return value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("cs");
 }
 
-function updateCatalogue({ focusPagination = false } = {}) {
-  const query = main.querySelector("#query");
-  if (!query) return;
-  const text = fold(query.value.trim());
+function catalogueMatches() {
+  const terms = fold(main.querySelector("#query").value.trim()).split(/\s+/).filter(Boolean);
   const filter = main.querySelector("#question-filter").value;
   const topic = main.querySelector("#topic-filter").value;
-  const matches = dataset.questions.filter((question) => {
+  const group = main.querySelector("#group-filter").value;
+  return dataset.entries.filter((question) => {
     if (topic !== "all" && topic !== question.category) return false;
+    if (group === "unknown" ? question.groups.length : group !== "all" && !question.groups.includes(group)) return false;
+    if (filter === "ready" && question.status !== "ready") return false;
+    if (filter === "source" && question.status === "ready") return false;
     const entry = Object.hasOwn(state.progress.questions, question.id) ? state.progress.questions[question.id] : null;
     const current = entry?.revision === question.revision ? entry : null;
-    if (filter === "unseen" && current) return false;
+    if (filter === "unseen" && (current || question.status !== "ready")) return false;
     if (filter === "mistakes" && current?.lastCorrect !== false) return false;
-    return !text || fold(question.id + " " + question.text).includes(text);
+    if (!terms.length) return true;
+    const searchable = fold([question.id, question.text, ...(question.choices ?? []).map(({ text }) => text)].join(" "));
+    return terms.every((term) => searchable.includes(term));
   });
+}
+
+function updateCatalogue({ focusPagination = false } = {}) {
+  if (!main.querySelector("#query")) return;
+  const matches = catalogueMatches();
   const pages = Math.ceil(matches.length / PAGE_SIZE);
   cataloguePage = Math.max(0, Math.min(cataloguePage, pages - 1));
   const start = cataloguePage * PAGE_SIZE;
   const list = main.querySelector("#catalogue-list");
   list.innerHTML = matches.length
-    ? matches.slice(start, start + PAGE_SIZE).map((question) => item(question)).join("")
+    ? matches.slice(start, start + PAGE_SIZE).map((question) => item(question, { fromCatalogue: true })).join("")
     : '<p class="empty">Pro tento výběr jsem nenašel žádnou otázku.</p>';
   const count = main.querySelector("#catalogue-count");
   count.textContent = matches.length ? `${start + 1}–${Math.min(start + PAGE_SIZE, matches.length)} z ${matches.length} otázek` : "0 otázek";
   count.tabIndex = -1;
+  main.querySelector('[data-action="catalogue-start"]').disabled = !matches.some(({ status }) => status === "ready");
   main.querySelector("#catalogue-pages").innerHTML = pages > 1
     ? button("Předchozí stránka", "catalogue-prev", { disabled: cataloguePage === 0 })
       + button("Další stránka", "catalogue-next", { disabled: cataloguePage === pages - 1 })
@@ -414,21 +483,29 @@ function about() {
   return `${heading("Nápověda a zdroje", "Řidičák volně je nezávislý a bezplatný projekt pro přípravu do autoškoly.")}
     <section class="card stack">
       <h2>Ověřené otázky</h2>
-      <p>Aktuálně je dostupných ${dataset.questions.length} ověřených otázek. Celý rozsah zkoušky skupiny B se ověřuje.</p>
+      <p>Katalog obsahuje ${dataset.entries.length} záznamů, z toho ${dataset.questions.length} k procvičování.
+        Pro skupinu B je doloženo ${groupBIds.length} použitelných otázek. Rozsah úplné zkoušky B se ještě ověřuje.</p>
       <dl>
         <dt>Vydání věstníku</dt><dd>${dateFormat.format(new Date(dataset.officialRelease + "T12:00:00Z"))}</dd>
         <dt>Verze otázek</dt><dd>${escapeHtml(dataset.version)}</dd>
       </dl>
-      <p><a href="${escapeHtml(dataset.sourceUrl)}" target="_blank" rel="noopener noreferrer">Oficiální lekce eTesty</a>${paperSource} · <a href="https://github.com/Jyskra/ridicak-volne" target="_blank" rel="noopener noreferrer">Zdrojový kód</a></p>
+      <p><a href="https://etesty.md.gov.cz/ro/Home/" target="_blank" rel="noopener noreferrer">Oficiální lekce eTesty</a>${paperSource} · <a href="https://github.com/Jyskra/ridicak-volne" target="_blank" rel="noopener noreferrer">Zdrojový kód</a></p>
       <h2>Offline a soukromí</h2>
-      <p>Po prvním úplném načtení může procvičování fungovat bez připojení. Odpovědi a pokrok se ukládají do tohoto prohlížeče. Vymazáním dat webu je smažeš.</p>
+      <p>Po prvním úplném načtení lze procvičovat ověřený výběr B offline. Obrázky ostatních otázek se ukládají při prvním zobrazení. Pokrok zůstává v tomto prohlížeči.</p>
       <p>Na telefonu si web můžeš přidat na plochu přes nabídku prohlížeče.</p>
     </section>`;
 }
 
 function changelog() {
+  const [current, ...previous] = releases;
+  const entries = dataset.fullCatalogue ? [{
+    ...current,
+    app: [...current.app, "Přehled celého katalogu, hledání podle kódu či slov a filtr skupiny."],
+    questions: [...current.questions, `Katalog pokrývá ${dataset.entries.length} záznamů věstníku.
+      K procvičování je ${dataset.questions.length} otázek.`],
+  }, ...previous] : releases;
   return `${heading("Co se změnilo")}
-    <div class="changelog">${releases.map(({ date, app, questions: changes }) => `<article class="release-entry">
+    <div class="changelog">${entries.map(({ date, app, questions: changes }) => `<article class="release-entry">
       <h2><time datetime="${date}">${dateFormat.format(new Date(date + "T12:00:00Z"))}</time></h2>
       <section><h3>Aplikace</h3><ul>${app.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("")}</ul></section>
       <section><h3>Sada otázek</h3><ul>${changes.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("")}</ul></section>
@@ -482,13 +559,14 @@ function updateClock() {
   timerThreshold = threshold;
 }
 
-function start(value) {
+function start(value, ids = null) {
   if (state.session?.status === "active") {
     go("lekce");
     return;
   }
   const [mode, count, category = null] = value.split(":");
-  state.session = createSession(dataset, { mode, count: Number(count), progress: state.progress, category });
+  state.session = createSession(dataset, { mode, count: Number(count), progress: state.progress, category,
+    ids: ids ?? (mode === "mistakes" ? null : groupBIds) });
   state.index = 0;
   state.marked = [];
   timerThreshold = null;
@@ -509,6 +587,12 @@ main.addEventListener("click", (event) => {
   try {
     updateClock();
     if (action === "start") return start(value);
+    if (action === "catalogue-start") {
+      return start("practice:10", catalogueMatches().filter(({ status }) => status === "ready").map(({ id }) => id));
+    }
+    if (action === "catalogue-one" && catalogueEntries.get(value)?.status === "ready") {
+      return start("practice:1", [value]);
+    }
     if (action === "zoom" && element.isConnected) {
       const image = zoom.querySelector("img");
       image.src = value;
@@ -570,7 +654,7 @@ main.addEventListener("click", (event) => {
 });
 
 main.addEventListener("input", (event) => {
-  if (!["query", "question-filter", "topic-filter"].includes(event.target.id)) return;
+  if (!["query", "question-filter", "topic-filter", "group-filter"].includes(event.target.id)) return;
   cataloguePage = 0;
   updateCatalogue();
 });
@@ -602,10 +686,19 @@ window.setInterval(() => {
 
 async function init() {
   try {
-    const response = await fetch(new URL("../data/practice.json", import.meta.url));
-    if (!response.ok) throw new Error("Dataset unavailable");
-    dataset = validateDataset(await response.json());
+    const load = async (path) => {
+      const response = await fetch(new URL(path, import.meta.url));
+      if (!response.ok) throw new Error("Dataset unavailable");
+      return response.json();
+    };
+    const [practice, catalogue] = await Promise.all([load("../data/practice.json"), load("../data/catalogue.json")]);
+    dataset = prepareCatalogue(practice, catalogue);
     questions = new Map(dataset.questions.map((question) => [question.id, question]));
+    catalogueEntries = new Map(dataset.entries.map((question) => [question.id, question]));
+    groupBIds = dataset.questions.filter(({ groups }) => groups.includes("B")).map(({ id }) => id);
+    const date = footer.querySelector("time");
+    date.dateTime = releases[0].date;
+    date.textContent = dateFormat.format(new Date(date.dateTime + "T12:00:00Z"));
   } catch {
     main.innerHTML = `${heading("Otázky se nepodařilo načíst", "Zkontroluj připojení a zkus stránku načíst znovu.")}
       ${button("Načíst znovu", "reload", { primary: true })}`;
@@ -620,7 +713,7 @@ async function init() {
   render();
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register(new URL("../sw.js", import.meta.url)).catch(() => {
+    navigator.serviceWorker.register(new URL("./sw.js", document.baseURI)).catch(() => {
       if (route() === "projekt") {
         notice = "Offline režim se v tomto prohlížeči nepodařilo zapnout.";
         render();
