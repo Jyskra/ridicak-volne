@@ -79,6 +79,23 @@ def record_source(payload):
 
 
 class GroupBAuditTests(unittest.TestCase):
+    def test_video_mime_and_uppercase_sha256_match_the_official_reference(self):
+        url = "https://etesty.md.gov.cz/binary_content_storage/fixture.mp4"
+        raw = {
+            "mediaFormatCode": "video/mp4", "mediaDataHash": "AB" * 32,
+            "mediaUrl": url, "isFullScreen": True,
+        }
+        proof = describe_reference([{"kind": "video", "url": url}], raw, "prompt", None)
+        self.assertEqual(proof["officialSha256"], "ab" * 32)
+        self.assertEqual(proof["format"], "video_mp4")
+        self.assertEqual(proof["status"], "reference-matched")
+
+    def test_new_static_layout_defaults_still_require_the_exact_signature(self):
+        settings = {**audit.STATIC_DISPLAY_DEFAULTS, "questionTemplateId": 2}
+        self.assertTrue(audit.still_image_layout(settings))
+        settings["maxPostDisplayTime"] = 20
+        self.assertFalse(audit.still_image_layout(settings))
+
     def test_only_still_gif_images_are_accepted(self):
         try:
             from PIL import Image

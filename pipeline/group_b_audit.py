@@ -25,6 +25,13 @@ from pipeline.sources.media import (
 
 DISPLAY_WHITESPACE = re.compile(r"[ \t\r\n\f\u00a0\u202f]+")
 IMAGE_SCOPE = LESSON_SCOPE + "-verified-still-images"
+STATIC_DISPLAY_DEFAULTS = {
+    **PLAIN_TEXT_DISPLAY,
+    "answerTextDisplayTypeCode": "XNA",
+    "maxNoOfDisplays": 0,
+    "maxPostDisplayTime": 0,
+    "explanationNote": "XNA",
+}
 
 
 def display_text(text: str) -> str:
@@ -32,9 +39,17 @@ def display_text(text: str) -> str:
 
 
 def compare_content(online: dict, record: dict) -> tuple[list[str], list[str], list[dict]]:
-    differences = compare_question(online, record)
     if len(online["answers"]) != len(record["answers"]):
-        return differences, [], []
+        return compare_question(online, record), [], []
+
+    if record["raw_details"].get("questionTemplateId") == 3:
+        # Template 3 shows only the image for image-only bulletin answers.
+        # The structured description can give away what the picture depicts.
+        record = {**record, "answers": [
+            {**answer, "text": ""} if not visible["text"] and visible["media"] and answer["raw_media"] else answer
+            for visible, answer in zip(online["answers"], record["answers"], strict=True)
+        ]}
+    differences = compare_question(online, record)
 
     formatting_differences = []
     references = []
@@ -63,18 +78,21 @@ def compare_content(online: dict, record: dict) -> tuple[list[str], list[str], l
     return list(dict.fromkeys(differences)), formatting_differences, references
 
 
+def matches_settings(settings: dict, expected: dict) -> bool:
+    return all(key in settings and type(settings[key]) is type(value) and settings[key] == value
+               for key, value in expected.items())
+
+
 def still_image_layout(settings: dict) -> bool:
-    base = {
-        key: value for key, value in PLAIN_TEXT_DISPLAY.items()
-        if key not in {"questionTemplateId", "questionFrameDisplayTypeCode", "questionTextDisplayTypeCode"}
-    }
+    layout_keys = {"questionTemplateId", "questionFrameDisplayTypeCode", "questionTextDisplayTypeCode"}
+    signatures = [{key: value for key, value in signature.items() if key not in layout_keys}
+                  for signature in (PLAIN_TEXT_DISPLAY, STATIC_DISPLAY_DEFAULTS)]
     return (
         type(settings.get("questionTemplateId")) is int
         and settings["questionTemplateId"] in {1, 2, 3}
         and settings.get("questionFrameDisplayTypeCode") in ("XNA", "ALWAYS")
         and settings.get("questionTextDisplayTypeCode") in ("XNA", "ALWAYS")
-        and all(key in settings and type(settings[key]) is type(value) and settings[key] == value
-                for key, value in base.items())
+        and any(matches_settings(settings, signature) for signature in signatures)
     )
 
 
@@ -172,14 +190,18 @@ def audit_record(
 
     if not references:
         settings = record["raw_details"]
-        if any(key not in settings or type(settings[key]) is not type(value) or settings[key] != value
-               for key, value in PLAIN_TEXT_DISPLAY.items()):
+        if not any(matches_settings(settings, signature) for signature in (PLAIN_TEXT_DISPLAY, STATIC_DISPLAY_DEFAULTS)):
             return {**row, "practiceStatus": "conditional-layout"}, None
         return {**row, "practiceStatus": "verified-text"}, candidate_question(online, record, {})
 
     references = check_assets(source, references, checked_assets, images=images, videos=videos)
     row["media"] = references
     if any(asset["kind"] == "video" for asset in references):
+        if (catalogue and len(references) == 1 and references[0]["slot"] == "prompt"
+                and references[0]["status"] == "bytes-verified" and
+                all(option["text"].strip() for option in online["answers"])):
+            candidate = candidate_question(online, record, {})
+            row["videoPractice"] = {"choices": candidate["choices"], "correctId": candidate["correctId"]}
         return {**row, "practiceStatus": "dynamic-video"}, None
     if any(asset["format"] not in MEDIA_FORMATS for asset in references):
         return {**row, "practiceStatus": "unsupported-media-format"}, None

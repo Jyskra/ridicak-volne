@@ -108,6 +108,24 @@ export function validateDataset(dataset) {
   return dataset;
 }
 
+export function officialVideoUrl(question) {
+  if (!Array.isArray(question.media)) return undefined;
+  return question.media.find((asset) =>
+    asset?.kind === "video" && asset.slot === "prompt" &&
+    typeof asset.url === "string" &&
+    /^https:\/\/etesty\.md\.gov\.cz\/binary_content_storage\/[a-z0-9_-]+\.mp4$/i.test(asset.url),
+  )?.url;
+}
+
+function validVideoPractice(question) {
+  const practice = question.videoPractice;
+  return question.status === "video" && Boolean(officialVideoUrl(question)) && isRecord(practice) &&
+    Array.isArray(practice.choices) && [2, 3].includes(practice.choices.length) &&
+    practice.choices.every((choice) => isRecord(choice) && isId(choice.id) && isText(choice.text)) &&
+    new Set(practice.choices.map(({ id }) => id)).size === practice.choices.length &&
+    practice.choices.some(({ id }) => id === practice.correctId);
+}
+
 export function prepareCatalogue(practice, catalogue) {
   validateDataset(practice);
   if (catalogue === null) {
@@ -134,6 +152,9 @@ export function prepareCatalogue(practice, catalogue) {
     }
     if (question.status !== "ready" && (question.choices !== undefined || question.correctId !== undefined)) {
       throw new TypeError("Unverified answers cannot enter the catalogue");
+    }
+    if (question.videoPractice !== undefined && !validVideoPractice(question)) {
+      throw new TypeError(`Invalid external video practice for ${question.id}`);
     }
     entries.set(question.id, question);
   }

@@ -9,3 +9,5 @@ The browser checks use the bundled practice dataset. They cover saved immediate 
 Later milestones add unit, integration and browser verification, physical-device and screen-reader checks, and release evidence. No fixture result approves a candidate dataset.
 
 The full catalogue check exercises group filtering and source-only entries. It opens a verified image question, magnifies the image, submits an answer and reviews the error at widths of 360, 390, 768 and 1440 pixels. Set `CATALOGUE_SCREENSHOTS` to an output directory to capture the homepage at 390 and 1440 pixels during that check.
+
+Video practice checks verify the official playback link and answer feedback without consuming video bandwidth. The regular training pool is checked separately. For a first-visit transfer estimate, separate the compressed application and catalogue files from the images preloaded for offline practice. Content-addressed images already stored by the service worker are reused on release updates.

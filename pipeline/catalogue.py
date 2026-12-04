@@ -91,7 +91,7 @@ def issue_reason(audit, status):
     return ""
 
 
-def catalogue_entry(question, audit, verified, lesson_ids, paper_ids):
+def catalogue_entry(question, audit, verified, lesson_ids, paper_ids, *, decoded_videos=frozenset()):
     numeric_id = question["source_record_id"]
     groups = {group for lesson, confirmed in lesson_ids.items() if numeric_id in confirmed
               for group in LESSONS[lesson]}
@@ -116,6 +116,9 @@ def catalogue_entry(question, audit, verified, lesson_ids, paper_ids):
             for slot, entry in [("prompt", question), *((option["label"], option) for option in question["answers"])]
             for asset in entry["media"]
         ]
+    if status == "video" and "videoPractice" in audit and audit["media"][0]["sourceUrl"] in decoded_videos:
+        item["videoPractice"] = audit["videoPractice"]
+        return item, ""
     return item, issue_reason(audit, status)
 
 
@@ -139,12 +142,16 @@ def audit_catalogue(source, prior):
         if index % 100 == 0:
             print(f"Compared {index}/{len(questions)} official records", flush=True)
 
+    video_results = {url: video_decodes(source, proof) for url, proof in proofs.items() if proof["kind"] == "video"}
+    decoded_videos = {url for url, status in video_results.items() if status == "decoded"}
     paper_ids = prior_paper_members(prior, onto["release"], candidates)
     entries = []
     issues = []
     for question in questions:
         code = question["id"]
-        item, reason = catalogue_entry(question, audits[code], candidates.get(code), lesson_ids, paper_ids)
+        item, reason = catalogue_entry(
+            question, audits[code], candidates.get(code), lesson_ids, paper_ids, decoded_videos=decoded_videos,
+        )
         entries.append(item)
         if reason:
             issues.append((code, item["status"], reason))
@@ -153,8 +160,6 @@ def audit_catalogue(source, prior):
         record, _ = read_question(source, missing)
         issues.append((record["id"], "lesson-only", "Official lesson record absent from the current bulletin"))
 
-    video_results = Counter(video_decodes(source, proof) for proof in proofs.values()
-                            if proof["kind"] == "video")
     closing = discover_release(html(source, BULLETIN).text())
     if (closing.date, closing.pdf_url) != (onto["release"], onto["release_pdf"]) or lesson_members(source) != lesson_ids:
         raise SourceError("The official bulletin or lesson lists changed during the audit")
@@ -182,7 +187,8 @@ def audit_catalogue(source, prior):
         "verifiedB": len(b_items),
         "playableB": sum(item["status"] == "ready" for item in b_items),
         "statuses": counts,
-        "videoDecodes": dict(sorted(video_results.items())),
+        "videoPractice": sum("videoPractice" in item for item in entries),
+        "videoDecodes": dict(sorted(Counter(video_results.values()).items())),
         "lessonCounts": {lesson: len(ids) for lesson, ids in lesson_ids.items()},
         "releasePdf": onto["release_pdf"],
         "issues": sorted(issues),
@@ -197,7 +203,8 @@ def audit_markdown(data, stats):
         f"- Bulletin codes found: {stats['officialFound']}",
         f"- Available for practice: {stats['usable']}",
         f"- Confirmed Group B memberships: {stats['verifiedB']} ({stats['playableB']} playable)",
-        f"- Source-only catalogue entries: {stats['officialFound'] - stats['usable']}",
+        f"- Catalogue video exercises with an official playback link: {stats['videoPractice']}",
+        f"- Source-only catalogue entries: {stats['officialFound'] - stats['usable'] - stats['videoPractice']}",
         f"- Conflicting records: {stats['statuses'].get('disputed', 0)}",
         f"- Video decoding: {json.dumps(stats['videoDecodes'])}", "",
         "Catalogue coverage and verified Group B membership have separate scopes. The paper sample provides "

@@ -1,10 +1,12 @@
 {
   "schema": 1,
-  "version": "catalogue-2026-10-08-04afc0bf9cb89a77",
+  "version": "catalogue-2026-10-08-464ee59e0830b7d5",
   "officialRelease": "2026-10-08",
   "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin",
   "examPoolComplete": false,
   "compatibleVersions": [
+    "catalogue-2026-10-08-8fdba1605f5debf2",
+    "catalogue-2026-10-08-04afc0bf9cb89a77",
     "catalogue-2026-10-08-0cc942e2829f346c",
     "preview-b-safe-driving-and-paper-2026-10-08-385c5f073045",
     "preview-b-safe-driving-2026-10-08-584d99dd4dfe",
@@ -130,7 +132,20 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1575.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "14708",
+            "text": "Ano."
+          },
+          {
+            "id": "14709",
+            "text": "Ne."
+          }
+        ],
+        "correctId": "14709"
+      }
     },
     {
       "id": "RP0604212",
@@ -146,7 +161,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1579.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "14721",
+            "text": "První."
+          },
+          {
+            "id": "14722",
+            "text": "Druhý."
+          },
+          {
+            "id": "14723",
+            "text": "Třetí."
+          }
+        ],
+        "correctId": "14721"
+      }
     },
     {
       "id": "RP0604217",
@@ -239,7 +271,20 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1598.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "14783",
+            "text": "Ano."
+          },
+          {
+            "id": "14784",
+            "text": "Ne."
+          }
+        ],
+        "correctId": "14784"
+      }
     },
     {
       "id": "RP0604245",
@@ -649,7 +694,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1539.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "14577",
+            "text": "Projedete křižovatkou jako první."
+          },
+          {
+            "id": "14578",
+            "text": "Dáte přednost zelenému automobilu."
+          },
+          {
+            "id": "14579",
+            "text": "Dáte přednost červenému automobilu."
+          }
+        ],
+        "correctId": "14579"
+      }
     },
     {
       "id": "RP0604332",
@@ -692,7 +754,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1714.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "15795",
+            "text": "Máte přednost v jízdě před zeleným i žlutým vozidlem. Jako druhé projede křižovatkou žluté vozidlo a jako poslední zelené vozidlo."
+          },
+          {
+            "id": "15796",
+            "text": "Musíte dát přednost v jízdě žlutému vozidlu, protože je na hlavní pozemní komunikaci, i zelenému vozidlu, protože odbočujete vlevo."
+          },
+          {
+            "id": "15797",
+            "text": "Musíte dát přednost v jízdě žlutému vozidlu, které přijíždí po hlavní pozemní komunikaci. Řidič zeleného vozidla musí dát přednost v jízdě vám."
+          }
+        ],
+        "correctId": "15796"
+      }
     },
     {
       "id": "RP0605025",
@@ -708,7 +787,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1742.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "16635",
+            "text": "Ano, a to snížením rychlosti jízdy nebo i zastavením vozidla."
+          },
+          {
+            "id": "16636",
+            "text": "Ne, protože autobus vyjíždí od okraje pozemní komunikace."
+          },
+          {
+            "id": "16637",
+            "text": "Ano, avšak pouze snížením rychlosti nebo změnou směru jízdy, nikoli zastavením vozidla."
+          }
+        ],
+        "correctId": "16635"
+      }
     },
     {
       "id": "RP0605031",
@@ -749,7 +845,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1341.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "15843",
+            "text": "Projede křižovatkou jako první a nedává přednost v jízdě žádnému vozidlu."
+          },
+          {
+            "id": "15844",
+            "text": "Dá přednost v jízdě červenému vozidlu a projede křižovatkou jako druhý."
+          },
+          {
+            "id": "15845",
+            "text": "Dá přednost v jízdě vašemu vozidlu, které projede křižovatkou jako první."
+          }
+        ],
+        "correctId": "15844"
+      }
     },
     {
       "id": "RP0605062",
@@ -765,7 +878,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1311.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "16734",
+            "text": "Jako první, protože zelené vozidlo, které přijíždí zprava, vám musí dát přednost v jízdě."
+          },
+          {
+            "id": "16735",
+            "text": "Jako druhý, protože zelené vozidlo, které přijíždí zprava, má přednost v jízdě."
+          },
+          {
+            "id": "16736",
+            "text": "Jako první nebo druhý. Vozidla projíždějí křižovatkou v pořadí, v jakém k ní přijela."
+          }
+        ],
+        "correctId": "16735"
+      }
     },
     {
       "id": "RP0605064",
@@ -781,7 +911,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1776.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "16875",
+            "text": "Dáte přednost v jízdě červenému i zelenému vozidlu. Jako první projede křižovatkou červené vozidlo."
+          },
+          {
+            "id": "16876",
+            "text": "Máte přednost v jízdě před červeným vozidlem. Zelené vozidlo projede křižovatkou jako první."
+          },
+          {
+            "id": "16877",
+            "text": "Dáte přednost v jízdě zelenému i červenému vozidlu. Jako první projede křižovatkou zelené vozidlo."
+          }
+        ],
+        "correctId": "16875"
+      }
     },
     {
       "id": "RP0605072",
@@ -828,7 +975,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1349.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "17216",
+            "text": "Projedete jako první, protože jste na hlavní pozemní komunikaci. Hned po Vás projede červený nákladní automobil."
+          },
+          {
+            "id": "17217",
+            "text": "Projedete jako druhý, hned po protijedoucím žlutém vozidle, kterému musíte dát přednost v jízdě."
+          },
+          {
+            "id": "17218",
+            "text": "Projedete jako druhý, hned po červeném nákladním vozidle, kterému musíte dát přednost v jízdě."
+          }
+        ],
+        "correctId": "17218"
+      }
     },
     {
       "id": "RP0605094",
@@ -844,7 +1008,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1798.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "17000",
+            "text": "Pojedete jako první. Po vás pojede zelené vozidlo a jako poslední červené nákladní vozidlo."
+          },
+          {
+            "id": "17001",
+            "text": "Pojedete jako druhý, hned po zeleném vozidle, kterému musíte dát přednost v jízdě."
+          },
+          {
+            "id": "17002",
+            "text": "Pojedete jako poslední. Jako první pojede zelené vozidlo a po něm červené nákladní vozidlo."
+          }
+        ],
+        "correctId": "17000"
+      }
     },
     {
       "id": "RP0605111",
@@ -985,7 +1166,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1329.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "18058",
+            "text": "Jako první červené vozidlo, jako druhé zelené vozidlo, jako poslední modré vozidlo společně s Vaším vozidlem."
+          },
+          {
+            "id": "18059",
+            "text": "Jako první červené vozidlo společně se zeleným vozidlem, následně modré vozidlo společně s Vaším vozidlem."
+          },
+          {
+            "id": "18060",
+            "text": "Jako první zelené vozidlo, jako druhé červené vozidlo, jako poslední modré vozidlo společně s Vaším vozidlem."
+          }
+        ],
+        "correctId": "18058"
+      }
     },
     {
       "id": "RP0605137",
@@ -1055,7 +1253,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1373.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "20443",
+            "text": "Jste povinen dát přednost vozidlu přijíždějícímu zleva."
+          },
+          {
+            "id": "20444",
+            "text": "Můžete pokračovat v jízdě křižovatkou. Jste na hlavní pozemní komunikaci."
+          },
+          {
+            "id": "20445",
+            "text": "Máte přednost v jízdě před řidičem přijíždějícím zleva."
+          }
+        ],
+        "correctId": "20443"
+      }
     },
     {
       "id": "RP0605234",
@@ -1071,7 +1286,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2108.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "20225",
+            "text": "\"Parkoviště\" (stání na chodníku kolmé nebo šikmé)."
+          },
+          {
+            "id": "20226",
+            "text": "\"Parkoviště\" (stání na chodníku podélné)."
+          },
+          {
+            "id": "20227",
+            "text": "\"Parkoviště\" (částečné stání na chodníku)."
+          }
+        ],
+        "correctId": "20226"
+      }
     },
     {
       "id": "RP0605237",
@@ -1112,7 +1344,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2189.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "21190",
+            "text": "Dám přednost vozidlu přijíždějícímu zprava."
+          },
+          {
+            "id": "21191",
+            "text": "Projedu křižovatkou jako první."
+          },
+          {
+            "id": "21192",
+            "text": "Musím odbočit vpravo."
+          }
+        ],
+        "correctId": "21191"
+      }
     },
     {
       "id": "RP0605247",
@@ -1128,7 +1377,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2234.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "21558",
+            "text": "1. vozidlo z výhledu, 2. bílé vozidlo, 3. červené vozidlo."
+          },
+          {
+            "id": "21559",
+            "text": "1. bílé vozidlo, 2. červené vozidlo, 3. vozidlo z výhledu."
+          },
+          {
+            "id": "21560",
+            "text": "1. vozidlo z výhledu, 2. červené vozidlo, 3. bílé vozidlo."
+          }
+        ],
+        "correctId": "21560"
+      }
     },
     {
       "id": "RP0605248",
@@ -1196,7 +1462,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2231.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "22219",
+            "text": "Nesmí zvyšovat rychlost ani jinak bránit předjíždění."
+          },
+          {
+            "id": "22220",
+            "text": "Může zvyšovat rychlost a bránit i jinak v předjíždění."
+          },
+          {
+            "id": "22221",
+            "text": "Může zvyšovat rychlost, pokud má silnější vozidlo."
+          }
+        ],
+        "correctId": "22219"
+      }
     },
     {
       "id": "RP0605261",
@@ -1312,7 +1595,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2273.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "22148",
+            "text": "Označen červeným praporkem o rozměrech nejméně 30 x 30 cm."
+          },
+          {
+            "id": "22149",
+            "text": "Označen vzadu červenou a vpředu bílou odrazkou jiného než trojúhelníkového tvaru."
+          },
+          {
+            "id": "22150",
+            "text": "Označen vzadu červenou a vpředu bílou odrazkou trojúhelníkového tvaru."
+          }
+        ],
+        "correctId": "22148"
+      }
     },
     {
       "id": "RP0605266",
@@ -1846,7 +2146,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2183.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "22405",
+            "text": "Zastavit a stát, s výjimkou míst označených jako parkoviště."
+          },
+          {
+            "id": "22406",
+            "text": "Jet rychlostí vyšší než 20 km.h-1, jestliže dopravní značkou není dovolena rychlost vyšší."
+          },
+          {
+            "id": "22407",
+            "text": "Couvat, pokud to není nezbytně nutné, například k zajetí do řady vozidel nebo vyjetí z ní."
+          }
+        ],
+        "correctId": "22407"
+      }
     },
     {
       "id": "RP0605324",
@@ -3018,7 +3335,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1332.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "23628",
+            "text": "Podle okolností zpomalit jízdu a být připraven brzdit."
+          },
+          {
+            "id": "23629",
+            "text": "Pokračovat v jízdě stejnou rychlostí, abych neomezil vozidla za sebou."
+          },
+          {
+            "id": "23630",
+            "text": "Dát výstražné zvukové znamení a pokračovat v jízdě."
+          }
+        ],
+        "correctId": "23628"
+      }
     },
     {
       "id": "RP0605423",
@@ -3537,7 +3871,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1345.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "23919",
+            "text": "1. Vaše vozidlo, 2. modré protijedoucí vozidlo, 3. oranžové nákladní vozidlo."
+          },
+          {
+            "id": "23920",
+            "text": "1. Vaše vozidlo, 2. oranžové nákladní vozidlo, 3. modré protijedoucí vozidlo,"
+          },
+          {
+            "id": "23921",
+            "text": "1. modré protijedoucí vozidlo, 2. Vaše vozidlo,  3. oranžové nákladní vozidlo."
+          }
+        ],
+        "correctId": "23919"
+      }
     },
     {
       "id": "RP0605455",
@@ -3553,7 +3904,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1348.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "23925",
+            "text": "1. červené nákladní vozidlo, 2. Vaše vozidlo společně s protijedoucím modrým vozidlem."
+          },
+          {
+            "id": "23926",
+            "text": "1. Vaše vozidlo společně s protijedoucím modrým vozilem, 2. červené nákladní vozidlo."
+          },
+          {
+            "id": "23927",
+            "text": "1. Vaše vozidlo, 2. červené nákladní vozidlo, 3. protijedoucí modré vozidlo."
+          }
+        ],
+        "correctId": "23925"
+      }
     },
     {
       "id": "RP0605459",
@@ -3653,7 +4021,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2498.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "24643",
+            "text": "Máte přednost v jízdě před protijedoucím automobilem, ale musíte současně sledovat chování řidiče, který jede před vámi."
+          },
+          {
+            "id": "24644",
+            "text": "Projede křižovatkou jako poslední; jako první projede vozidlo označené zvláštním výstražným světlem žluté barvy, které přijíždí zleva, a hned po něm protijedoucí automobil."
+          },
+          {
+            "id": "24645",
+            "text": "Musíte dát přednost v jízdě protijedoucímu automobilu; poté můžete pokračovat v jízdě do křižovatky."
+          }
+        ],
+        "correctId": "24643"
+      }
     },
     {
       "id": "RP0605494",
@@ -3771,7 +4156,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2518.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "24763",
+            "text": "Nejvýše 30 km/h."
+          },
+          {
+            "id": "24764",
+            "text": "Nejvýše 40 km/h."
+          },
+          {
+            "id": "24765",
+            "text": "Nejvýše 50 km/h."
+          }
+        ],
+        "correctId": "24765"
+      }
     },
     {
       "id": "RP0605515",
@@ -3787,7 +4189,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2519.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "24769",
+            "text": "Nejvýše 30 km/h."
+          },
+          {
+            "id": "24770",
+            "text": "Nejvýše 60 km/h."
+          },
+          {
+            "id": "24771",
+            "text": "Nejvýše 50 km/h."
+          }
+        ],
+        "correctId": "24771"
+      }
     },
     {
       "id": "RP0605518",
@@ -3803,7 +4222,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2522.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "24796",
+            "text": "Poslední."
+          },
+          {
+            "id": "24797",
+            "text": "Druhé."
+          },
+          {
+            "id": "24798",
+            "text": "Třetí."
+          }
+        ],
+        "correctId": "24796"
+      }
     },
     {
       "id": "RP0605519",
@@ -3819,7 +4255,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2523.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "24814",
+            "text": "1. modré vozidlo jedoucí zleva, 2. protijedoucí červené vozidlo, 3. zelené vozidlo jedoucí zprava, 4. Vaše vozidlo."
+          },
+          {
+            "id": "24815",
+            "text": "1. Vaše vozidlo současně s protijedoucím červeným vozidlem, 2. modré vozidlo jedoucí zleva současně se zeleným vozidlem jedoucím zprava."
+          },
+          {
+            "id": "24816",
+            "text": "1. modré vozidlo jedoucí zleva současně se zeleným vozidlem jedoucím zprava, 2. Vaše vozidlo současně s protijedoucím červeným vozidlem."
+          }
+        ],
+        "correctId": "24814"
+      }
     },
     {
       "id": "RP0605520",
@@ -3835,7 +4288,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2524.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "24811",
+            "text": "1. Vaše vozidlo současně s protijedoucím zeleným vozidlem, 2. žluté nákladní vozidlo."
+          },
+          {
+            "id": "24812",
+            "text": "1. Protijedoucí zelené vozidlo současně se žlutým nákladním vozidlem, 2. Vaše vozidlo."
+          },
+          {
+            "id": "24813",
+            "text": "1. Protijedoucí zelené vozidlo, 2. žluté nákladní vozidlo, 3. Vaše vozidlo."
+          }
+        ],
+        "correctId": "24811"
+      }
     },
     {
       "id": "RP0605521",
@@ -4155,7 +4625,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2542.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "24928",
+            "text": "V levém jízdním pruhu. V ostatních jízdních pruzích se smí jet, jestliže je to nutné k objíždění, předjíždění, otáčení nebo odbočování."
+          },
+          {
+            "id": "24929",
+            "text": "V pravém jízdním pruhu. V ostatních jízdních pruzích se smí jet, jestliže je to nutné k objíždění, předjíždění, otáčení nebo odbočování."
+          },
+          {
+            "id": "24930",
+            "text": "V kterémkoli jízdním pruhu, jestliže tím není ohrožena plynulost provozu na pozemních komunikacích, zejména jízda ostatních vozidel."
+          }
+        ],
+        "correctId": "24929"
+      }
     },
     {
       "id": "RP0605540",
@@ -4171,7 +4658,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2544.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "24940",
+            "text": "Nemohu, protože bych mu neumožnil bezpečný a plynulý průjezd křižovatkou."
+          },
+          {
+            "id": "24941",
+            "text": "Mohu. Druhé vozidlo přijíždí zleva a musí mi proto dát přednost v jízdě."
+          },
+          {
+            "id": "24942",
+            "text": "Mohu, protože jsem na hlavní pozemní komunikaci a proto mám přednost v jízdě."
+          }
+        ],
+        "correctId": "24940"
+      }
     },
     {
       "id": "RP0605541",
@@ -4187,7 +4691,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1339.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "24790",
+            "text": "1. zelené vozidlo jedoucí zleva, 2. protijedoucí zelené vozidlo, 3. oranžové nákladní vozidlo, 4. Vaše vozidlo."
+          },
+          {
+            "id": "24791",
+            "text": "1. protijedoucí zelené vozidlo, 2. zelené vozidlo jedoucí zleva, 3. oranžové nákladní vozidlo, 4. Vaše vozidlo."
+          },
+          {
+            "id": "24792",
+            "text": "1. zelené vozidlo jedoucí zleva, 2. protijedoucí zelené vozidlo, 3. Vaše vozidlo, 4. oranžové nákladní vozidlo."
+          }
+        ],
+        "correctId": "24790"
+      }
     },
     {
       "id": "RP0605542",
@@ -4203,7 +4724,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1340.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "24799",
+            "text": "Jako poslední."
+          },
+          {
+            "id": "24800",
+            "text": "Jako druhé."
+          },
+          {
+            "id": "24801",
+            "text": "Jako třetí."
+          }
+        ],
+        "correctId": "24799"
+      }
     },
     {
       "id": "RP0605543",
@@ -4219,7 +4757,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1336.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "24784",
+            "text": "1. Vaše vozidlo současně s protijedoucím červeným vozidlem, 2. zelené vozidlo."
+          },
+          {
+            "id": "24785",
+            "text": "1. Vaše vozidlo současně se zeleným vozidlem jedoucím zprava, 2. červené vozidlo."
+          },
+          {
+            "id": "24786",
+            "text": "1. červené vozidlo, 2. zelené vozidlo, 3. Vaše vozidlo."
+          }
+        ],
+        "correctId": "24784"
+      }
     },
     {
       "id": "RP0605558",
@@ -4406,7 +4961,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2618.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "26024",
+            "text": "Jsou nadřazeny světelným signálům."
+          },
+          {
+            "id": "26025",
+            "text": "Jsou podřízeny světelným signálům."
+          },
+          {
+            "id": "26026",
+            "text": "Jsou postaveny na roveň světelných signálů."
+          }
+        ],
+        "correctId": "26025"
+      }
     },
     {
       "id": "RP0606014",
@@ -4947,7 +5519,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1347.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "26003",
+            "text": "1. Vaše vozidlo, 2. protijedoucí modré vozidlo, 3. zelené vozidlo jedoucí zprava."
+          },
+          {
+            "id": "26004",
+            "text": "1. Vaše vozidlo současně se zeleným vozidlem jedoucím zprava, 2. protijedoucí modré vozidlo."
+          },
+          {
+            "id": "26005",
+            "text": "1. Protijedoucí modré vozidlo, 2. Vaše vozidlo současně se zeleným vozidlem jedoucím zprava."
+          }
+        ],
+        "correctId": "26003"
+      }
     },
     {
       "id": "RP0606047",
@@ -4963,7 +5552,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_784.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "26030",
+            "text": "Vyhýbají se vlevo (jejich vozidla se míjejí pravými boky)."
+          },
+          {
+            "id": "26031",
+            "text": "Vyhýbají se vpravo (jejich vozidla se míjejí levými boky)."
+          },
+          {
+            "id": "26032",
+            "text": "Vyhýbají se podle okolností a dostatku prostoru v křižovatce vpravo i vlevo."
+          }
+        ],
+        "correctId": "26030"
+      }
     },
     {
       "id": "RP0606052",
@@ -5594,7 +6200,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2802.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "27686",
+            "text": "Dát přednost v jízdě ostatním účastníkům provozu na pozemních komunikacích."
+          },
+          {
+            "id": "27687",
+            "text": "Brát ohled na ostatní účastníky provozu na pozemních komunikacích."
+          },
+          {
+            "id": "27688",
+            "text": "Dát přednost v jízdě vozidlům přijíždějícím zprava."
+          }
+        ],
+        "correctId": "27686"
+      }
     },
     {
       "id": "RP0606099",
@@ -6160,7 +6783,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2826.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "27837",
+            "text": "Dáte přednost v jízdě zelenému vozidlu, protože zelené vozidlo přijíždí zleva."
+          },
+          {
+            "id": "27838",
+            "text": "Dáte přednost v jízdě zelenému vozidlu, protože zelené vozidlo přijíždí zprava."
+          },
+          {
+            "id": "27839",
+            "text": "Máte přednost v jízdě před zeleným vozidlem, protože zelené vozidlo přijíždí zleva."
+          }
+        ],
+        "correctId": "27838"
+      }
     },
     {
       "id": "RP0606129",
@@ -7108,7 +7748,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2911.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "28437",
+            "text": "Světelné signály jsou nadřazeny svislým dopravním značkám upravujícím přednost."
+          },
+          {
+            "id": "28438",
+            "text": "Svislé dopravní značky upravující přednost jsou nadřazeny světelným signálům."
+          },
+          {
+            "id": "28439",
+            "text": "Světelné signály jsou postaveny na roveň svislým dopravním značkám upravujícím přednost."
+          }
+        ],
+        "correctId": "28437"
+      }
     },
     {
       "id": "RP0606174",
@@ -8117,7 +8774,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3032.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "29506",
+            "text": "Na nebezpečnou zatáčku vlevo."
+          },
+          {
+            "id": "29507",
+            "text": "Na skutečnost, že za zatáčkou je ve vzdálenosti 240 m železniční přejezd."
+          },
+          {
+            "id": "29508",
+            "text": "Na skutečnost, že za zatáčkou je ve vzdálenosti 80 m železniční přejezd."
+          }
+        ],
+        "correctId": "29506"
+      }
     },
     {
       "id": "RP0606220",
@@ -8135,7 +8809,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3033.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "29521",
+            "text": "Dochází ke zhoršení jízdních vlastností vozidla, a to zejména v důsledku zvýšení odporu vzduchu a vyššího těžiště vozidla."
+          },
+          {
+            "id": "29522",
+            "text": "Se jízdní vlastnosti vozidla nemění, protože střešní nosič zavazadel je konstruován tak, aby jeho užití nemělo vliv na chování vozidla."
+          },
+          {
+            "id": "29523",
+            "text": "Dochází ke zlepšení jízdních vlastností vozidla, protože v důsledku vyšší hmotnosti je vozidlo stabilnější."
+          }
+        ],
+        "correctId": "29521"
+      }
     },
     {
       "id": "RP0606221",
@@ -8523,7 +9214,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3051.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "29694",
+            "text": "Nejvýše 30 km/h."
+          },
+          {
+            "id": "29695",
+            "text": "Nejvýše 50 km/h."
+          },
+          {
+            "id": "29696",
+            "text": "Nejvýše 90 km/h."
+          }
+        ],
+        "correctId": "29694"
+      }
     },
     {
       "id": "RP0606240",
@@ -8539,7 +9247,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3052.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "29700",
+            "text": "Rychlostí 30 km/h."
+          },
+          {
+            "id": "29701",
+            "text": "Rychlostí 25 km/h."
+          },
+          {
+            "id": "29702",
+            "text": "Rychlostí 35 km/h."
+          }
+        ],
+        "correctId": "29702"
+      }
     },
     {
       "id": "RP0606241",
@@ -8555,7 +9280,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3053.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "29706",
+            "text": "Nejvýše 70 km/h."
+          },
+          {
+            "id": "29707",
+            "text": "Nejvýše 90 km/h."
+          },
+          {
+            "id": "29708",
+            "text": "Nejvýše 50 km/h."
+          }
+        ],
+        "correctId": "29708"
+      }
     },
     {
       "id": "RP0606242",
@@ -8571,7 +9313,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3054.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "29712",
+            "text": "Máte přednost v jízdě před zeleným vozidlem, protože zelené vozidlo přijíždí zprava."
+          },
+          {
+            "id": "29713",
+            "text": "Dáte přednost v jízdě zelenému vozidlu, protože zelené vozidlo přijíždí zprava."
+          },
+          {
+            "id": "29714",
+            "text": "Máte přednost v jízdě před zeleným vozidlem, protože zelené vozidlo přijíždí zleva."
+          }
+        ],
+        "correctId": "29713"
+      }
     },
     {
       "id": "RP0606243",
@@ -8587,7 +9346,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3055.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "29718",
+            "text": "Nejvýše 30 km/h."
+          },
+          {
+            "id": "29719",
+            "text": "Nejvýše 40 km/h."
+          },
+          {
+            "id": "29720",
+            "text": "Nejvýše 50 km/h."
+          }
+        ],
+        "correctId": "29718"
+      }
     },
     {
       "id": "RP0606244",
@@ -8655,7 +9431,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3059.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "29742",
+            "text": "Musíte odbočit vpravo."
+          },
+          {
+            "id": "29743",
+            "text": "Nesmíte odbočit vpravo."
+          },
+          {
+            "id": "29744",
+            "text": "Můžete odbočit vpravo, jen pokud hodláte zastavit na volném místě na parkovišti."
+          }
+        ],
+        "correctId": "29742"
+      }
     },
     {
       "id": "RP0606251",
@@ -8671,7 +9464,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_526.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "29763",
+            "text": "Platí pro všechny následující křižovatky v přímém směru, pokud její platnost není ukončena dopravní značkou \"Hlavní pozemní komunikace\"."
+          },
+          {
+            "id": "29764",
+            "text": "Platí jen pro nejbližší křižovatku."
+          },
+          {
+            "id": "29765",
+            "text": "Platí pro všechny křižovatky na území obce, které je označeno příslušnou dopravní značkou."
+          }
+        ],
+        "correctId": "29764"
+      }
     },
     {
       "id": "RP0606253",
@@ -8712,7 +9522,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1297.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30352",
+            "text": "Jen pokud se neblíží vozidlo, před které by bezprostředně vstoupil."
+          },
+          {
+            "id": "30353",
+            "text": "Jen pokud dá znamení rukou, že bude přecházet; pak může řidiče donutit i k náhlé změně rychlosti a směru jízdy."
+          },
+          {
+            "id": "30354",
+            "text": "Vždy, protože má absolutní přednost před vozidly."
+          }
+        ],
+        "correctId": "30352"
+      }
     },
     {
       "id": "RP0606257",
@@ -8728,7 +9555,20 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1108.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30362",
+            "text": "Ano."
+          },
+          {
+            "id": "30363",
+            "text": "Ne."
+          }
+        ],
+        "correctId": "30363"
+      }
     },
     {
       "id": "RP0606258",
@@ -8773,7 +9613,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1920.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30217",
+            "text": "Smí jet řidič rychlostí nejvýše 20 km/h."
+          },
+          {
+            "id": "30218",
+            "text": "Smí jet řidič rychlostí nejvýše 30 km/h."
+          },
+          {
+            "id": "30219",
+            "text": "Smí jet řidič rychlostí nejvýše 50 km/h."
+          }
+        ],
+        "correctId": "30217"
+      }
     },
     {
       "id": "RP0606260",
@@ -8789,7 +9646,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1921.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30220",
+            "text": "Smí řidič stát jen na místech označených jako parkoviště; zastavit však smí i mimo parkoviště."
+          },
+          {
+            "id": "30221",
+            "text": "Není zastavení, stání ani parkování právní úpravou omezeno."
+          },
+          {
+            "id": "30222",
+            "text": "Smí řidič zastavit a stát jen na místech označených jako parkoviště."
+          }
+        ],
+        "correctId": "30220"
+      }
     },
     {
       "id": "RP0606261",
@@ -8805,7 +9679,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1922.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30223",
+            "text": "Musí řidič dbát zvýšené ohleduplnosti vůči chodcům, které nesmí ohrozit."
+          },
+          {
+            "id": "30224",
+            "text": "Má vždy řidič motorového i nemotorového vozidla přednost před chodci, kteří ho nesmějí omezit."
+          },
+          {
+            "id": "30225",
+            "text": "Musí řidič dbát zvýšené ohleduplnosti vůči chodcům jen na přechodech pro chodce."
+          }
+        ],
+        "correctId": "30223"
+      }
     },
     {
       "id": "RP0606262",
@@ -8821,7 +9712,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1923.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30226",
+            "text": "Bude řidič vjíždět na kruhový objezd; vozidlům jedoucím po kruhovém objezdu musí dát přednost v jízdě."
+          },
+          {
+            "id": "30227",
+            "text": "Bude řidič vjíždět na dálnici; je povinen použít připojovací pruh a musí dát přednost v jízdě vozidlům jedoucím v průběžném pruhu."
+          },
+          {
+            "id": "30228",
+            "text": "Musí řidič odbočit vlevo, přičemž je povinen dát přednost v jízdě vozidlům jedoucím v obou směrech."
+          }
+        ],
+        "correctId": "30226"
+      }
     },
     {
       "id": "RP0606263",
@@ -8837,7 +9745,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1915.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30214",
+            "text": "Máte přednost v jízdě před protijedoucími vozidly."
+          },
+          {
+            "id": "30215",
+            "text": "Musíte dát přednost v jízdě protijedoucím vozidlům."
+          },
+          {
+            "id": "30216",
+            "text": "Musíte jet po krajnici, pokud je to nezbytné pro vyhnutí se protijedoucím vozidlům, která nesmíte omezit."
+          }
+        ],
+        "correctId": "30214"
+      }
     },
     {
       "id": "RP0606264",
@@ -8853,7 +9778,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1942.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30238",
+            "text": "Nejvýše 50 km/h, protože vjíždíte do obce."
+          },
+          {
+            "id": "30239",
+            "text": "Nejvýše 20 km/h, protože vjíždíte do obytné zóny."
+          },
+          {
+            "id": "30240",
+            "text": "Nejvýše 60 km/h, protože vjíždíte do obce."
+          }
+        ],
+        "correctId": "30238"
+      }
     },
     {
       "id": "RP0606265",
@@ -8869,7 +9811,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1936.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30232",
+            "text": "Přizpůsobit jízdu tomu, že se blížíte k přechodu pro chodce."
+          },
+          {
+            "id": "30233",
+            "text": "Snížit rychlost jízdy na 20 km/h, protože vjíždíte do pěší zóny."
+          },
+          {
+            "id": "30234",
+            "text": "Zastavit vozidlo, protože za ním začíná stezka pro chodce, na kterou nesmíte vjíždět."
+          }
+        ],
+        "correctId": "30232"
+      }
     },
     {
       "id": "RP0606266",
@@ -8885,7 +9844,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1937.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30235",
+            "text": "Dát přednost v jízdě vozidlům přijíždějícím zleva."
+          },
+          {
+            "id": "30236",
+            "text": "Odbočit vpravo."
+          },
+          {
+            "id": "30237",
+            "text": "Dát přednost v jízdě vozidlům v obou směrech."
+          }
+        ],
+        "correctId": "30236"
+      }
     },
     {
       "id": "RP0606267",
@@ -9424,7 +10400,20 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3080.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30098",
+            "text": "Ano."
+          },
+          {
+            "id": "30099",
+            "text": "Ne."
+          }
+        ],
+        "correctId": "30099"
+      }
     },
     {
       "id": "RP0606304",
@@ -9440,7 +10429,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3081.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30048",
+            "text": "Musíte dát přednost v jízdě vozidlům jedoucím po hlavní pozemní komunikaci. Tato značka je nadřazena světelným signálům."
+          },
+          {
+            "id": "30049",
+            "text": "Se musíte řídit světelnými signály, které jsou této dopravní značce nadřazeny."
+          },
+          {
+            "id": "30050",
+            "text": "Musíte dát přednost v jízdě pouze vozidlům hromadné dopravy osob."
+          }
+        ],
+        "correctId": "30049"
+      }
     },
     {
       "id": "RP0606305",
@@ -9456,7 +10462,20 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3082.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30051",
+            "text": "Ano."
+          },
+          {
+            "id": "30052",
+            "text": "Ne."
+          }
+        ],
+        "correctId": "30052"
+      }
     },
     {
       "id": "RP0606306",
@@ -9472,7 +10491,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3083.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30053",
+            "text": "Ano, protože dopravní značka zakazuje pouze stání."
+          },
+          {
+            "id": "30054",
+            "text": "Ne, protože dopravní značka zakazuje zastavení."
+          },
+          {
+            "id": "30055",
+            "text": "Ano, ale pouze u levého okraje vozovky."
+          }
+        ],
+        "correctId": "30054"
+      }
     },
     {
       "id": "RP0606307",
@@ -9488,7 +10524,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3084.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30307",
+            "text": "Jen zprava."
+          },
+          {
+            "id": "30308",
+            "text": "Jen zleva."
+          },
+          {
+            "id": "30309",
+            "text": "Zprava i zleva."
+          }
+        ],
+        "correctId": "30309"
+      }
     },
     {
       "id": "RP0606309",
@@ -9504,7 +10557,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3086.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30062",
+            "text": "Připravit se k jízdě."
+          },
+          {
+            "id": "30063",
+            "text": "Zastavit vozidlo."
+          },
+          {
+            "id": "30064",
+            "text": "Pokračovat v jízdě."
+          }
+        ],
+        "correctId": "30062"
+      }
     },
     {
       "id": "RP0606310",
@@ -9520,7 +10590,20 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3087.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30065",
+            "text": "Ne."
+          },
+          {
+            "id": "30066",
+            "text": "Ano."
+          }
+        ],
+        "correctId": "30065"
+      }
     },
     {
       "id": "RP0606311",
@@ -9536,7 +10619,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3088.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30067",
+            "text": "Červené vozidlo má přednost v jízdě před modrým."
+          },
+          {
+            "id": "30068",
+            "text": "Modré vozidlo má přednost v jízdě před červeným."
+          },
+          {
+            "id": "30069",
+            "text": "Jako první projede křižovatkou rychleji jedoucí vozidlo."
+          }
+        ],
+        "correctId": "30068"
+      }
     },
     {
       "id": "RP0606312",
@@ -9552,7 +10652,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3089.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30070",
+            "text": "Hlavní pozemní komunikace."
+          },
+          {
+            "id": "30071",
+            "text": "Konec hlavní pozemní komunikace."
+          },
+          {
+            "id": "30072",
+            "text": "Dej přednost v jízdě!"
+          }
+        ],
+        "correctId": "30070"
+      }
     },
     {
       "id": "RP0606313",
@@ -9568,7 +10685,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3090.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30073",
+            "text": "V pravém jízdním pruhu; v ostatních jízdních pruzích mohou jet pouze vozidla, jejichž celková hmotnost nepřevyšuje 3 500 kg."
+          },
+          {
+            "id": "30074",
+            "text": "V pravém jízdním pruhu; v ostatních jízdních pruzích se smí jet, jestliže je to nutné k objíždění, předjíždění, otáčení nebo odbočování."
+          },
+          {
+            "id": "30075",
+            "text": "V kterémkoli jízdním pruhu; je-li to však nutné, musí být pro rychleji jedoucí vozidla uvolněn levý krajní jízdní pruh."
+          }
+        ],
+        "correctId": "30074"
+      }
     },
     {
       "id": "RP0606314",
@@ -9584,7 +10718,20 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3091.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30076",
+            "text": "Ano."
+          },
+          {
+            "id": "30077",
+            "text": "Ne."
+          }
+        ],
+        "correctId": "30076"
+      }
     },
     {
       "id": "RP0606315",
@@ -9600,7 +10747,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3092.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30078",
+            "text": "Pouze tehdy, jestliže je to nezbytně nutné, například k vyjetí z řady stojících vozidel."
+          },
+          {
+            "id": "30079",
+            "text": "Pouze, užije-li při couvání zvukové výstražné znamení."
+          },
+          {
+            "id": "30080",
+            "text": "Kdykoli, vždy však jen s pomocí způsobilé a náležitě poučené osoby."
+          }
+        ],
+        "correctId": "30078"
+      }
     },
     {
       "id": "RP0606316",
@@ -9616,7 +10780,20 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3093.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30081",
+            "text": "Ano."
+          },
+          {
+            "id": "30082",
+            "text": "Ne."
+          }
+        ],
+        "correctId": "30082"
+      }
     },
     {
       "id": "RP0606317",
@@ -9632,7 +10809,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3094.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30083",
+            "text": "Všem vozidlům, jezdcům na zvířatech, organizované skupině chodců a průvodcům hnaných zvířat se zvířaty přibližujícím se ke křižovatce po hlavní pozemní komunikaci."
+          },
+          {
+            "id": "30084",
+            "text": "Všem vozidlům, jezdcům na zvířatech a organizované skupině chodců přibližujícím se ke křižovatce po hlavní pozemní komunikaci. Průvodci hnaných zvířat se zvířaty musí dát přednost vám."
+          },
+          {
+            "id": "30085",
+            "text": "Všem vozidlům a jezdcům na zvířatech přibližujícím se ke křižovatce po hlavní pozemní komunikaci. Organizovaná skupina chodců a průvodci hnaných zvířat se zvířaty musí dát přednost vám."
+          }
+        ],
+        "correctId": "30083"
+      }
     },
     {
       "id": "RP0606318",
@@ -9648,7 +10842,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3095.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30086",
+            "text": "Nemusí výrazně měnit způsob jízdy, protože je na hlavní pozemní komunikaci."
+          },
+          {
+            "id": "30087",
+            "text": "Musí přizpůsobit jízdu tomu, že řidič v protisměru má přednost v jízdě."
+          },
+          {
+            "id": "30088",
+            "text": "Musí přizpůsobit jízdu tomu, že bude dávat přednost v jízdě vozidlům, která mohou přijíždět zprava."
+          }
+        ],
+        "correctId": "30086"
+      }
     },
     {
       "id": "RP0606319",
@@ -9664,7 +10875,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3096.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30089",
+            "text": "Platí pro všechny následující křižovatky v přímém směru, pokud její platnost není ukončena dopravní značkou \"Konec hlavní pozemní komunikace\"."
+          },
+          {
+            "id": "30090",
+            "text": "Platí jen pro nejbližší křižovatku."
+          },
+          {
+            "id": "30091",
+            "text": "Platí pro všechny křižovatky na území obce, které je označeno příslušnou dopravní značkou."
+          }
+        ],
+        "correctId": "30090"
+      }
     },
     {
       "id": "RP0606320",
@@ -9710,7 +10938,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3099.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30109",
+            "text": "Ne, protože cyklista může náhle zakolísat a vybočit z dráhy směru své jízdy."
+          },
+          {
+            "id": "30110",
+            "text": "Ano, pokud budete dávat zvuková nebo světelná výstražná znamení."
+          },
+          {
+            "id": "30111",
+            "text": "Ano, pokud snížíte rychlost na 40km/h, pak je předjíždění bezpečné."
+          }
+        ],
+        "correctId": "30109"
+      }
     },
     {
       "id": "RP0606323",
@@ -10074,7 +11319,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3114.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30244",
+            "text": "Nejvýše 50 km/h."
+          },
+          {
+            "id": "30245",
+            "text": "Nejvýše 20 km/h."
+          },
+          {
+            "id": "30246",
+            "text": "Nejvýše 60 km/h."
+          }
+        ],
+        "correctId": "30244"
+      }
     },
     {
       "id": "RP0606338",
@@ -10338,7 +11600,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3138.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30957",
+            "text": "Nesmíte odbočit vpravo, neboť uvedený signál platí pouze pro jízdu v přímém směru a odbočení neumožňuje."
+          },
+          {
+            "id": "30958",
+            "text": "Smíte odbočit vpravo, přičemž musíte dát přednost chodcům přecházejícím ve volném směru po přechodu pro chodce."
+          },
+          {
+            "id": "30959",
+            "text": "Smíte odbočit vpravo, přičemž chodci přecházející ve volném směru po přechodu pro chodce Vám musí dát přednost."
+          }
+        ],
+        "correctId": "30958"
+      }
     },
     {
       "id": "RP0606363",
@@ -10841,7 +12120,20 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3152.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30819",
+            "text": "Ano."
+          },
+          {
+            "id": "30820",
+            "text": "Ne."
+          }
+        ],
+        "correctId": "30820"
+      }
     },
     {
       "id": "RP0606390",
@@ -11692,7 +12984,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3236.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "31471",
+            "text": "Musíte dát přednost v jízdě oběma přijíždějícím vozidlům. Jako první projede křižovatkou protijedoucí červený automobil."
+          },
+          {
+            "id": "31472",
+            "text": "Musíte dát přednost v jízdě protijedoucímu červenému vozidlu. Následně projedete před zeleným nákladním automobilem, který Vám musí dát přenost v jízdě."
+          },
+          {
+            "id": "31473",
+            "text": "Projedete křižovatkou současně s protijedoucím červeným vozidlem, před zeleným nákladním automobilem, který Vám musí dát přednost v jízdě."
+          }
+        ],
+        "correctId": "31471"
+      }
     },
     {
       "id": "RP0606448",
@@ -11795,7 +13104,20 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1931.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30815",
+            "text": "Ano."
+          },
+          {
+            "id": "30816",
+            "text": "Ne."
+          }
+        ],
+        "correctId": "30815"
+      }
     },
     {
       "id": "RP0606453",
@@ -11811,7 +13133,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1933.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30726",
+            "text": "Může řidič zastavit na dobu nezbytně nutnou k neprodlenému nastoupení nebo vystoupení přepravovaných osob anebo k neprodlenému naložení nebo složení nákladu; stát tam však nesmí."
+          },
+          {
+            "id": "30727",
+            "text": "Nesmí řidič ani zastavit na dobu nezbytně nutnou k neprodlenému nastoupení nebo vystoupení přepravovaných osob anebo k neprodlenému naložení nebo složení nákladu."
+          },
+          {
+            "id": "30728",
+            "text": "Nesmí řidič zastavit, stát ani zastavit vozidlo."
+          }
+        ],
+        "correctId": "30726"
+      }
     },
     {
       "id": "RP0606454",
@@ -11827,7 +13166,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1928.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30732",
+            "text": "Je řidiči zakázáno jet rychlostí více než 30 km/h."
+          },
+          {
+            "id": "30733",
+            "text": "Je řidiči přikázáno jet rychlostí nejméně 30 km/h, pokud s ohledem na provozní podmínky lze této rychlosti dosáhnout."
+          },
+          {
+            "id": "30734",
+            "text": "Je řidiči doporučeno řidiči jet rychlostí nejvýše 30 km/h."
+          }
+        ],
+        "correctId": "30732"
+      }
     },
     {
       "id": "RP0606455",
@@ -11843,7 +13199,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2122.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30834",
+            "text": "Povinen zastavit vozidlo, ať přijíždí z kteréhokoliv směru jízdy; odbočit vlevo je povolené."
+          },
+          {
+            "id": "30835",
+            "text": "Povinen připravit se k jízdě, pokud jede ze směru, pro který byl provoz předtím zastaven."
+          },
+          {
+            "id": "30836",
+            "text": "Oprávněn pokračovat v jízdě jen přímým směrem, bez možnosti odbočení."
+          }
+        ],
+        "correctId": "30835"
+      }
     },
     {
       "id": "RP0606456",
@@ -11886,7 +13259,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1022.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30798",
+            "text": "Musí dát přednost v jízdě červenému vozidlu, protože toto vozidlo přijíždí zprava."
+          },
+          {
+            "id": "30799",
+            "text": "Nemusí dát přednost v jízdě červenému vozidlu jedoucímu zprava, protože toto vozidlo se pohybuje v přípojovacím pruhu."
+          },
+          {
+            "id": "30800",
+            "text": "Musí snížením rychlosti jízdy umožnit plynulou jízdu červenému vozidlu jedoucímu zprava."
+          }
+        ],
+        "correctId": "30799"
+      }
     },
     {
       "id": "RP0606458",
@@ -11902,7 +13292,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_509.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "31450",
+            "text": "Smíte odbočit vlevo, aniž byste někomu musel(a) dávat přednost."
+          },
+          {
+            "id": "31451",
+            "text": "Nesmíte odbočit vlevo, neboť zelený plný kruhový světelný signál \"Volno\" umožňuje projet křižovatku pouze v přímém směru."
+          },
+          {
+            "id": "31452",
+            "text": "Smíte odbočit vlevo, ale musíte dát přednost chodcům přecházejícím ve volném směru po přechodu pro chodce."
+          }
+        ],
+        "correctId": "31452"
+      }
     },
     {
       "id": "RP0606460",
@@ -11918,7 +13325,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_456.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30672",
+            "text": "Je dopravní značkou předem upozorňován na přechod pro chodce, který bude následovat ve vzdálenosti 150 m."
+          },
+          {
+            "id": "30673",
+            "text": "Je dopravní značkou upozorňován na úsek o délce 150 m, kde lze očekávat zvýšený pohyb chodců."
+          },
+          {
+            "id": "30674",
+            "text": "Je dopravní značkou předem upozorňován na práci na silnici, která je vykonávána ve vzdálenosti 150 m."
+          }
+        ],
+        "correctId": "30672"
+      }
     },
     {
       "id": "RP0606461",
@@ -11934,7 +13358,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_476.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30759",
+            "text": "Může pokračovat v jízdě křižovatkou, dává znamení o změně směru včas a v dostatečné míře a je na hlavní pozemní komunikaci."
+          },
+          {
+            "id": "30760",
+            "text": "Může pokračovat v jízdě křižovatkou; je v dostatečné vzdálenosti od křižovatky a na světelném signalizačním zařízení již svítí signál \"Připravit k jízdě\"."
+          },
+          {
+            "id": "30761",
+            "text": "Nesmí pokračovat v jízdě křižovatkou. Má za povinnost zastavit vozidlo před příčnou čárou souvislou."
+          }
+        ],
+        "correctId": "30761"
+      }
     },
     {
       "id": "RP0606462",
@@ -11950,7 +13391,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_479.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30626",
+            "text": "Připojovací pruh."
+          },
+          {
+            "id": "30627",
+            "text": "Odbočovací pruh."
+          },
+          {
+            "id": "30628",
+            "text": "Průběžný pruh."
+          }
+        ],
+        "correctId": "30627"
+      }
     },
     {
       "id": "RP0606463",
@@ -11966,7 +13424,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_498.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30714",
+            "text": "Musíte zejména sledovat světelnou signalizaci a chování odbočujících řidičů v protisměru, i když Vám musejí dát přednost v jízdě."
+          },
+          {
+            "id": "30715",
+            "text": "Musíte sledovat světelnou signalizaci a chování odbočujících řidičů v protisměru, jimž musíte dát přednost v jízdě."
+          },
+          {
+            "id": "30716",
+            "text": "Musíte na příkaz dopravní značky odbočit vpravo."
+          }
+        ],
+        "correctId": "30714"
+      }
     },
     {
       "id": "RP0606464",
@@ -12057,7 +13532,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_223.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30657",
+            "text": "Je řidič povinen před zařazením do průběžného pruhu užít připojovacího pruhu."
+          },
+          {
+            "id": "30658",
+            "text": "Nemusí ho řidič před zařazením do průběžného pruhu užít, pokud přejetím do průběžného pruhu neomezí ani neohrozí ostatní řidiče."
+          },
+          {
+            "id": "30659",
+            "text": "Je řidič povinen před zařazením do průběžného jízdního pruhu dosáhnout rychlosti nejméně 80 km/h."
+          }
+        ],
+        "correctId": "30657"
+      }
     },
     {
       "id": "RP0606472",
@@ -12231,7 +13723,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3452.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "33691",
+            "text": "Odbočíte vlevo a budete počítat se zajížďkou."
+          },
+          {
+            "id": "33692",
+            "text": "Zastavíte a pokusíte se couváním zařadit do správného odbočovacího pruhu."
+          },
+          {
+            "id": "33693",
+            "text": "Zvukovým výstražným znamením upozorníte ostatní řidiče, že odbočujete vpravo."
+          }
+        ],
+        "correctId": "33691"
+      }
     },
     {
       "id": "RP0808007",
@@ -12247,7 +13756,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3454.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "33703",
+            "text": "Ne, před křižovatkou se zařadil do jízdního pruhu, odkud nesmí odbočit směrem vpravo i když dává znamení o změně směru jízdy."
+          },
+          {
+            "id": "33704",
+            "text": "Ne, situace před vozidlem mu to nedovoluje kvůli odbočujícím vozidlům v protisměru."
+          },
+          {
+            "id": "33705",
+            "text": "Ano, na světelném signalizačním zařízením je dán pokyn \"Volno\". Řidič může pokračovat v započatém jízdním úkonu."
+          }
+        ],
+        "correctId": "33703"
+      }
     },
     {
       "id": "RP0808008",
@@ -12263,7 +13789,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3455.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "33709",
+            "text": "Ne, řidiči ostatních vozidel musí umožnit jízdu vozidel s právem přednostní jízdy."
+          },
+          {
+            "id": "33710",
+            "text": "Ano, i řidič vozidla s právem přednostní jízdy je povinnen dát přednost vozidlům přijíždějícím zprava."
+          },
+          {
+            "id": "33711",
+            "text": "Ano, řidič vozidla, i když má za jízdy rozsvícené zvláštní výstražné světlo modré barvy, má povinnosti jako ostatní účastníci provozu na pozemních komunikacích."
+          }
+        ],
+        "correctId": "33709"
+      }
     },
     {
       "id": "RP0808009",
@@ -12279,7 +13822,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3456.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "33715",
+            "text": "Situace je dostatečně přehledná a tak pojedu dál, i když svítí na světelném signalizačním zařízení signál \"Stůj\"."
+          },
+          {
+            "id": "33716",
+            "text": "Zastavím v takové vzdálenosti od signalizačního zařízení, abych umožnil průjezd případným protijedoucím vozidlům. Počkám na signál \"Volno\"."
+          },
+          {
+            "id": "33717",
+            "text": "Úsek projedu zvýšenou rychlostí. Žádné vozidlo v protisměru nejede. Nebudu čekat na signál \"Volno\"."
+          }
+        ],
+        "correctId": "33716"
+      }
     },
     {
       "id": "RP0808010",
@@ -12295,7 +13855,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3457.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "33721",
+            "text": "Kdykoliv, pokud tramvaj neomezí v jízdě nebo jej užít k předjíždění tramvaje, která stojí v zastávce."
+          },
+          {
+            "id": "33722",
+            "text": "Při předjíždění pomaleji jedoucích motorových vozidel, ale musí dávat včas znamení o změně směru jízdy."
+          },
+          {
+            "id": "33723",
+            "text": "Pouze tehdy, pokud je to nutné k objíždění, odbočování nebo vjíždění na  pozemní komunikaci."
+          }
+        ],
+        "correctId": "33723"
+      }
     },
     {
       "id": "RP0808014",
@@ -12316,7 +13893,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3461.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "33745",
+            "text": "Sledovat jízdu osvětleného vozidla, vyvarovat se pohledu do rozsvícených světel, aby nedošlo k oslnění a krátkodobému výpadku ostrého vidění."
+          },
+          {
+            "id": "33746",
+            "text": "Sledovat jízdu pohledem do rozsvícených světel, k oslnění a krátkodobému výpadku ostrého vidění za tak krátkou dobu pohledu nemůže dojít."
+          },
+          {
+            "id": "33747",
+            "text": "Sledovat pouze  vlastní směr jízdy. Chování protijedoucích řidičů není nebezpečím."
+          }
+        ],
+        "correctId": "33745"
+      }
     },
     {
       "id": "RP0808019",
@@ -12469,7 +14063,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3942.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3421496",
+            "text": "Pojedu stejnou rychlostí jako doposud. Autobus, který zastavil v zastávce, není důvodem ke zvýšené opatrnosti v jízdě."
+          },
+          {
+            "id": "3421497",
+            "text": "Snížím rychlost jízdy. Musím počítat s náhlým vstoupením do vozovky   osob, které vystupují z autobusu."
+          },
+          {
+            "id": "3421498",
+            "text": "Musím zastavit za autobusem a počkat než vyjede ze zastávky. Potom mohu pokračovat v jízdě."
+          }
+        ],
+        "correctId": "3421497"
+      }
     },
     {
       "id": "RP0812002",
@@ -12485,7 +14096,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4022.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3422288",
+            "text": "Má přednost v jízdě před protijedoucími vozidly."
+          },
+          {
+            "id": "3422289",
+            "text": "Nemá přednost v jízdě před protijedoucími vozidly."
+          },
+          {
+            "id": "3422290",
+            "text": "Musí dodržovat označený směr jízdy."
+          }
+        ],
+        "correctId": "3422288"
+      }
     },
     {
       "id": "RP0812003",
@@ -12501,7 +14129,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4023.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3422297",
+            "text": "Musí dát přednost v jízdě vozidlu jedoucímu po kruhovém objezdu a jet ve směru šipek zobrazených na příkazové značce."
+          },
+          {
+            "id": "3422298",
+            "text": "Má přednost v jízdě před vozidlem jedoucím po kruhovém objezdu pokud dává znamení o změně směru jízdy."
+          },
+          {
+            "id": "3422299",
+            "text": "Musí vždy na hranici křižovatky zastavit vozidlo a dát přednost v jízdě vozidlu jedoucímu po kruhovém objezdu."
+          }
+        ],
+        "correctId": "3422297"
+      }
     },
     {
       "id": "RP0812004",
@@ -13012,7 +14657,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4118.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3423063",
+            "text": "ke kterým stojí policista bokem."
+          },
+          {
+            "id": "3423064",
+            "text": "ke kterým stojí policista čelem."
+          },
+          {
+            "id": "3423065",
+            "text": "ke kterým stojí policista zády."
+          }
+        ],
+        "correctId": "3423063"
+      }
     },
     {
       "id": "RP1006004",
@@ -13082,7 +14744,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4130.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3423147",
+            "text": "\"Přechod pro chodce\"."
+          },
+          {
+            "id": "3423148",
+            "text": "\"Hlavní pozemní komunikace\"."
+          },
+          {
+            "id": "3423149",
+            "text": "\"Dej přednost v jízdě\", s dodatkovou tabulkou."
+          }
+        ],
+        "correctId": "3423148"
+      }
     },
     {
       "id": "RP1006010",
@@ -13152,7 +14831,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2125.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3422952",
+            "text": "\"Stůj!\""
+          },
+          {
+            "id": "3422953",
+            "text": "\"Volno\""
+          },
+          {
+            "id": "3422954",
+            "text": "\"Pozor!\""
+          }
+        ],
+        "correctId": "3422954"
+      }
     },
     {
       "id": "RP1006014",
@@ -13168,7 +14864,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_2128.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3422949",
+            "text": "pouze vpravo, dodrží-li ustanovení o odbočování."
+          },
+          {
+            "id": "3422950",
+            "text": "pouze vlevo, dodrží-li ustanovení o odbočování."
+          },
+          {
+            "id": "3422951",
+            "text": "vpravo i vlevo, dodrží-li ustanovení o odbočování."
+          }
+        ],
+        "correctId": "3422951"
+      }
     },
     {
       "id": "RP1006015",
@@ -14559,7 +16272,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4421.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3425385",
+            "text": "projede křižovatkou jako poslední."
+          },
+          {
+            "id": "3425386",
+            "text": "projede křižovatkou jako první."
+          },
+          {
+            "id": "3425387",
+            "text": "dává přednost v jízdě oběma tramvajím."
+          }
+        ],
+        "correctId": "3425386"
+      }
     },
     {
       "id": "RP1011002",
@@ -14575,7 +16305,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4422.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3425388",
+            "text": "dává přednost v jízdě tramvaji č. 2."
+          },
+          {
+            "id": "3425389",
+            "text": "dává přednost v jízdě oběma tramvajím."
+          },
+          {
+            "id": "3425390",
+            "text": "projede křižovatkou jako první."
+          }
+        ],
+        "correctId": "3425390"
+      }
     },
     {
       "id": "RP1011003",
@@ -14591,7 +16338,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4423.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3425391",
+            "text": "Obě současně jako první, spolu se zeleným nákladním automobilem."
+          },
+          {
+            "id": "3425392",
+            "text": "Obě současně spolu se zeleným nákladním automobilem, po projetí vozidla z výhledu."
+          },
+          {
+            "id": "3425393",
+            "text": "Obě současně jako druhé, po projetí zeleného nákladního automobilu."
+          }
+        ],
+        "correctId": "3425392"
+      }
     },
     {
       "id": "RP1011009",
@@ -14607,7 +16371,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4429.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3425409",
+            "text": "dává přednost v jízdě oběma tramvajím."
+          },
+          {
+            "id": "3425410",
+            "text": "dává přednost v jízdě zelenému vozidlu."
+          },
+          {
+            "id": "3425411",
+            "text": "projede křižovatkou jako první."
+          }
+        ],
+        "correctId": "3425411"
+      }
     },
     {
       "id": "RP1011010",
@@ -14623,7 +16404,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4430.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3425412",
+            "text": "projede křižovatkou jako první."
+          },
+          {
+            "id": "3425413",
+            "text": "dává přednost v jízdě tramvaji č. 1."
+          },
+          {
+            "id": "3425414",
+            "text": "projede křižovatkou jako poslední."
+          }
+        ],
+        "correctId": "3425412"
+      }
     },
     {
       "id": "RP1011011",
@@ -14639,7 +16437,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4431.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3425415",
+            "text": "dává přednost v jízdě tramvaji č. 2."
+          },
+          {
+            "id": "3425416",
+            "text": "projede křižovatkou jako první."
+          },
+          {
+            "id": "3425417",
+            "text": "dává přednost v jízdě tramvaji č. 1 a zelenému vozidlu."
+          }
+        ],
+        "correctId": "3425416"
+      }
     },
     {
       "id": "RP1011016",
@@ -14655,7 +16470,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4436.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3425430",
+            "text": "Vozidlo z výhledu."
+          },
+          {
+            "id": "3425431",
+            "text": "Tramvaj č. 1 a 2."
+          },
+          {
+            "id": "3425432",
+            "text": "Vozidlo z výhledu současně se zeleným vozidlem."
+          }
+        ],
+        "correctId": "3425430"
+      }
     },
     {
       "id": "RP1011027",
@@ -14671,7 +16503,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4446.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3425466",
+            "text": "vozidlo z výhledu."
+          },
+          {
+            "id": "3425467",
+            "text": "modré nákladní vozidlo."
+          },
+          {
+            "id": "3425468",
+            "text": "žluté vozidlo."
+          }
+        ],
+        "correctId": "3425468"
+      }
     },
     {
       "id": "RP1011028",
@@ -14687,7 +16536,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4447.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3425469",
+            "text": "jako druhé."
+          },
+          {
+            "id": "3425470",
+            "text": "jako první."
+          },
+          {
+            "id": "3425471",
+            "text": "jako poslední."
+          }
+        ],
+        "correctId": "3425469"
+      }
     },
     {
       "id": "RP1011043",
@@ -14703,7 +16569,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4461.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3425512",
+            "text": "projede křižovatkou jako první."
+          },
+          {
+            "id": "3425513",
+            "text": "projede křižovatkou jako druhý."
+          },
+          {
+            "id": "3425514",
+            "text": "projede křižovatkou současně se zeleným vozidlem."
+          }
+        ],
+        "correctId": "3425513"
+      }
     },
     {
       "id": "RP1011044",
@@ -14719,7 +16602,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4462.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3425515",
+            "text": "přijíždí do křižovatky po hlavní pozemní komunikaci."
+          },
+          {
+            "id": "3425516",
+            "text": "přijíždí do křižovatky, kde není přednost v jízdě upravena svislými dopravními značkami."
+          },
+          {
+            "id": "3425517",
+            "text": "přijíždí do křižovatky po vedlejší pozemní komunikaci."
+          }
+        ],
+        "correctId": "3425516"
+      }
     },
     {
       "id": "RP1011045",
@@ -14735,7 +16635,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4463.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3425518",
+            "text": "je přednost v jízdě upravena svislými dopravními značkami."
+          },
+          {
+            "id": "3425519",
+            "text": "není přednost v jízdě upravena svislými dopravními značkami."
+          },
+          {
+            "id": "3425520",
+            "text": "má přednost v jízdě vozidlo z výhledu."
+          }
+        ],
+        "correctId": "3425519"
+      }
     },
     {
       "id": "RP1102001",
@@ -15347,7 +17264,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4498.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3425711",
+            "text": "první."
+          },
+          {
+            "id": "3425712",
+            "text": "druhé."
+          },
+          {
+            "id": "3425713",
+            "text": "druhé, protože protijedoucí vozidlo odbočuje z hlavní pozemní komunikace na vedlejší a má přednost v jízdě."
+          }
+        ],
+        "correctId": "3425711"
+      }
     },
     {
       "id": "RP1104001",
@@ -16469,7 +18403,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_4021.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3422279",
+            "text": "Křižovatku, na které není přednost v jízdě upravena svislými dopravními značkami."
+          },
+          {
+            "id": "3422280",
+            "text": "Křižovatku, na které je přednost v jízdě dále upravena svislými dopravními značkami."
+          },
+          {
+            "id": "3422281",
+            "text": "Blízkost železničního přejezdu, který není opatřen železničním zabezpečovacím zařízením."
+          }
+        ],
+        "correctId": "3422279"
+      }
     },
     {
       "id": "RP1401016",
@@ -16478,24 +18429,41 @@
       "text": "Která z vyobrazených dodatkových tabulek vyznačuje úsek platnosti dopravní značky, pod kterou je umístěna:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=4",
       "groups": [],
-      "status": "disputed",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_2209_22372.gif",
-          "slot": "A"
+          "id": "22372",
+          "text": "",
+          "image": {
+            "src": "./media/3bb7f9e5a4d9bd5566a9350b382c2abc985abbe7f75a6dd27332e8e1c2f44efc.gif",
+            "sha256": "3bb7f9e5a4d9bd5566a9350b382c2abc985abbe7f75a6dd27332e8e1c2f44efc",
+            "width": 200,
+            "height": 300
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_2209_22373.gif",
-          "slot": "B"
+          "id": "22373",
+          "text": "",
+          "image": {
+            "src": "./media/1dc116d6d9bd54d1e9d98a02a4086b74562be45165dfa3013f43abe8ebee8e6e.gif",
+            "sha256": "1dc116d6d9bd54d1e9d98a02a4086b74562be45165dfa3013f43abe8ebee8e6e",
+            "width": 200,
+            "height": 300
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_2209_22374.gif",
-          "slot": "C"
+          "id": "22374",
+          "text": "",
+          "image": {
+            "src": "./media/3d752cdc0079343d7b77ec16f6bd46b9a487ac378cdf00e0b41b817077a7336f.gif",
+            "sha256": "3d752cdc0079343d7b77ec16f6bd46b9a487ac378cdf00e0b41b817077a7336f",
+            "width": 200,
+            "height": 300
+          }
         }
-      ]
+      ],
+      "correctId": "22372",
+      "revision": "0f8b7865c7f3259cd6b0c25346137bdaf17af004b9ac911042e1acdd58a5a772"
     },
     {
       "id": "RP1401018",
@@ -16877,7 +18845,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1943.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30247",
+            "text": "Musí dbát zvýšené opatrnosti a dát přednost v jízdě protijedoucímu vozidlu, pokud se s ním nemůže bezpečně vyhnout."
+          },
+          {
+            "id": "30248",
+            "text": "Nemusí měnit způsob jízdy, protože má přednost v jízdě před protijedoucími vozidly."
+          },
+          {
+            "id": "30249",
+            "text": "Protijedoucího vozidla smí do následujícího úseku pozemní komunikace vjet pouze v případě, kdy se jeho a protijedoucí vozidlo mohou bezpečně vyhnout."
+          }
+        ],
+        "correctId": "30247"
+      }
     },
     {
       "id": "RP1401033",
@@ -17668,7 +19653,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1929.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30741",
+            "text": "Musí řidič přizpůsobit jízdu s předpokladem, že za horizontem bude snižovat rychlost jízdy nebo zastavovat před přechodem pro chodce."
+          },
+          {
+            "id": "30742",
+            "text": "Musí řidič snížit rychlost jízdy, neboť je upozorněn dopravní značkou na úsek pozemní komunikace, kde místní podmínky činí klesání nebezpečným."
+          },
+          {
+            "id": "30743",
+            "text": "Musí řidič snížit rychlost jízdy z důvodu umělé nerovnosti na vozovce, jejímž účelem je zejména snížení rychlosti jedoucích vozidel."
+          }
+        ],
+        "correctId": "30741"
+      }
     },
     {
       "id": "RP1401059",
@@ -17684,7 +19686,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1925.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "18343",
+            "text": "Místo,kde se vozovka oproti předcházejícímu úseku výrazně zužuje, a to z obou stran."
+          },
+          {
+            "id": "18344",
+            "text": "Místo, kde se vozovka oproti předcházejícímu úseku výrazně zužuje z jedné strany."
+          },
+          {
+            "id": "18345",
+            "text": "Místo, kde při souběžné jízdě platí střídavé řazení do jízdního proudu průběžného pruhu."
+          }
+        ],
+        "correctId": "18343"
+      }
     },
     {
       "id": "RP1401060",
@@ -18834,7 +20853,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_1338.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "24787",
+            "text": "1. Vaše vozidlo, 2. protijedoucí žluté vozidlo, 3. zelené vozidlo."
+          },
+          {
+            "id": "24788",
+            "text": "1. Vaše vozidlo, 2. zelené vozidlo jedoucí zprava, 3. žluté vozidlo."
+          },
+          {
+            "id": "24789",
+            "text": "1. zelené vozidlo jedoucí zprava, 2. Vaše vozidlo, 3. žluté vozidlo."
+          }
+        ],
+        "correctId": "24787"
+      }
     },
     {
       "id": "RP1401113",
@@ -19327,7 +21363,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3465.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "33769",
+            "text": "Jen vozidlo, které přepravuje osobu těžce postiženou nebo těžce pohybově postiženou, které je označeno speciálním označením a příslušnou registrační značkou."
+          },
+          {
+            "id": "33770",
+            "text": "Vozidlo rodinných příslušníků osoby těžce postižené, které ale není označeno speciálním označením."
+          },
+          {
+            "id": "33771",
+            "text": "Pokud je parkovací místo volné, může zde zastavit a stát i jiné vozidlo s označením O1."
+          }
+        ],
+        "correctId": "33769"
+      }
     },
     {
       "id": "RP1401134",
@@ -19454,7 +21507,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3154.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30867",
+            "text": "Musí řidič vozidla z výhledu na nejbližší křižovatce odbočit vpravo nebo vlevo."
+          },
+          {
+            "id": "30868",
+            "text": "Může řidič vozidla z výhledu pokračovat v jízdě v přímém směru, neohrozí-li řidiče jedoucího na křižovatce zleva."
+          },
+          {
+            "id": "30869",
+            "text": "Bude řidič vozidla z výhledu vjíždět na kruhový objezd."
+          }
+        ],
+        "correctId": "30867"
+      }
     },
     {
       "id": "RP1401140",
@@ -19470,7 +21540,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3155.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "30870",
+            "text": "Musí dát přednost všem vozidlům přijíždějícím zprava i zleva."
+          },
+          {
+            "id": "30871",
+            "text": "Má přednost v jízdě před všemi vozidly, přesto ale musí přibrzdit před hranicí křižovatky a přesvědčit se, zda může křižovatkou bezpečně projet."
+          },
+          {
+            "id": "30872",
+            "text": "Musí dát přednost všem vozidlům přijíždějícím zprava."
+          }
+        ],
+        "correctId": "30872"
+      }
     },
     {
       "id": "RP1401141",
@@ -20013,7 +22100,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_3373.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "32978",
+            "text": "Platí pro všechny následující křižovatky v přímém směru, pokud její platnost není ukončena dopravní značkou \"Hlavní pozemní komunikace\"."
+          },
+          {
+            "id": "32979",
+            "text": "Platí jen pro nejbližší křižovatku."
+          },
+          {
+            "id": "32980",
+            "text": "Platí pro všechny křižovatky na území obce, které jsou označeny touto  dopravní značkou."
+          }
+        ],
+        "correctId": "32979"
+      }
     },
     {
       "id": "RP1512004",
@@ -20602,24 +22706,41 @@
       "text": "Které směrové sloupky označují úsek pozemní komunikace, kde hrozí zvýšené nebezpečí námrazy:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=54&pageSize=50&pagex=3",
       "groups": [],
-      "status": "disputed",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_5372_3429313.png",
-          "slot": "A"
+          "id": "3429313",
+          "text": "",
+          "image": {
+            "src": "./media/c1ab040817367de1a0f650fe35d58610016bc4af618ffe4212b7a2e0aa1cec47.png",
+            "sha256": "c1ab040817367de1a0f650fe35d58610016bc4af618ffe4212b7a2e0aa1cec47",
+            "width": 192,
+            "height": 321
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_5372_3429314.png",
-          "slot": "B"
+          "id": "3429314",
+          "text": "",
+          "image": {
+            "src": "./media/27825097c325b7373840b33c62da1e69f7d2faf2284d5d2c600657efa7dffee1.png",
+            "sha256": "27825097c325b7373840b33c62da1e69f7d2faf2284d5d2c600657efa7dffee1",
+            "width": 184,
+            "height": 362
+          }
         },
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/A_W_5372_3429315.png",
-          "slot": "C"
+          "id": "3429315",
+          "text": "",
+          "image": {
+            "src": "./media/fd1a29afd7828e09cbc0f306330ec349c059b398269000587ce500866df9bee2.png",
+            "sha256": "fd1a29afd7828e09cbc0f306330ec349c059b398269000587ce500866df9bee2",
+            "width": 175,
+            "height": 361
+          }
         }
-      ]
+      ],
+      "correctId": "3429313",
+      "revision": "4aa89a32f736e19634c5355656ba74057c88c15212225217192c8b5d8178e9bd"
     },
     {
       "id": "RP2110005",
@@ -21605,7 +23726,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5442.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429510",
+            "text": "musí vnímat riziko špatně viditelných chodců, kteří se pohybují bez retroreflexních prvků, které chodci v obci nemusí mít povinně na sobě."
+          },
+          {
+            "id": "3429511",
+            "text": "lépe vnímá chodce, kteří jsou v obci povinni mít na sobě prvky z retroreflexních materiálů."
+          },
+          {
+            "id": "3429512",
+            "text": "musí použít dálková světla po celou dobu objíždění chodců pohybujících se po pozemní komunikaci, kteří nepoužijí oděv a vybavení z retroreflexních materiálů."
+          }
+        ],
+        "correctId": "3429510"
+      }
     },
     {
       "id": "RP2202002",
@@ -21621,7 +23759,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5443.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429513",
+            "text": "porušil pravidla silničního provozu tím, že odbočil přes vyhrazený jízdní pruh."
+          },
+          {
+            "id": "3429514",
+            "text": "mohl odbočit vpravo, přičemž nesměl ohrozit a omezit vozidla jedoucí ve vyhrazeném jízdním pruhu."
+          },
+          {
+            "id": "3429515",
+            "text": "mohl odbočit vpravo bez ohledu na vozidla jedoucí ve vyhrazeném jízdním pruhu, která nesměla ohrozit a omezit vozidla odbočující z průběžného pruhu."
+          }
+        ],
+        "correctId": "3429514"
+      }
     },
     {
       "id": "RP2202003",
@@ -21637,7 +23792,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5444.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429516",
+            "text": "na hlavní pozemní komunikaci nemusím reagovat na hrozící nebezpečí střetu, ostatní účastníci jsou povinni odvrátit hrozící nebezpečí střetu, které jsem nezavinil."
+          },
+          {
+            "id": "3429517",
+            "text": "na hlavní pozemní komunikaci nemám povinnost sledovat ostatní účastníky provozu."
+          },
+          {
+            "id": "3429518",
+            "text": "mám povinnost sledovat situaci provozu, abych v případě nutnosti mohl včasnou reakcí odvrátit hrozící nebezpečí střetu i přesto, že jsem na hlavní pozemní komunikaci."
+          }
+        ],
+        "correctId": "3429518"
+      }
     },
     {
       "id": "RP2202004",
@@ -22700,7 +24872,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5473.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429599",
+            "text": "řidiči všech vozidel mají povinnost se zařadit co nejvíce vlevo, aby při pravém okraji komunikace vytvořili prostor pro průjezd vozidla s právem přednostní jízdy z důvodu kolony stojících a pomalu jedoucích vozidel."
+          },
+          {
+            "id": "3429600",
+            "text": "řidič červeného vozidla nesplnil povinnost vytvořit prostor pro průjezd vozidla s právem přednostní jízdy z důvodu kolony stojících a pomalu jedoucích vozidel."
+          },
+          {
+            "id": "3429601",
+            "text": "jsou řidiči vozidel povinni vytvořit prostor pro průjezd vozidla s právem přednostní jízdy až v okamžiku jeho příjezdu."
+          }
+        ],
+        "correctId": "3429600"
+      }
     },
     {
       "id": "RP2205002",
@@ -22716,7 +24905,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5474.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429602",
+            "text": "by měli řidič vozidla z výhledu i cyklista předvídat možnost otevření dveří do vozovky vzhledem k vystupující osobě z vozidla na chodník."
+          },
+          {
+            "id": "3429603",
+            "text": "nesmí cyklista vyjet z jízdního pruhu pro cyklisty z důvodu vyhýbání se překážce a musí jet takovou rychlostí, aby před ní stačil zastavit."
+          },
+          {
+            "id": "3429604",
+            "text": "cyklista porušil pravidla silničního provozu, protože nedodržel minimální bezpečný boční odstup 1,5 m od zaparkovaných vozidel."
+          }
+        ],
+        "correctId": "3429602"
+      }
     },
     {
       "id": "RP2205003",
@@ -22732,7 +24938,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5475.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429605",
+            "text": "může motocyklista jedoucí stejným směrem tato vozidla předjíždět nebo objíždět z pravé strany po pravém okraji vozovky nebo krajnici. To neplatí, odbočuje-li vozidlo vpravo a dává-li znamení o změně směru jízdy."
+          },
+          {
+            "id": "3429606",
+            "text": "může motocyklista tato vozidla předjíždět nebo objíždět, pokud je mezi vozidly dostatek místa."
+          },
+          {
+            "id": "3429607",
+            "text": "může cyklista jedoucí stejným směrem tato vozidla předjíždět nebo objíždět z pravé strany po pravém okraji vozovky nebo krajnici. To neplatí, odbočuje-li vozidlo vpravo a dává-li znamení o změně směru jízdy."
+          }
+        ],
+        "correctId": "3429607"
+      }
     },
     {
       "id": "RP2205004",
@@ -22748,7 +24971,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5476.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429608",
+            "text": "aby zabránil střetu s motocyklistou, sníží rychlost jízdy a přestože odbočuje vlevo, uhýbá k pravému okraji vozovky."
+          },
+          {
+            "id": "3429609",
+            "text": "musí se zařadit co nejdále vlevo v části vozovky určené pro jeho směr jízdy, neboť odbočuje vlevo, na předjíždějícího motocyklistu nemusí brát ohled."
+          },
+          {
+            "id": "3429610",
+            "text": "aby zabránil střetu s motocyklistou musí se zařadit co nejdále vlevo v části vozovky určené pro jeho směr jízdy a vytvořit tak bezpečný prostor v pravé části vozovky."
+          }
+        ],
+        "correctId": "3429608"
+      }
     },
     {
       "id": "RP2205005",
@@ -22764,7 +25004,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5477.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429611",
+            "text": "umožnit vyjetí autobusu ze zastávky."
+          },
+          {
+            "id": "3429612",
+            "text": "zastavit a pokračovat v jízdě až po vyjetí autobusu ze zastávky, aby se předešlo střetu s chodci, kteří mohou vyběhnout zpoza autobusu do vozovky."
+          },
+          {
+            "id": "3429613",
+            "text": "přizpůsobit své chování a rychlost vozidla tak, aby mohl včas reagovat na případné vběhnutí chodců zpoza autobusu do vozovky."
+          }
+        ],
+        "correctId": "3429613"
+      }
     },
     {
       "id": "RP2205006",
@@ -22780,7 +25037,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5478.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429614",
+            "text": "věnuje pozornost pouze chodcům, jinak má dostatečný přímý rozhled a nemusí tak snižovat rychlost jízdy, protože je na hlavní pozemní komunikaci."
+          },
+          {
+            "id": "3429615",
+            "text": "by měl zvýšit pozornost a přizpůsobit svou jízdu zejména kvůli omezenému výhledu způsobenému zastavením autobusu v zastávce."
+          },
+          {
+            "id": "3429616",
+            "text": "musí zastavit vozidlo za autobusem a vyčkat jeho odjezdu ze zastávky."
+          }
+        ],
+        "correctId": "3429615"
+      }
     },
     {
       "id": "RP2205007",
@@ -23514,7 +25788,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5482.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429629",
+            "text": "dodávka na vedlejší pozemní komunikaci."
+          },
+          {
+            "id": "3429630",
+            "text": "přecházející chodkyně."
+          },
+          {
+            "id": "3429631",
+            "text": "cyklista."
+          }
+        ],
+        "correctId": "3429631"
+      }
     },
     {
       "id": "RP2210002",
@@ -23530,7 +25821,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5483.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429632",
+            "text": "By řidiči měli v souvislosti s klimatickými podmínkami očekávat možnost vzniku překážky a rizikového chování ostatních řidičů."
+          },
+          {
+            "id": "3429633",
+            "text": "Při ztížených klimatických podmínkách si řidič jedoucí první určuje směr jízdy a ostatní řidiči se musí přizpůsobit jeho jízdě."
+          },
+          {
+            "id": "3429634",
+            "text": "Svislá dopravní značka zakazuje přejíždět do levého jízdního pruhu při ztížených klimatických podmínkách."
+          }
+        ],
+        "correctId": "3429632"
+      }
     },
     {
       "id": "RP2210003",
@@ -23546,7 +25854,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5484.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429635",
+            "text": "Dodržovat nejvyšší dovolenou rychlost 30 km/h."
+          },
+          {
+            "id": "3429636",
+            "text": "Počínat si zvláště obezřetně vůči ostatním účastníkům provozu a při výjezdu z obytné zóny dávat přednost všem účastníkům silničního provozu."
+          },
+          {
+            "id": "3429637",
+            "text": "Dávat přednost všem couvajícím vozidlům, hrajícím si dětem na vozovce a psům na vodítku, dodržovat nejvyšší povolenou rychlosti 25 km/h."
+          }
+        ],
+        "correctId": "3429636"
+      }
     },
     {
       "id": "RP2210004",
@@ -23562,7 +25887,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5485.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429638",
+            "text": "musí sledovat situaci v provozu a dát přednost v jízdě vozidlům vyjíždějícím z pozemní komunikace označené červenými směrovými sloupky."
+          },
+          {
+            "id": "3429639",
+            "text": "je upozorněn červenými směrovými sloupky na riziková místa, kde může docházet k výjezdům zemědělské techniky."
+          },
+          {
+            "id": "3429640",
+            "text": "se v úseku označeném červenými směrovými sloupky může pohybovat nejvyšší dovolenou rychlostí 70 km/hod."
+          }
+        ],
+        "correctId": "3429639"
+      }
     },
     {
       "id": "RP2210005",
@@ -23578,7 +25920,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5486.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429641",
+            "text": "řidič vozidla z výhledu jel na pozemní komunikaci mimo obec vyšší rychlostí, než mu zákon umožňuje."
+          },
+          {
+            "id": "3429642",
+            "text": "řidič červeného vozidla nepřizpůsobil rychlost při průjezdu zatáčkou na mokré vozovce."
+          },
+          {
+            "id": "3429643",
+            "text": "řidič červeného vozidla nemohl předvídat možnost smyku svého vozidla."
+          }
+        ],
+        "correctId": "3429642"
+      }
     },
     {
       "id": "RP2210006",
@@ -23594,7 +25953,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5487.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429644",
+            "text": "může objíždět tramvaj, pokud neohrozí osoby vystupující z tramvaje."
+          },
+          {
+            "id": "3429645",
+            "text": "může objíždět tramvaj, pokud neohrozí protijedoucí řidiče."
+          },
+          {
+            "id": "3429646",
+            "text": "nesmí objíždět tramvaj, pokud to není umožněno dopravní značkou „Objíždění tramvaje“."
+          }
+        ],
+        "correctId": "3429646"
+      }
     },
     {
       "id": "RP2210007",
@@ -23610,7 +25986,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5488.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429647",
+            "text": "zvýší rychlost jízdy a předjede jezdce na koloběžce ještě před zúžením."
+          },
+          {
+            "id": "3429648",
+            "text": "nebude v této dopravní situaci předjíždět jezdce na koloběžce a bude dodržovat bezpečnou vzdálenost minimálně 2 sekundy."
+          },
+          {
+            "id": "3429649",
+            "text": "nebude v této dopravní situaci předjíždět jezdce na koloběžce a bude dodržovat bezpečnou vzdálenost 0,7 sekundy na reakční dobu řidiče plus 0,3 sekundy na prodlevu brzd."
+          }
+        ],
+        "correctId": "3429648"
+      }
     },
     {
       "id": "RP2210008",
@@ -23626,7 +26019,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5489.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429650",
+            "text": "se před přecházením po přechodu pro chodce musela přesvědčit, zda pozemní komunikaci může přejít, aby nevstoupila bezprostředně před jedoucí vozidlo."
+          },
+          {
+            "id": "3429651",
+            "text": "se před přecházením po přechodu pro chodce nemusela přesvědčit, zda pozemní komunikaci může přejít, protože má na přechodu pro chodce absolutní přednost."
+          },
+          {
+            "id": "3429652",
+            "text": "se při přecházení po přechodu pro chodce nemusí věnovat situaci v provozu."
+          }
+        ],
+        "correctId": "3429650"
+      }
     },
     {
       "id": "RP2210009",
@@ -23642,7 +26052,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5490.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429653",
+            "text": "nedodržel bezpečnou vzdálenost pro jízdu předepsanou v piktogramovém koridoru pro cyklisty."
+          },
+          {
+            "id": "3429654",
+            "text": "dodržel bezpečnou vzdálenost, ale překročil nejvyšší dovolenou rychlost."
+          },
+          {
+            "id": "3429655",
+            "text": "dodržel bezpečnou vzdálenost za cyklistou."
+          }
+        ],
+        "correctId": "3429655"
+      }
     },
     {
       "id": "RP2210010",
@@ -23658,7 +26085,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5491.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429656",
+            "text": "vjel neoprávněně do protisměru a tím ohrozil protijedoucí vozidlo z výhledu."
+          },
+          {
+            "id": "3429657",
+            "text": "mohl vybočit ze směru své jízdy vlevo s ohledem na rozměry vozidla."
+          },
+          {
+            "id": "3429658",
+            "text": "nedal přednost v jízdě řidiči vozidla z výhledu, který jel po hlavní pozemní komunikaci."
+          }
+        ],
+        "correctId": "3429657"
+      }
     },
     {
       "id": "RP2210011",
@@ -23674,7 +26118,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5492.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429659",
+            "text": "Nedodržel bezpečnou vzdálenost a překročil nejvyšší dovolenou rychlost."
+          },
+          {
+            "id": "3429660",
+            "text": "Dodržel bezpečnou vzdálenost, ale překročil nejvyšší dovolenou rychlost na železničním přejezdu."
+          },
+          {
+            "id": "3429661",
+            "text": "Dodržel bezpečnou vzdálenost a nepřekročil nejvyšší dovolenou rychlost."
+          }
+        ],
+        "correctId": "3429661"
+      }
     },
     {
       "id": "RP2210013",
@@ -24516,7 +26977,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5523.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429750",
+            "text": "musel dát nejdříve znamení o změně směru jízdy vlevo a poté vpravo."
+          },
+          {
+            "id": "3429751",
+            "text": "musel dávat pouze znamení o změně směru jízdy vpravo."
+          },
+          {
+            "id": "3429752",
+            "text": "nemusel dávat znamení o změně směru jízdy."
+          }
+        ],
+        "correctId": "3429751"
+      }
     },
     {
       "id": "RP2303002",
@@ -24532,7 +27010,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5524.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429753",
+            "text": "nesměl umožnit vyjetí autobusu ze zastávky, protože by snížením rychlosti jízdy, případně zastavením, mohl ohrozit řidiče za ním jedoucích vozidel."
+          },
+          {
+            "id": "3429754",
+            "text": "musel snížit rychlost jízdy, případně zastavit, aby umožnil vyjetí autobusu ze zastávky."
+          },
+          {
+            "id": "3429755",
+            "text": "nemusel umožnit vyjetí autobusu ze zastávky, ale jedná se o slušnost vůči řidiči autobusu."
+          }
+        ],
+        "correctId": "3429754"
+      }
     },
     {
       "id": "RP2303003",
@@ -24548,7 +27043,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5525.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429756",
+            "text": "Ne, měl omezený přímý výhled způsobený protijedoucím vozidlem odbočujícím vlevo a zároveň nezohlednil délku svého vozidla."
+          },
+          {
+            "id": "3429757",
+            "text": "Ne, měl omezený přímý výhled způsobený protijedoucím vozidlem odbočujícím vlevo. Délku vozidla zohlednit nemusel."
+          },
+          {
+            "id": "3429758",
+            "text": "Ano, řidič nákladního vozidla měl dostatečný rozhled a při odbočení neomezil ani neohrozil protijedoucího řidiče vozidla z výhledu."
+          }
+        ],
+        "correctId": "3429756"
+      }
     },
     {
       "id": "RP2303004",
@@ -25340,7 +27852,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5562.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429866",
+            "text": "nemusel zastavit před přechodem pro chodce, nevidomý chodec byl ještě daleko od místa přecházení vozovky a řidič měl dostatek času přechod pro chodce přejet, aniž by chodce ohrozil nebo omezil."
+          },
+          {
+            "id": "3429867",
+            "text": "musel umožnit nevidomému chodci nerušené a bezpečné přejití vozovky, protože bylo zřejmé, že nevidomý chodec hodlá přecházet vozovku po přechodu pro chodce."
+          },
+          {
+            "id": "3429868",
+            "text": "nemusel umožnit nevidomému chodci přejití vozovky, protože ten se dopustil přestupku, kdy hodlal sám, bez doprovodu přecházet vozovku."
+          }
+        ],
+        "correctId": "3429867"
+      }
     },
     {
       "id": "RP2306002",
@@ -25356,7 +27885,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5573.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429899",
+            "text": "ťukáním bílé slepecké hole o konec chodníku."
+          },
+          {
+            "id": "3429900",
+            "text": "mávnutím bílou slepeckou holí ve směru přecházení."
+          },
+          {
+            "id": "3429901",
+            "text": "otočením hlavy ze strany na stranu, jako kdyby se rozhlížel."
+          }
+        ],
+        "correctId": "3429900"
+      }
     },
     {
       "id": "RP2306003",
@@ -25372,7 +27918,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5564.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429872",
+            "text": "nemusel dbát zvýšené opatrnosti, protože nevidomý chodec šel po chodníku a neměl tedy důvod této situaci přizpůsobit svou jízdu."
+          },
+          {
+            "id": "3429873",
+            "text": "musel dbát zvýšené opatrnosti a dodržet zákonem stanovený odstup minimálně 2 m od nevidomého chodce, aby mohl zabránit případné kolizi."
+          },
+          {
+            "id": "3429874",
+            "text": "musel dbát zvýšené opatrnosti i v případě, že šel nevidomý chodec po chodníku a přizpůsobit svou jízdu tak, aby byl schopný reagovat na případnou neočekávanou reakci nevidomého chodce."
+          }
+        ],
+        "correctId": "3429874"
+      }
     },
     {
       "id": "RP2306004",
@@ -25390,7 +27953,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5565.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429875",
+            "text": "může tělem přesahovat do protisměrného jízdního pruhu, nesmí přesáhnout podélnou čáru souvislou koly motocyklu."
+          },
+          {
+            "id": "3429876",
+            "text": "neměl by tělem přesahovat podélnou čáru souvislou, aby předcházel rizikovým situacím."
+          },
+          {
+            "id": "3429877",
+            "text": "může tělem přesahovat do protisměrného jízdního pruhu, jelikož může kdykoli narovnat motocykl, vyhnout se překážce a následně pokračovat v průjezdu zatáčkou."
+          }
+        ],
+        "correctId": "3429876"
+      }
     },
     {
       "id": "RP2306005",
@@ -25408,7 +27988,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5566.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429878",
+            "text": "do levé části svého jízdního pruhu, má tak větší poloměr při průjezdu zatáčkou a dříve tak vidí do zatáčky."
+          },
+          {
+            "id": "3429879",
+            "text": "v pravé části svého jízdního pruhu, má tak větší poloměr při průjezdu zatáčkou a dříve tak vidí do zatáčky."
+          },
+          {
+            "id": "3429880",
+            "text": "ke středu svého jízdního pruhu, má tak menší poloměr při průjezdu zatáčkou, není nutné, aby viděl co nejdále do zatáčky."
+          }
+        ],
+        "correctId": "3429878"
+      }
     },
     {
       "id": "RP2306006",
@@ -25424,7 +28021,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5567.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429881",
+            "text": "Ano, řidič motocyklu musel zastavit za autobusem, který stojí v obci v zastávce a pokračovat až po jeho odjetí."
+          },
+          {
+            "id": "3429882",
+            "text": "Ano, chodec se před tím, než vstoupil na přechod pro chodce nepřesvědčil o situaci v provozu a vběhl bezprostředně před řidiče motocyklu."
+          },
+          {
+            "id": "3429883",
+            "text": "Ne, chodec má na přechodu přednost a řidič motocyklu tomu přizpůsobil rychlost své jízdy."
+          }
+        ],
+        "correctId": "3429882"
+      }
     },
     {
       "id": "RP2306007",
@@ -25440,7 +28054,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5568.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429884",
+            "text": "Musí zde projíždět se zvýšenou opatrností a přizpůsobit rychlost jízdy zvýšenému pohybu chodců."
+          },
+          {
+            "id": "3429885",
+            "text": "Musí kvůli zvýšenému pohybu chodců jet v bezpečném odstupu od kraje vozovky. Povinný odstup od kraje vozovky je vyznačen bílou klikatou čárou na vozovce."
+          },
+          {
+            "id": "3429886",
+            "text": "Musí umožnit chodcům, aby v tomto místě přešli vozovku a to zpomalením nebo i zastavením vozidla."
+          }
+        ],
+        "correctId": "3429884"
+      }
     },
     {
       "id": "RP2306008",
@@ -25456,7 +28087,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5569.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429887",
+            "text": "mohla jet po chodníku a přejet po přechodu pro chodce."
+          },
+          {
+            "id": "3429888",
+            "text": "nesměla jet ani po chodníku, ani přejet po přechodu pro chodce."
+          },
+          {
+            "id": "3429889",
+            "text": "mohla jet po chodníku, ale nesměla přejet po přechodu pro chodce."
+          }
+        ],
+        "correctId": "3429887"
+      }
     },
     {
       "id": "RP2306009",
@@ -25472,7 +28120,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5570.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429890",
+            "text": "Ano porušili, předjížděli cyklistu v místě, kde byla na vozovce vyznačena podélná čára souvislá."
+          },
+          {
+            "id": "3429891",
+            "text": "Ano porušili, mohli sice cyklistu předjíždět, ale nesměli přitom přejet podélnou čáru souvislou."
+          },
+          {
+            "id": "3429892",
+            "text": "Ne neporušili, při předjíždění cyklisty mohli přejet podélnou čáru souvislou, aby dodrželi minimální boční odstup 1,5 m."
+          }
+        ],
+        "correctId": "3429892"
+      }
     },
     {
       "id": "RP2306010",
@@ -25488,7 +28153,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5571.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429893",
+            "text": "Ano, cyklista jede ve vyhrazeném jízdním pruhu pro cyklisty, jedná se o předjíždění cyklisty řidičem."
+          },
+          {
+            "id": "3429894",
+            "text": "Ne, cyklista jede ve vyhrazeném jízdním pruhu pro cyklisty, nejedná se tedy o předjíždění."
+          },
+          {
+            "id": "3429895",
+            "text": "Ano, pokud však cyklista jede ve vyhrazeném jízdním pruhu pro cyklisty, bezpečný boční odstup je stanoven na nejméně 1 m."
+          }
+        ],
+        "correctId": "3429894"
+      }
     },
     {
       "id": "RP2306011",
@@ -25504,7 +28186,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5572.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3429896",
+            "text": "chodec na přechodu pro chodce."
+          },
+          {
+            "id": "3429897",
+            "text": "jezdec na koloběžce na přechodu pro chodce."
+          },
+          {
+            "id": "3429898",
+            "text": "autobus stojící v autobusové zastávce."
+          }
+        ],
+        "correctId": "3429897"
+      }
     },
     {
       "id": "RP2306012",
@@ -26768,14 +29467,29 @@
       "text": "Kde si řidič může požádat o vydání karty řidiče sloužící pro zaznamenávání doby řízení, bezpečnostních přestávek a doby odpočinku?",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=57&pageSize=50&pagex=2",
       "groups": [],
-      "status": "layout",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5616.png",
-          "slot": "prompt"
+          "id": "3430028",
+          "text": "U svého zaměstnavatele."
+        },
+        {
+          "id": "3430029",
+          "text": "Na kterémkoliv úřadě obce s rozšířenou působností."
+        },
+        {
+          "id": "3430030",
+          "text": "Na Ministerstvu dopravy."
         }
-      ]
+      ],
+      "correctId": "3430029",
+      "image": {
+        "src": "./media/60e95212f8af738ee57667c245c0e0523cc27c16a086f81c5e17475e40e60ed6.png",
+        "sha256": "60e95212f8af738ee57667c245c0e0523cc27c16a086f81c5e17475e40e60ed6",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "025e3dc2f35b91fc5d7acb8d34a76950913d9eebb64991fee7296f92ce4613c5"
     },
     {
       "id": "RP2403007",
@@ -27747,7 +30461,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5646.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430117",
+            "text": "ne, na konci připojovacího pruhu měl zastavit a zařadit se až poté, kdy se přesvědčil o tom, že situace v průběžném jízdním pruhu mu to umožňuje."
+          },
+          {
+            "id": "3430118",
+            "text": "ano, využil celou délku připojovacího pruhu, aby dosáhl rychlosti vozidel v průběžném jízdním pruhu a zařadil se do něj."
+          },
+          {
+            "id": "3430119",
+            "text": "ne, do průběžného jízdního pruhu měl najet okamžitě na začátku připojovacího pruhu, protože v průběžném jízdním pruhu nejelo žádné vozidlo."
+          }
+        ],
+        "correctId": "3430118"
+      }
     },
     {
       "id": "RP2403037",
@@ -27763,7 +30494,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5647.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430120",
+            "text": "způsobil nebezpečnou dopravní situaci, tím, že zastavil v průběžném jízdním pruhu."
+          },
+          {
+            "id": "3430121",
+            "text": "správně zastavil, aby umožnil zařazení vozidla z připojovacího pruhu."
+          },
+          {
+            "id": "3430122",
+            "text": "měl umožnit najetí vozidla z připojovacího pruhu najetím do levého jízdního pruhu."
+          }
+        ],
+        "correctId": "3430120"
+      }
     },
     {
       "id": "RP2403039",
@@ -27779,7 +30527,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5649.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430126",
+            "text": "Ano, vzdálenost mezi vozidly byla minimálně 1 sekundu."
+          },
+          {
+            "id": "3430127",
+            "text": "Ano, vzdálenost mezi vozidly byla minimálně 2 sekundy."
+          },
+          {
+            "id": "3430128",
+            "text": "Ne, bezpečná vzdálenost byla nedostatečná."
+          }
+        ],
+        "correctId": "3430127"
+      }
     },
     {
       "id": "RP2403040",
@@ -27795,7 +30560,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5650.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430129",
+            "text": "Pojedu tak, aby vzdálenost od vozidla přede mnou odpovídala minimálně vzdálenosti dvou celých šipek na vozovce."
+          },
+          {
+            "id": "3430130",
+            "text": "Zvětším vzdálenost, tak abych viděl minimálně 3 šipky na vozovce mezi mnou a vozidlem přede mnou."
+          },
+          {
+            "id": "3430131",
+            "text": "Zpomalím, šipky jsou optickou brzdou a upozorňují mě na rizikové místo na komunikaci."
+          }
+        ],
+        "correctId": "3430129"
+      }
     },
     {
       "id": "RP2403041",
@@ -27811,7 +30593,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5651.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430132",
+            "text": "Budu pokračovat stejnou rychlostí, situace v levém jízdním pruhu se mě netýká."
+          },
+          {
+            "id": "3430133",
+            "text": "Zpomalím, abych vytvořil větší prostor pro řešení rizikové situace."
+          },
+          {
+            "id": "3430134",
+            "text": "Zvýším rychlost jízdy tak, abych se vyhnul rizikové situaci v levém jízdním pruhu."
+          }
+        ],
+        "correctId": "3430133"
+      }
     },
     {
       "id": "RP2403042",
@@ -27827,7 +30626,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5652.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430135",
+            "text": "Řidič autobusu nedal přednost v jízdě řidiči vozidla z výhledu, který vjížděl na kruhový objezd."
+          },
+          {
+            "id": "3430136",
+            "text": "Řidič modrého vozidla, které vjíždělo na kruhový objezd, nedal přednost v jízdě řidiči vozidla z výhledu, který jel po kruhovém objezdu."
+          },
+          {
+            "id": "3430137",
+            "text": "Řidič vozidla z výhledu nesměl zastavit před přechodem pro chodce při výjezdu z kruhového objezdu."
+          }
+        ],
+        "correctId": "3430136"
+      }
     },
     {
       "id": "RP2403043",
@@ -27843,7 +30659,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5653.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430138",
+            "text": "Řidič vozidla z výhledu ohrozil chodkyni, která přecházela po přechodu pro chodce."
+          },
+          {
+            "id": "3430139",
+            "text": "Chodkyně se před vstupem do vozovky nerozhlédla, nevěnovala se situaci v provozu."
+          },
+          {
+            "id": "3430140",
+            "text": "Řidič vozidla z výhledu zastavil před přechodem pro chodce v místě výjezdu z kruhového objezdu."
+          }
+        ],
+        "correctId": "3430139"
+      }
     },
     {
       "id": "RP2403044",
@@ -27859,7 +30692,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5654.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430141",
+            "text": "Nemusí, protože právě přejel vlak. Jedná se o jednokolejný přejezd, nemůže tedy ihned po něm jet vlak další."
+          },
+          {
+            "id": "3430142",
+            "text": "Musí, protože mu to přikazuje svislá dopravní značka."
+          },
+          {
+            "id": "3430143",
+            "text": "Musí, protože řidič má povinnost zastavit před každým železničním přejezdem."
+          }
+        ],
+        "correctId": "3430142"
+      }
     },
     {
       "id": "RP2403045",
@@ -27875,7 +30725,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5655.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430144",
+            "text": "na hlavní pozemní komunikaci nemusím reagovat na hrozící nebezpečí střetu, ostatní účastníci jsou povinni odvrátit hrozící nebezpečí střetu, které jsem nezavinil."
+          },
+          {
+            "id": "3430145",
+            "text": "na hlavní pozemní komunikaci nemám povinnost sledovat ostatní účastníky provozu."
+          },
+          {
+            "id": "3430146",
+            "text": "mám povinnost sledovat situaci v provozu, abych v případě nutnosti mohl včasnou reakcí odvrátit hrozící nebezpečí střetu i přesto, že jsem na hlavní pozemní komunikaci."
+          }
+        ],
+        "correctId": "3430146"
+      }
     },
     {
       "id": "RP2407001",
@@ -27891,7 +30758,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5656.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430147",
+            "text": "Ano, řidič je povinen sledovat situaci v provozu na pozemních komunikacích a předvídat hrozící nebezpečí spočívající mj. i v tom, že některý z parkujících řidičů může při vyjíždění z parkovacího místa za ním jedoucí vozidlo přehlédnout."
+          },
+          {
+            "id": "3430148",
+            "text": "Nemusí, jede po hlavní komunikaci a řidiči ostatních vozidel mu musí dát přednost v jízdě."
+          },
+          {
+            "id": "3430149",
+            "text": "Musí, protože má povinnost umožnit vyjetí řidiči zaparkovaného vozidla."
+          }
+        ],
+        "correctId": "3430147"
+      }
     },
     {
       "id": "RP2407002",
@@ -27907,7 +30791,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5657.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430150",
+            "text": "Nesmí jet po chodníku, ale smí jet po přechodu pro chodce."
+          },
+          {
+            "id": "3430151",
+            "text": "Nesmí jet po chodníku ani po přechodu pro chodce."
+          },
+          {
+            "id": "3430152",
+            "text": "Smí přejet po vyznačeném přejezdu pro cyklisty."
+          }
+        ],
+        "correctId": "3430151"
+      }
     },
     {
       "id": "RP2407003",
@@ -27923,7 +30824,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5658.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430153",
+            "text": "Správně odhadl dobu, kdy ještě bylo možné přejet bezpečně železniční přejezd."
+          },
+          {
+            "id": "3430154",
+            "text": "Měl za povinnost zastavit vozidlo před železničním přejezdem, protože mu to přikazovala svislá dopravní značka."
+          },
+          {
+            "id": "3430155",
+            "text": "Měl za povinnost zastavit vozidlo před železničním přejezdem, protože se jednalo o jednokolejný železniční přejezd."
+          }
+        ],
+        "correctId": "3430154"
+      }
     },
     {
       "id": "RP2407004",
@@ -27939,7 +30857,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5659.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430156",
+            "text": "Chodec nesmí vstoupit na přechod pro chodce do doby, než zastaví vozidla řidiči jedoucí v obou jízdních pruzích v jednom směru."
+          },
+          {
+            "id": "3430157",
+            "text": "Řidič vozidla jedoucí v levém jízdním pruhu, nemusí před přechodem pro chodce zastavit vozidlo, má dostatek času projet aniž by ohrozil nebo neohrozil chodce."
+          },
+          {
+            "id": "3430158",
+            "text": "Řidič vozidla, který jede v levém jízdním pruhu, měl za povinnost zastavit vozidlo před přechodem pro chodce, protože zde zastavili řidiči vozidel jedoucích stejným směrem."
+          }
+        ],
+        "correctId": "3430158"
+      }
     },
     {
       "id": "RP2407005",
@@ -27955,7 +30890,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5660.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430159",
+            "text": "Ne, měli se správně vyhýbat vlevo."
+          },
+          {
+            "id": "3430160",
+            "text": "Ano, oba dali znamení o změně směru jízdy."
+          },
+          {
+            "id": "3430161",
+            "text": "Ne, před odbočováním vlevo měli povinnost se zařadit co nejblíže k pravému okraji vozovky."
+          }
+        ],
+        "correctId": "3430159"
+      }
     },
     {
       "id": "RP2407006",
@@ -27971,7 +30923,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5661.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430162",
+            "text": "Nemusí dát znamení o změně směru jízdy, protože jede po hlavní pozemní komunikaci."
+          },
+          {
+            "id": "3430163",
+            "text": "Musí dát znamení o změně směru jízdy, protože mění směr jízdy doleva."
+          },
+          {
+            "id": "3430164",
+            "text": "Musí dát znamení o změně směru jízdy, protože odbočuje na vedlejší pozemní komunikaci."
+          }
+        ],
+        "correctId": "3430163"
+      }
     },
     {
       "id": "RP2407007",
@@ -27987,7 +30956,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5662.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430165",
+            "text": "Ne, otáčení přes tramvajový pás je zakázáno."
+          },
+          {
+            "id": "3430166",
+            "text": "Ne, otáčení na přechodu pro chodce je zakázáno."
+          },
+          {
+            "id": "3430167",
+            "text": "Ano, na přechodu pro chodce nebyli chodci, které by ohrozil nebo omezil."
+          }
+        ],
+        "correctId": "3430166"
+      }
     },
     {
       "id": "RP2407008",
@@ -28003,7 +30989,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5663.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430168",
+            "text": "Má přednost v jízdě před řidičem protijedoucího vozidla."
+          },
+          {
+            "id": "3430169",
+            "text": "Musí dát přednost v jízdě řidiči protijedoucího vozidla odbočujícího vlevo."
+          },
+          {
+            "id": "3430170",
+            "text": "Musí na takovém místě, odkud má náležitý rozhled, na příkaz svislé dopravní značky zastavit vozidlo."
+          }
+        ],
+        "correctId": "3430168"
+      }
     },
     {
       "id": "RP2407009",
@@ -28019,7 +31022,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5664.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430171",
+            "text": "Může odbočit pouze v případě, že odbočuje do místa vyznačeného červenými směrovými sloupky."
+          },
+          {
+            "id": "3430172",
+            "text": "Může odbočit vlevo, nesmí však ohrozit řidiče protijedoucího vozidla."
+          },
+          {
+            "id": "3430173",
+            "text": "Nesmí v tomto místě odbočit vlevo."
+          }
+        ],
+        "correctId": "3430173"
+      }
     },
     {
       "id": "RP2407010",
@@ -28035,7 +31055,24 @@
           "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5665.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "3430174",
+            "text": "Ne, oba řidiči odbočili v souladu s pravidly silničního provozu."
+          },
+          {
+            "id": "3430175",
+            "text": "Ano, řidič motocyklu nesměl při odbočování vpravo najíždět do levého jízdního pruhu."
+          },
+          {
+            "id": "3430176",
+            "text": "Ano, řidič protijedoucího osobního vozidla při odbočování vlevo byl povinen dát přednost v jízdě řidiči motocyklu."
+          }
+        ],
+        "correctId": "3430176"
+      }
     },
     {
       "id": "RP2407011",
@@ -28193,14 +31230,29 @@
       "text": "Jak se zachová řidič červeného vozidla ve vyobrazené dopravní situaci?",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=52&pageSize=50&pagex=6",
       "groups": [],
-      "status": "layout",
-      "media": [
+      "status": "ready",
+      "choices": [
         {
-          "kind": "image",
-          "url": "https://etesty.md.gov.cz/binary_content_storage/Q_W_5672.png",
-          "slot": "prompt"
+          "id": "3430195",
+          "text": "Musí dát přednost všem vozidlům jedoucím po pozemní komunikaci, na kterou vjíždí."
+        },
+        {
+          "id": "3430196",
+          "text": "Dává přednost pouze vozidlům přijíždějícím po hlavní pozemní komunikaci."
+        },
+        {
+          "id": "3430197",
+          "text": "Má přednost v jízdě."
         }
-      ]
+      ],
+      "correctId": "3430195",
+      "image": {
+        "src": "./media/645b46b9a2b80f97968f66aa5058f803c623b41925151dcc828b2ab206ef1d37.png",
+        "sha256": "645b46b9a2b80f97968f66aa5058f803c623b41925151dcc828b2ab206ef1d37",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "72252158aab1b3f1ee37930cda0a3a27af6f9aa74097ffad1fa544f712cc631f"
     },
     {
       "id": "RP2407018",
@@ -28743,8 +31795,23 @@
       "text": "Dojde-li při dopravní nehodě ke hmotné škodě na některém ze zúčastněných vozidel včetně přepravovaných věcí nižší než 200 000 Kč, jsou účastníci dopravní nehody povinni ohlásit tuto nehodu policistovi:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=52&pageSize=50&pagex=1",
       "groups": [],
-      "status": "layout",
-      "media": []
+      "status": "ready",
+      "choices": [
+        {
+          "id": "8446752",
+          "text": "Jestliže při ní došlo k poškození životního prostředí."
+        },
+        {
+          "id": "8446753",
+          "text": "Pokud o to požádá svědek dopravní nehody."
+        },
+        {
+          "id": "8446754",
+          "text": "Jestliže při ní vznikla škoda na vozidle hromadné přepravy osob."
+        }
+      ],
+      "correctId": "8446752",
+      "revision": "e0cd5766d91b3947af5f103086b962c591fd0a470c11952ae23fecfe8b51e875"
     },
     {
       "id": "RP2509002",
@@ -28753,8 +31820,23 @@
       "text": "Dojde-li při dopravní nehodě ke hmotné škodě na některém ze zúčastněných vozidel včetně přepravovaných věcí nižší než 200 000 Kč, jsou účastníci dopravní nehody povinni ohlásit tuto nehodu policistovi:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=52&pageSize=50&pagex=6",
       "groups": [],
-      "status": "layout",
-      "media": []
+      "status": "ready",
+      "choices": [
+        {
+          "id": "8446755",
+          "text": "Jestliže nemohou sami bez vynaložení nepřiměřeného úsilí zabezpečit obnovení plynulosti provozu na pozemních komunikacích."
+        },
+        {
+          "id": "8446756",
+          "text": "Jestliže nehoda vznikla v důsledku nedání přednosti v jízdě."
+        },
+        {
+          "id": "8446757",
+          "text": "Jestliže je nutno některé ze zúčastněných vozidel odstranit pomocí odtahové služby."
+        }
+      ],
+      "correctId": "8446755",
+      "revision": "53d7570210166bfb8dea6347ae81cf13e7bdb92f451fc07ba807c9b69a569c1f"
     },
     {
       "id": "RP2509003",
@@ -28763,8 +31845,23 @@
       "text": "Účastníci dopravní nehody jsou povinni neprodleně ohlásit policistovi:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=52&pageSize=50&pagex=7",
       "groups": [],
-      "status": "layout",
-      "media": []
+      "status": "ready",
+      "choices": [
+        {
+          "id": "8446758",
+          "text": "Nehodu, při níž došlo k usmrcení nebo zranění osoby nebo k hmotné škodě převyšující zřejmě na některém ze zúčastněných vozidel včetně přepravovaných věcí částku 200 000 Kč."
+        },
+        {
+          "id": "8446759",
+          "text": "Nehodu, při níž došlo k usmrcení nebo zranění osoby; nejsou povinni ohlásit nehodu, při níž došlo jen k hmotné škodě bez ohledu na její výši."
+        },
+        {
+          "id": "8446760",
+          "text": "Každou nehodu bez ohledu na výši hmotné škody."
+        }
+      ],
+      "correctId": "8446758",
+      "revision": "db61fb1944cce0681d6bb49a89edfce3a3ed00e8bdcfb00a1299ef7c0ab7471d"
     },
     {
       "id": "RP2509004",
@@ -28773,8 +31870,23 @@
       "text": "Účastníci dopravní nehody jsou povinni neprodleně ohlásit tuto událost policistovi, dojde-li při nehodě:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=52&pageSize=50&pagex=4",
       "groups": [],
-      "status": "layout",
-      "media": []
+      "status": "ready",
+      "choices": [
+        {
+          "id": "8446761",
+          "text": "K hmotné škodě převyšující zřejmě na některém ze zúčastněných vozidel včetně přepravovaných věcí částku 200 000 Kč."
+        },
+        {
+          "id": "8446762",
+          "text": "K hmotné škodě převyšující zřejmě na některém ze zúčastněných vozidel včetně přepravovaných věcí částku 50 000 Kč."
+        },
+        {
+          "id": "8446763",
+          "text": "K hmotné škodě převyšující zřejmě na některém ze zúčastněných vozidel včetně přepravovaných věcí částku 30 000 Kč."
+        }
+      ],
+      "correctId": "8446761",
+      "revision": "9e9d4207cfbda975fff66bbc11ba4bb7f62d69b425660b16974221cf64784a46"
     },
     {
       "id": "RP2509005",
@@ -28783,8 +31895,23 @@
       "text": "Dojde-li při dopravní nehodě ke hmotné škodě pouze na vozidle, jehož řidič měl účast na dopravní nehodě nebo ke hmotné škodě na věci přepravované v tomto vozidle nepřevyšující 200 000 Kč:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=52&pageSize=50&pagex=5",
       "groups": [],
-      "status": "layout",
-      "media": []
+      "status": "ready",
+      "choices": [
+        {
+          "id": "8446764",
+          "text": "Nejsou účastníci dopravní nehody povinni ohlásit tuto nehodu policistovi."
+        },
+        {
+          "id": "8446765",
+          "text": "Jsou účastníci dopravní nehody povinni neprodleně ohlásit tuto nehodu policistovi."
+        },
+        {
+          "id": "8446766",
+          "text": "Nesmí účastníci dopravní nehody tuto ohlásit policistovi."
+        }
+      ],
+      "correctId": "8446764",
+      "revision": "41bb6732e02f0411f95e2e751848dbfd8210a846bda4a698fa4646abffccc48c"
     },
     {
       "id": "RP2509006",
@@ -28793,14 +31920,31 @@
       "text": "Ve vyobrazené situaci řidič oranžového vozidla při předjíždění cyklistů:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=3",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/4ba4925427a640ee9fce987c010a5f20.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446767",
+            "text": "nemusel dávat znamení o změně směru jízdy."
+          },
+          {
+            "id": "8446768",
+            "text": "předjížděl cyklisty s nedostatečným bočním odstupem."
+          },
+          {
+            "id": "8446769",
+            "text": "dodržel dostatečný boční odstup a předjel cyklisty bezpečně."
+          }
+        ],
+        "correctId": "8446768"
+      }
     },
     {
       "id": "RP2509007",
@@ -28809,14 +31953,31 @@
       "text": "Ve vyobrazené dopravní situaci řidič oranžového vozidla při předjíždění cyklistů:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=1",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/d1e1523875624a1d9a95015de0096c45.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446770",
+            "text": "nemusel v tomto místě dodržet bezpečný boční odstup."
+          },
+          {
+            "id": "8446771",
+            "text": "dodržel bezpečný boční odstup, který je zákonem stanoven na nejméně 2 m."
+          },
+          {
+            "id": "8446772",
+            "text": "dodržel bezpečný boční odstup, který je zákonem stanoven na nejméně 1,5 m."
+          }
+        ],
+        "correctId": "8446772"
+      }
     },
     {
       "id": "RP2509008",
@@ -28825,14 +31986,31 @@
       "text": "Řidič vozidla jedoucí jednosměrnou pozemní komunikací podél zaparkovaných vozidel:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=3",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/9c1b7382f41d49b3b26d7ce9f04d9989.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446773",
+            "text": "má dobrý přehled o situaci na pozemní komunikaci, nic neomezuje jeho výhled."
+          },
+          {
+            "id": "8446774",
+            "text": "nesmí překročit zákonem stanovenou nejvyšší dovolenou rychlost v ulici s jednosměrným provozem, a to 20 km/h."
+          },
+          {
+            "id": "8446775",
+            "text": "musí věnovat zvýšenou pozornost řízení, zaparkovaná vozidla omezují výhled."
+          }
+        ],
+        "correctId": "8446775"
+      }
     },
     {
       "id": "RP2509009",
@@ -28841,14 +32019,31 @@
       "text": "Ve vyobrazené dopravní situaci v souladu s pravidly silničního provozu:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=1",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/4b6f6e0cd0094b309c11f14094b6f2aa.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446776",
+            "text": "smí řidič zeleného vozidla projet krátký úsek jednosměrnou pozemní komunikací v protisměru, protože vyjíždí z parkovacího místa."
+          },
+          {
+            "id": "8446777",
+            "text": "smí cyklista na jízdním kole jet v protisměru na pozemní komunikaci s jednosměrným provozem."
+          },
+          {
+            "id": "8446778",
+            "text": "řidič vozidla z výhledu nemůže v jednosměrné pozemní komunikaci očekávat jízdu cyklisty v protisměru."
+          }
+        ],
+        "correctId": "8446777"
+      }
     },
     {
       "id": "RP2509010",
@@ -28857,14 +32052,31 @@
       "text": "Musí řidič vozidla jedoucího v levém jízdním pruhu ve vyobrazené dopravní situaci zastavit vozidlo před přechodem pro chodce?",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=2",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/375059b1dc87492cad6290ad4dfa8c5f.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446779",
+            "text": "Ne, protože jede ve vzdálenějším jízdním pruhu."
+          },
+          {
+            "id": "8446780",
+            "text": "Ano, protože zastavil vozidlo i řidič jedoucí stejným směrem."
+          },
+          {
+            "id": "8446781",
+            "text": "Ne, ale jedná se o slušnost vůči chodci."
+          }
+        ],
+        "correctId": "8446780"
+      }
     },
     {
       "id": "RP2509011",
@@ -28873,14 +32085,31 @@
       "text": "Co může očekávat řidič vozidla z výhledu v místě, kde je na vozovce ve vyobrazené dopravní situaci vyznačena bílá klikatá čára?",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=2",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/23e39348a0fd4e62bba6543e8f18634b.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446782",
+            "text": "Pouze zvýšený výskyt cyklistů na vozovce."
+          },
+          {
+            "id": "8446783",
+            "text": "Místo vyžadující zvýšenou opatrnost, například zvýšený výskyt vozidel odbočujících na účelovou pozemní komunikaci."
+          },
+          {
+            "id": "8446784",
+            "text": "Špatný stav pozemní komunikace."
+          }
+        ],
+        "correctId": "8446783"
+      }
     },
     {
       "id": "RP2509012",
@@ -28889,14 +32118,31 @@
       "text": "Ve vyobrazené dopravní situaci:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=1",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/f6bcc2cc76e04f32bc8f6a5ff8c25dd1.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446785",
+            "text": "řidič červeného vozidla nesmí odbočit vlevo do místa vyznačeného červenými směrovými sloupky."
+          },
+          {
+            "id": "8446786",
+            "text": "řidič vozidla z výhledu musí umožnit v místě, kde končí chodník, přejít chodcům na druhou stranu vozovky, a to zpomalením nebo zastavením vozidla."
+          },
+          {
+            "id": "8446787",
+            "text": "řidiči vozidel musí dbát zvýšené opatrnosti a přizpůsobit jízdu zvýšenému výskytu chodců na vozovce."
+          }
+        ],
+        "correctId": "8446787"
+      }
     },
     {
       "id": "RP2509013",
@@ -28905,14 +32151,31 @@
       "text": "Musí řidič vozidla z výhledu v ukázce při výjezdu z kruhového objezdu zastavit vozidlo před přechodem pro chodce a umožnit chodkyni přejít vozovku?",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=2",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/f101cea337bf44869589d04270e6a17f.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446788",
+            "text": "Nemusí, ale jedná se o slušnost a ohleduplnost."
+          },
+          {
+            "id": "8446789",
+            "text": "Nemusí zastavit, zastavením v místě výjezdu z kruhového objezdu naruší plynulost provozu na kruhovém objezdu."
+          },
+          {
+            "id": "8446790",
+            "text": "Musí zastavit vozidlo a umožnit chodkyni přejít přes přechod pro chodce."
+          }
+        ],
+        "correctId": "8446790"
+      }
     },
     {
       "id": "RP2509014",
@@ -28921,14 +32184,31 @@
       "text": "Ve vyobrazené dopravní situaci řidič vozidla z výhledu:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=4",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/c08c1d2cbf3c4061a6fdc599a88df407.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446791",
+            "text": "sleduje situaci nejen přímo před vozidlem, ale i chování ostatních účastníků silničního provozu. Musí například předpokládat možné nebezpečí, které představují řidiči zaparkovaných vozidel."
+          },
+          {
+            "id": "8446792",
+            "text": "jede vždy v levé části svého jízdního pruhu, aby zajistil prostor pro výjezd zaparkovaných vozidel."
+          },
+          {
+            "id": "8446793",
+            "text": "má povinnost umožnit vyjetí řidiči zaparkovaného vozidla."
+          }
+        ],
+        "correctId": "8446791"
+      }
     },
     {
       "id": "RP2509015",
@@ -28937,14 +32217,31 @@
       "text": "Ve vyobrazené dopravní situaci:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=1",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/f2ac75863a9e4c80aacf4a7dcea12ba0.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446794",
+            "text": "možné zvýšené riziko představuje cyklista, který se nepohybuje v souladu s pravidly silničního provozu a jede po chodníku a následně po přechodu pro chodce."
+          },
+          {
+            "id": "8446795",
+            "text": "možné zvýšené riziko představuje chodec na zastávce, který se nevěnuje dění na komunikaci, ale sleduje mobilní zařízení."
+          },
+          {
+            "id": "8446796",
+            "text": "možné zvýšené riziko představuje chodec, který dobíhá na zastávku, ke které se blíží autobus."
+          }
+        ],
+        "correctId": "8446794"
+      }
     },
     {
       "id": "RP2509016",
@@ -28953,14 +32250,31 @@
       "text": "Mohl řidič vozidla z výhledu ve vyobrazené dopravní situaci očekávat pohyb chodců na krajnici nebo na okraji vozovky?",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=2",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/de8c7db920024358812a343f5a411297.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446797",
+            "text": "Ne, pohyb chodců zde byl dopravní značkou zakázán."
+          },
+          {
+            "id": "8446798",
+            "text": "Ano, na vozovce byl vyznačen pruh pro chodce."
+          },
+          {
+            "id": "8446799",
+            "text": "Ano, byl upozorněn svislou dopravní značkou."
+          }
+        ],
+        "correctId": "8446799"
+      }
     },
     {
       "id": "RP2509017",
@@ -28969,14 +32283,31 @@
       "text": "Mohl by řidič vozidla z výhledu ve vyobrazené dopravní situaci zastavit u chodníku ve vyhrazeném jízdním pruhu pro cyklisty, z důvodu vystoupení spolujezdce?",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=3",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/2e737294be6d43de9d20671a7b2323eb.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446800",
+            "text": "Ne, ve vyhrazeném jízdním pruhu pro cyklisty nesmí řidič zastavit a stát."
+          },
+          {
+            "id": "8446801",
+            "text": "Ano, ve vyhrazeném jízdním pruhu pro cyklisty smí řidič zastavit pro vystoupení a nastoupení osob, ale nesmí zde parkovat po dobu delší než 3 min."
+          },
+          {
+            "id": "8446802",
+            "text": "Ano, ve vyhrazeném jízdním pruhu pro cyklisty smí řidič zastavit, může zde i parkovat."
+          }
+        ],
+        "correctId": "8446800"
+      }
     },
     {
       "id": "RP2509018",
@@ -28985,14 +32316,31 @@
       "text": "Řidič motorového vozidla z výhledu při odbočování vpravo:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=1",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/f16a1879745b4c55a2efb3057c0109c0.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446803",
+            "text": "nemusel dát přednost v jízdě cyklistovi jedoucímu ve vyhrazeném jízdním pruhu, jednalo se o slušnost a ohleduplnost."
+          },
+          {
+            "id": "8446804",
+            "text": "bezdůvodně omezil plynulost silničního provozu tím, že dával přednost v jízdě cyklistovi v místě, kde cyklista přednost v jízdě nemá."
+          },
+          {
+            "id": "8446805",
+            "text": "musel dát přednost v jízdě cyklistovi jedoucímu ve vyhrazeném jízdním pruhu."
+          }
+        ],
+        "correctId": "8446805"
+      }
     },
     {
       "id": "RP2509019",
@@ -29001,14 +32349,31 @@
       "text": "Ve vyobrazené dopravní situaci řidič vozidla z výhledu:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=2",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/15c83ccc0bf54f00a2986a26367235cc.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446806",
+            "text": "dodržel při předjíždění cyklisty bezpečný boční odstup."
+          },
+          {
+            "id": "8446807",
+            "text": "nemusel očekávat náhlé otevření dveří zaparkovaného vozidla. Pouze řidič zaparkovaného vozidla má povinnost při otevírání dveří neomezit projíždějící řidiče."
+          },
+          {
+            "id": "8446808",
+            "text": "musel na křižovatce dát přednost v jízdě cyklistovi, který jel po hlavní pozemní komunikaci."
+          }
+        ],
+        "correctId": "8446806"
+      }
     },
     {
       "id": "RP2509020",
@@ -29017,14 +32382,31 @@
       "text": "Mohl řidič vozidla z výhledu ve vyobrazené dopravní situaci předjet jezdce na koloběžce?",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=4",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/1279614e87a447ec9d941c4580408afe.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446809",
+            "text": "Ano, dopravní situace umožnila bezproblémové předjetí jezdce na koloběžce."
+          },
+          {
+            "id": "8446810",
+            "text": "Ne, dopravní situace neumožnila bezpečné a ohleduplné předjetí jezdce na koloběžce."
+          },
+          {
+            "id": "8446811",
+            "text": "Ne, předjíždění bylo zakázáno svislou dopravní značkou."
+          }
+        ],
+        "correctId": "8446810"
+      }
     },
     {
       "id": "RP2509021",
@@ -29033,14 +32415,31 @@
       "text": "Jezdec na koloběžce ve vyobrazené dopravní situaci:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=1",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/f2055acb285845ea908bac8fcd4a9a8e.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446812",
+            "text": "musel před kruhovým objezdem vjet na chodník a pokračovat v jízdě po chodníku."
+          },
+          {
+            "id": "8446813",
+            "text": "mohl před kruhovým objezdem vjet na chodník a pokračovat v jízdě po chodníku."
+          },
+          {
+            "id": "8446814",
+            "text": "nesměl před kruhovým objezdem vjet na chodník a pokračovat v jízdě po chodníku."
+          }
+        ],
+        "correctId": "8446814"
+      }
     },
     {
       "id": "RP2509022",
@@ -29049,14 +32448,31 @@
       "text": "Ve vyobrazené dopravní situaci:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=3",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/39f025f7a2e543d39871cd7a86c9ce2b.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446815",
+            "text": "nesmí řidič bílého osobního vozidla předjíždět vozidlo z výhledu bezprostředně před přechodem pro chodce."
+          },
+          {
+            "id": "8446816",
+            "text": "není řidič předjíždějícího vozidla povinen snížit rychlost jízdy nebo zastavit vozidlo před přechodem pro chodce, protože v daném okamžiku předjíždí vozidlo."
+          },
+          {
+            "id": "8446817",
+            "text": "přikazuje svislá dopravní značka “Přechod pro chodce” řidičům zastavit před přechodem pro chodce."
+          }
+        ],
+        "correctId": "8446815"
+      }
     },
     {
       "id": "RP2509023",
@@ -29065,14 +32481,31 @@
       "text": "Ve vyobrazené dopravní situaci cyklista na jízdním kole:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=3",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/eae02e5149f148b8a46557446605a7b5.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446818",
+            "text": "smí jet po vyznačeném přechodu pro chodce pouze v případě, že se neblíží žádné vozidlo."
+          },
+          {
+            "id": "8446819",
+            "text": "smí jet po vyznačeném přechodu pro chodce bez omezení."
+          },
+          {
+            "id": "8446820",
+            "text": "nesmí jet po vyznačeném přechodu pro chodce."
+          }
+        ],
+        "correctId": "8446820"
+      }
     },
     {
       "id": "RP2509024",
@@ -29081,14 +32514,31 @@
       "text": "Při předjíždění cyklisty ve vyobrazené dopravní situaci řidič oranžového vozidla:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=1",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/ffb824bac9e24c08a77d9141d6980197.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446821",
+            "text": "dodržel pravidla silničního provozu."
+          },
+          {
+            "id": "8446822",
+            "text": "nemusel dávat znamení o změně směru jízdy."
+          },
+          {
+            "id": "8446823",
+            "text": "nepoužil znamení o změně směru jízdy a zároveň nedodržel povinný bezpečný odstup od předjížděného cyklisty."
+          }
+        ],
+        "correctId": "8446823"
+      }
     },
     {
       "id": "RP2509025",
@@ -29097,14 +32547,31 @@
       "text": "Ve vyobrazené dopravní situaci:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=3",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/61b76f4e541943c2a1f6ace51556148f.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446824",
+            "text": "chodec nesmí vstoupit na přechod pro chodce."
+          },
+          {
+            "id": "8446825",
+            "text": "řidič (cyklista) musí zastavit vozidlo za vozidlem, které zastavilo před přechodem pro chodce, neboť řidič nesmí předjíždět na přechodu pro chodce a bezprostředně před ním."
+          },
+          {
+            "id": "8446826",
+            "text": "řidič vozidla z výhledu nesmí zastavit vozidlo před přechodem pro chodce."
+          }
+        ],
+        "correctId": "8446825"
+      }
     },
     {
       "id": "RP2509026",
@@ -29113,14 +32580,31 @@
       "text": "Ve vyobrazené dopravní situaci:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=3",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/5775af948bda4982ae29fcf86afb287c.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446827",
+            "text": "řidič dodávky nesmí použít směrové světlo před přechodem pro chodce."
+          },
+          {
+            "id": "8446828",
+            "text": "řidič (cyklista) nesmí předjíždět na přechodu pro chodce a bezprostředně před ním."
+          },
+          {
+            "id": "8446829",
+            "text": "chodec vstoupil na vozovku v době, kdy vozidlo muselo náhle změnit směr a rychlost jízdy a tím nerespektoval pravidla silničního provozu."
+          }
+        ],
+        "correctId": "8446828"
+      }
     },
     {
       "id": "RP2509027",
@@ -29129,14 +32613,31 @@
       "text": "Ve vyobrazené dopravní situaci řidič při jízdě podél zaparkovaných vozidel:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=2",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/3a654476b438471ea11c3b0e6c592de1.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446830",
+            "text": "je povinen předvídat možný výjezd vozidla nebo otevření dveří zaparkovaného vozidla a přizpůsobit tomu svou jízdu."
+          },
+          {
+            "id": "8446831",
+            "text": "musí vždy dodržet bezpečný boční odstup od zaparkovaných vozidel tak, aby měli řidiči zaparkovaných vozidel prostor pro bezpečné otevření dveří vozidla."
+          },
+          {
+            "id": "8446832",
+            "text": "je povinen zpomalením nebo zastavením umožnit vyjetí zaparkovaných vozidel."
+          }
+        ],
+        "correctId": "8446830"
+      }
     },
     {
       "id": "RP2509028",
@@ -29145,14 +32646,31 @@
       "text": "Které z vyobrazených rizik je nejzávažnější:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=2",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/696490bd5d8446d4980b67947fb1370e.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446833",
+            "text": "dva za sebou jedoucí cyklisté, kteří vytvořili překážku provozu."
+          },
+          {
+            "id": "8446834",
+            "text": "řidič dodávky, který zasahuje do protisměrného jízdního pruhu."
+          },
+          {
+            "id": "8446835",
+            "text": "protijedoucí předjíždějící osobní vozidlo."
+          }
+        ],
+        "correctId": "8446835"
+      }
     },
     {
       "id": "RP2509029",
@@ -29161,14 +32679,31 @@
       "text": "Řidič přijíždějící k zastávce autobusu:",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=55&pageSize=50&pagex=1",
       "groups": [],
-      "status": "disputed",
+      "status": "video",
       "media": [
         {
           "kind": "video",
           "url": "https://etesty.md.gov.cz/binary_content_storage/09fa5b126791486aa3e83fc8d0ffc7b8.mp4",
           "slot": "prompt"
         }
-      ]
+      ],
+      "videoPractice": {
+        "choices": [
+          {
+            "id": "8446836",
+            "text": "se nemusí zabývat děním v okolí autobusu, protože autobus zastavil v zastávkovém zálivu."
+          },
+          {
+            "id": "8446837",
+            "text": "nesmí zabrzdit před přechodem pro chodce, aby do něj nenarazil řidič jedoucí za ním."
+          },
+          {
+            "id": "8446838",
+            "text": "musí předvídat možný pohyb chodců před přední částí autobusu směrem do jízdní dráhy vozidel."
+          }
+        ],
+        "correctId": "8446838"
+      }
     }
   ]
 }

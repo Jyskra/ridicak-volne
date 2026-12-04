@@ -26,7 +26,8 @@ STATIC_IMAGE_FORMATS = {
     "image_gif": ("GIF", "gif"),
 }
 STATIC_IMAGE_STATUSES = {"jpeg-decoded", "png-decoded", "gif-decoded"}
-CHECKSUM = re.compile(r"[a-f0-9]{64}")
+CHECKSUM = re.compile(r"[a-fA-F0-9]{64}")
+FORMAT_ALIASES = {"video/mp4": "video_mp4"}
 FORMAT_CODE = re.compile(r"[a-z0-9_]{1,48}")
 IMAGE_LIMIT = 12 * 1024 * 1024
 MAX_IMAGE_PIXELS = 16_000_000
@@ -34,6 +35,8 @@ MAX_IMAGE_PIXELS = 16_000_000
 
 def describe_reference(online: list[dict], raw: dict, slot: str, choice_id: str | None) -> dict:
     format_code = raw.get("mediaFormatCode")
+    if isinstance(format_code, str):
+        format_code = FORMAT_ALIASES.get(format_code, format_code)
     if not isinstance(format_code, str) or not FORMAT_CODE.fullmatch(format_code):
         format_code = "unrecognized-format-code"
     mime = MEDIA_FORMATS.get(format_code)
@@ -55,7 +58,7 @@ def describe_reference(online: list[dict], raw: dict, slot: str, choice_id: str 
         "slot": slot,
         "choiceId": choice_id,
         "sourceUrl": url,
-        "officialSha256": expected_hash,
+        "officialSha256": expected_hash.lower(),
         "kind": kind,
         "format": format_code,
         "fullScreen": raw["isFullScreen"],

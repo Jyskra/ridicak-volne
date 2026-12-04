@@ -10,6 +10,8 @@ const output = join(root, "dist");
 const paths = [
   "index.html",
   "assets/app.css",
+  "assets/atkinson-hyperlegible-next.ttf",
+  "assets/atkinson-OFL.txt",
   "assets/app.mjs",
   "assets/model.mjs",
   "assets/releases.mjs",
