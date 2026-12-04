@@ -2,6 +2,7 @@ export const releases = [
   {
     date: "2026-12-04",
     app: [
+      "Modro-aqua vzhled a čitelnější písmo Atkinson Hyperlegible Next.",
       "Nový přehled pro skupinu B s tématy a pokrokem.",
       "Přepracované otázky, označování k návratu a přímý přehled chyb po tréninku.",
       "Zvětšování obrázků u ověřených obrazových otázek.",

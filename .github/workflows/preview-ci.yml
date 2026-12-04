@@ -23,7 +23,7 @@ jobs:
       - run: .venv/bin/python -m pip install playwright==1.60.0
       - name: Run browser flows in Chrome
         env:
-          CATALOGUE_SCREENSHOTS: ${{ github.head_ref == 'develop/full-catalogue' && '.work/catalogue-screenshots' || '' }}
+          CATALOGUE_SCREENSHOTS: ${{ github.head_ref == 'develop/aqua-and-catalogue' && '.work/catalogue-screenshots' || '' }}
         run: |
           if chrome=$(command -v google-chrome); then
             export CHROMIUM_PATH="$chrome"
@@ -32,7 +32,7 @@ jobs:
           fi
           .venv/bin/python tests/browser_smoke.py
       - name: Save review screenshots
-        if: github.head_ref == 'develop/full-catalogue'
+        if: github.head_ref == 'develop/aqua-and-catalogue'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: catalogue-screenshots

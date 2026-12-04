@@ -60,6 +60,7 @@ class BrowserSmokeTests(unittest.TestCase):
 
     def test_home_layout_and_assets_use_one_release(self):
         self.page.set_viewport_size({"width": 1365, "height": 850})
+        self.page.evaluate('document.fonts.ready')
         state = self.page.evaluate("""() => {
             const paths = [
                 document.querySelector('link[rel="stylesheet"]').href,
@@ -70,14 +71,18 @@ class BrowserSmokeTests(unittest.TestCase):
             ];
             return {
                 paths: paths.map((path) => new URL(path).pathname.split('/').slice(1, 3)),
-                paper: getComputedStyle(document.body).backgroundColor,
-                green: getComputedStyle(document.querySelector('.home-actions .primary')).backgroundColor,
+                canvas: getComputedStyle(document.body).backgroundColor,
+                primary: getComputedStyle(document.querySelector('.home-actions .primary')).backgroundColor,
+                font: getComputedStyle(document.body).fontFamily,
+                fontLoaded: [...document.fonts].some((font) => font.family === 'Atkinson Hyperlegible Next' && font.status === 'loaded'),
                 nav: getComputedStyle(document.querySelector('.site-nav')).display,
                 topics: getComputedStyle(document.querySelector('.topic-list')).listStyleType,
             };
         }""")
-        self.assertEqual(state["paper"], "rgb(246, 244, 237)")
-        self.assertEqual(state["green"], "rgb(25, 76, 59)")
+        self.assertEqual(state["canvas"], "rgb(241, 247, 250)")
+        self.assertEqual(state["primary"], "rgb(20, 85, 121)")
+        self.assertIn("Atkinson Hyperlegible Next", state["font"])
+        self.assertTrue(state["fontLoaded"])
         self.assertEqual(state["nav"], "flex")
         self.assertEqual(state["topics"], "none")
         self.assertEqual(state["paths"][0][0], "releases")
