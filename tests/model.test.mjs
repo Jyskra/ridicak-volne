@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  chooseAnswer, createSession, emptyProgress, expireSession, finishSession, progressSummary,
+  chooseAnswer, createSession, emptyProgress, expireSession, finishSession, prepareCatalogue, progressSummary,
   recordSession, remainingMs, sampleQuestions, scoreSession, validateDataset, validateProgress, validateSession,
 } from "../web/assets/model.mjs";
 
@@ -73,6 +73,36 @@ test("restores a session from an explicitly compatible practice release", () => 
   const updated = { ...dataset, version: "fixture-v2", compatibleVersions: [dataset.version] };
   assert.equal(validateSession(session, validateDataset(updated)), session);
   assert.throws(() => validateSession(session, { ...updated, compatibleVersions: [] }), TypeError);
+});
+
+test("keeps scoped sessions and previous revisions when adding the public catalogue", () => {
+  const practice = fixture();
+  practice.questions = practice.questions.slice(0, 1).map((question) => ({ ...question, id: "RP0601234" }));
+  const legacySession = start(practice, { count: 1 });
+  const confirmed = { ...practice.questions[0], points: 2, groups: ["B"], status: "ready" };
+  const other = { ...confirmed, id: "RP0601235", groups: [] };
+  const unavailable = {
+    id: "RP0601236", category: "safe-driving", points: 2, text: "Video question",
+    sourceUrl, groups: ["B"], status: "video",
+  };
+  const catalogue = {
+    schema: 1, version: "catalogue-v1", officialRelease: practice.officialRelease,
+    sourceUrl, examPoolComplete: false, compatibleVersions: [practice.version],
+    questions: [confirmed, other, unavailable],
+  };
+  const merged = prepareCatalogue(practice, catalogue);
+  assert.equal(merged.entries.length, 3);
+  assert.equal(merged.questions.length, 2);
+  assert.equal(validateSession(legacySession, merged), legacySession);
+  assert.deepEqual(start(merged, { ids: [confirmed.id] }).questionIds, [confirmed.id]);
+  assert.deepEqual(start(merged, { ids: [other.id] }).questionIds, [other.id]);
+  assert.throws(() => start(merged, { ids: [unavailable.id] }), RangeError);
+  assert.throws(() => prepareCatalogue(practice, {
+    ...catalogue, questions: [{ ...confirmed, revision: "changed" }, other, unavailable],
+  }), TypeError);
+  assert.throws(() => prepareCatalogue(practice, {
+    ...catalogue, questions: [confirmed, other, { ...unavailable, correctId: "A" }],
+  }), TypeError);
 });
 
 test("partial Fisher–Yates samples every ordered pair with equal probability", () => {

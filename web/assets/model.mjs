@@ -11,6 +11,12 @@ export const TOPICS = {
 const modes = new Set(["practice", "mistakes", "timed"]);
 const imagePath = /^\.\/media\/([a-f0-9]{64})\.(jpg|jpeg|png|gif|webp)$/;
 const completionStates = new Set(["submitted", "expired"]);
+const topicPoints = {
+  "road-rules": 2, "safe-driving": 2, "signs-signals": 1, "traffic-situations": 4,
+  "vehicle-conditions": 1, "related-regulations": 2, "first-aid": 1,
+};
+export const GROUPS = ["A", "B", "C", "D"];
+const catalogueStatuses = new Set(["ready", "missing", "disputed", "inactive", "video", "media", "layout"]);
 
 function isRecord(value) {
   if (value === null || typeof value !== "object") return false;
@@ -100,6 +106,56 @@ export function validateDataset(dataset) {
     }
   }
   return dataset;
+}
+
+export function prepareCatalogue(practice, catalogue) {
+  validateDataset(practice);
+  if (catalogue === null) {
+    const entries = practice.questions.map((question) => ({
+      ...question, points: topicPoints[question.category], groups: ["B"], status: "ready",
+    }));
+    return { ...practice, entries, questions: entries, fullCatalogue: false };
+  }
+  if (!isRecord(catalogue) || catalogue.schema !== schema || !isId(catalogue.version) ||
+      catalogue.officialRelease !== practice.officialRelease || !isOfficialUrl(catalogue.sourceUrl) ||
+      catalogue.examPoolComplete !== false || !Array.isArray(catalogue.questions) ||
+      !Array.isArray(catalogue.compatibleVersions) || !catalogue.compatibleVersions.includes(practice.version)) {
+    throw new TypeError("Invalid catalogue provenance");
+  }
+  const entries = new Map();
+  for (const question of catalogue.questions) {
+    if (!isRecord(question) || !/^[A-Z]{2}[0-9]{7}$/.test(question.id) || entries.has(question.id) ||
+        typeof question.text !== "string" || !Object.hasOwn(TOPICS, question.category) ||
+        ![1, 2, 4].includes(question.points) || !isOfficialUrl(question.sourceUrl) ||
+        !catalogueStatuses.has(question.status) || !Array.isArray(question.groups) ||
+        !question.groups.every((group) => GROUPS.includes(group)) ||
+        new Set(question.groups).size !== question.groups.length) {
+      throw new TypeError("Invalid catalogue entry");
+    }
+    if (question.status !== "ready" && (question.choices !== undefined || question.correctId !== undefined)) {
+      throw new TypeError("Unverified answers cannot enter the catalogue");
+    }
+    entries.set(question.id, question);
+  }
+  for (const previous of practice.questions) {
+    const current = entries.get(previous.id);
+    if (current?.status !== "ready" || !current.groups.includes("B") || current.revision !== previous.revision ||
+        current.text !== previous.text || current.correctId !== previous.correctId ||
+        JSON.stringify(current.choices) !== JSON.stringify(previous.choices)) {
+      throw new TypeError(`Catalogue changes a previously approved revision: ${previous.id}`);
+    }
+  }
+  return {
+    ...validateDataset({
+      ...practice,
+      version: catalogue.version,
+      sourceUrl: catalogue.sourceUrl,
+      compatibleVersions: catalogue.compatibleVersions,
+      questions: catalogue.questions.filter((question) => question.status === "ready"),
+    }),
+    entries: catalogue.questions,
+    fullCatalogue: true,
+  };
 }
 
 export function sampleQuestions(questions, count, random = Math.random) {
@@ -197,6 +253,7 @@ export function createSession(dataset, {
   random = Math.random,
   progress = emptyProgress(),
   category = null,
+  ids = null,
   id = newId(),
 } = {}) {
   if (!modes.has(mode) || !isId(id) || !isUnsignedInteger(now) || !isUnsignedInteger(count) || !count) {
@@ -213,7 +270,10 @@ export function createSession(dataset, {
   const eligible = mode === "mistakes"
     ? dataset.questions.filter((question) => currentProgress(progress, question)?.lastCorrect === false)
     : dataset.questions;
-  const pool = category === null ? eligible : eligible.filter((question) => question.category === category);
+  if (ids !== null && !Array.isArray(ids)) throw new TypeError("Invalid practice question selection");
+  const selectedIds = ids === null ? null : new Set(ids);
+  const pool = eligible.filter((question) => (category === null || question.category === category) &&
+    (selectedIds === null || selectedIds.has(question.id)));
   if (!pool.length) throw new RangeError("No eligible questions");
 
   const questionIds = sampleQuestions(pool, Math.min(count, pool.length), random).map(({ id: questionId }) => questionId);

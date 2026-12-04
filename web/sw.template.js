@@ -1,6 +1,7 @@
 const CACHE_PREFIX = "ridicak-volne-preview-";
 const CACHE = CACHE_PREFIX + "__BUILD_HASH__";
 const FILES = __BUILD_FILES__;
+const MEDIA = new Set(__BUILD_MEDIA__);
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
@@ -39,9 +40,15 @@ self.addEventListener("fetch", (event) => {
     })());
     return;
   }
-  if (!FILES.includes(path)) return;
+  if (!FILES.includes(path) && !MEDIA.has(path)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    return await cache.match(path) ?? await fetch(request);
+    const cached = await cache.match(path);
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (MEDIA.has(path) && response.ok && response.headers.get("Content-Type")?.startsWith("image/")) {
+      await cache.put(path, response.clone()).catch(() => {});
+    }
+    return response;
   })());
 });

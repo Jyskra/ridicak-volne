@@ -28,7 +28,10 @@ class BrowserSmokeTests(unittest.TestCase):
         directory = ROOT / "dist"
         dataset = json.loads((ROOT / "web/data/practice.json").read_text(encoding="utf-8"))
         cls.dataset = dataset
-        cls.questions = {question["id"]: question for question in dataset["questions"]}
+        catalogue_path = ROOT / "web/data/catalogue.json"
+        cls.catalogue = json.loads(catalogue_path.read_text(encoding="utf-8")) if catalogue_path.exists() else None
+        playable = [q for q in cls.catalogue["questions"] if q["status"] == "ready"] if cls.catalogue else dataset["questions"]
+        cls.questions = {question["id"]: question for question in playable}
         handler = partial(QuietHandler, directory=directory)
         cls.server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
         Thread(target=cls.server.serve_forever, daemon=True).start()
@@ -68,7 +71,7 @@ class BrowserSmokeTests(unittest.TestCase):
             return {
                 paths: paths.map((path) => new URL(path).pathname.split('/').slice(1, 3)),
                 paper: getComputedStyle(document.body).backgroundColor,
-                green: getComputedStyle(document.querySelector('.home-sign')).backgroundColor,
+                green: getComputedStyle(document.querySelector('.home-actions .primary')).backgroundColor,
                 nav: getComputedStyle(document.querySelector('.site-nav')).display,
                 topics: getComputedStyle(document.querySelector('.topic-list')).listStyleType,
             };
@@ -127,7 +130,7 @@ class BrowserSmokeTests(unittest.TestCase):
         self.assertFalse(self.errors)
 
     def test_timed_session_does_not_pause_and_expires_on_reload(self):
-        self.page.get_by_role("link", name="Zkouška nanečisto", exact=True).click()
+        self.page.get_by_role("link", name="Trénink na čas", exact=True).click()
         self.page.get_by_role("button", name="Spustit časovaný trénink").click()
         expect(self.page.get_by_role("link", name="Co se změnilo")).to_be_hidden()
         self.answer()
@@ -214,6 +217,7 @@ class BrowserSmokeTests(unittest.TestCase):
         context.route("**/data/practice.json", lambda route: route.fulfill(
             json={**self.dataset, "questions": [question]},
         ))
+        context.route("**/data/catalogue.json", lambda route: route.fulfill(body="null", content_type="application/json"))
         context.route(f"**/{checksum}.png", lambda route: route.fulfill(body=image_bytes, content_type="image/png"))
         page = context.new_page()
         page.goto(self.origin)
@@ -242,7 +246,7 @@ class BrowserSmokeTests(unittest.TestCase):
 
     def test_published_images_load_from_the_offline_cache(self):
         examples = {}
-        for question in self.questions.values():
+        for question in self.dataset["questions"]:
             if "image" in question:
                 examples.setdefault("Obrázek k zadání", question["id"])
             for index, choice in enumerate(question["choices"]):
@@ -268,6 +272,73 @@ class BrowserSmokeTests(unittest.TestCase):
             dialog.get_by_role("button", name="Zavřít").click()
             expect(dialog).to_be_hidden()
         self.assertFalse(self.errors)
+
+    def test_catalogue_distinguishes_group_and_source_only_entries(self):
+        if not self.catalogue:
+            self.skipTest("Full catalogue has not been generated")
+        unknown = next(q for q in self.catalogue["questions"] if q["status"] == "ready" and not q["groups"])
+        unavailable = next(q for q in self.catalogue["questions"] if q["status"] != "ready")
+        self.page.get_by_role("link", name="Katalog všech otázek", exact=False).click()
+        query = self.page.get_by_role("searchbox", name="Najít otázku")
+        self.page.get_by_label("Ověřená skupina").select_option("unknown")
+        query.fill(unknown["id"])
+        self.page.locator(".catalogue-item summary").click()
+        expect(self.page.get_by_text("Skupina neověřená", exact=True).last).to_be_visible()
+        expect(self.page.get_by_role("button", name="Procvičit otázku")).to_be_enabled()
+        self.page.get_by_label("Ověřená skupina").select_option("B")
+        expect(self.page.locator("#catalogue-count")).to_have_text("0 otázek")
+        self.page.get_by_label("Ověřená skupina").select_option("all")
+        query.fill(unavailable["id"])
+        self.page.locator(".catalogue-item summary").click()
+        expect(self.page.get_by_role("link", name="Otevřít v oficiálních eTestech")).to_be_visible()
+        expect(self.page.get_by_role("button", name="Procvičit z výběru")).to_be_disabled()
+        expect(self.page.get_by_role("button", name="Procvičit otázku")).to_have_count(0)
+
+    def test_image_question_and_review_at_supported_widths(self):
+        question = next((q for q in self.questions.values() if q.get("image")), None)
+        if question is None:
+            self.skipTest("The current build has no real question images")
+        wrong = next(choice for choice in question["choices"] if choice["id"] != question["correctId"])
+        captures = os.environ.get("CATALOGUE_SCREENSHOTS")
+        for width in (360, 390, 768, 1440):
+            with self.subTest(width=width), self.browser.new_context(
+                viewport={"width": width, "height": 900}, service_workers="block",
+            ) as context:
+                page = context.new_page()
+                errors = []
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                page.goto(self.origin)
+                expect(page.get_by_role("heading", level=1)).to_contain_text("Příprava na řidičák")
+                if captures and width in (390, 1440):
+                    path = Path(captures)
+                    path.mkdir(parents=True, exist_ok=True)
+                    suffix = "mobil" if width == 390 else "desktop"
+                    page.screenshot(path=path / f"Ridicak-volne-{suffix}.png", full_page=True)
+                self.assert_fits(page)
+                page.get_by_role("link", name="Otázky", exact=True).click()
+                page.get_by_role("searchbox", name="Najít otázku").fill(question["id"])
+                page.locator(".catalogue-item summary").click()
+                expect(page.get_by_role("button", name="Procvičit otázku")).to_be_visible()
+                self.assert_fits(page)
+                page.get_by_role("button", name="Procvičit otázku").click()
+                image = page.get_by_role("img", name="Obrázek k zadání")
+                expect(image).to_be_visible()
+                page.wait_for_function("document.querySelector('.question-media img').naturalWidth > 0")
+                page.get_by_role("button", name="Zvětšit · obrázek k zadání").click()
+                expect(page.get_by_role("dialog")).to_be_visible()
+                page.keyboard.press("Escape")
+                page.locator(f'[data-action="answer"][data-value="{wrong["id"]}"]').click()
+                expect(page.get_by_role("status")).to_contain_text("Chybná odpověď")
+                self.assert_fits(page)
+                page.get_by_role("button", name="Odevzdat", exact=True).click()
+                expect(page.get_by_role("heading", name="Výsledek tréninku")).to_be_visible()
+                page.get_by_role("button", name="Přejít k chybným otázkám").click()
+                expect(page.get_by_role("heading", name="Chybné otázky")).to_be_focused()
+                self.assert_fits(page)
+                self.assertFalse(errors)
+
+    def assert_fits(self, page):
+        self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"))
 
 
 if __name__ == "__main__":
