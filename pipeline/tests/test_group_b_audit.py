@@ -79,6 +79,23 @@ def record_source(payload):
 
 
 class GroupBAuditTests(unittest.TestCase):
+    def test_only_still_gif_images_are_accepted(self):
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("Pillow is unavailable")
+
+        first = Image.new("RGB", (12, 8), "white")
+        second = Image.new("RGB", (12, 8), "black")
+        still = BytesIO()
+        first.save(still, format="GIF")
+        self.assertEqual(still_image_dimensions(still.getvalue(), "image_gif"), (12, 8))
+
+        animated = BytesIO()
+        first.save(animated, format="GIF", save_all=True, append_images=[second], duration=100)
+        with self.assertRaisesRegex(SourceError, "Animated images"):
+            still_image_dimensions(animated.getvalue(), "image_gif")
+
     def test_existing_text_hash_and_exact_stable_answers_are_preserved(self):
         online = bulletin()
         row, question = audit.audit_record(

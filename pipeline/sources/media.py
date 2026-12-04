@@ -17,13 +17,15 @@ from pipeline.sources.lesson import MEDIA_LIMIT, QUESTION_URL
 MEDIA_FORMATS = {
     "image_jpg": ("image", "image/jpeg"),
     "image_png": ("image", "image/png"),
+    "image_gif": ("image", "image/gif"),
     "video_mp4": ("video", "video/mp4"),
 }
 STATIC_IMAGE_FORMATS = {
     "image_jpg": ("JPEG", "jpg"),
     "image_png": ("PNG", "png"),
+    "image_gif": ("GIF", "gif"),
 }
-STATIC_IMAGE_STATUSES = {"jpeg-decoded", "png-decoded"}
+STATIC_IMAGE_STATUSES = {"jpeg-decoded", "png-decoded", "gif-decoded"}
 CHECKSUM = re.compile(r"[a-f0-9]{64}")
 FORMAT_CODE = re.compile(r"[a-z0-9_]{1,48}")
 IMAGE_LIMIT = 12 * 1024 * 1024
