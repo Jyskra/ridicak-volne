@@ -482,7 +482,7 @@ progress::-moz-progress-bar { border-radius: var(--tile-radius); background: var
   padding: .42rem;
   overflow: hidden;
   border: 1px solid var(--outline);
-  border-radius: var(--panel-radius);
+  border-radius: var(--control-radius);
   background: var(--surface);
   color: var(--primary);
   font-size: .83rem;
