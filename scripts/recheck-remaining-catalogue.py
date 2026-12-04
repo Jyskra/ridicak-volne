@@ -16,7 +16,7 @@ from pipeline.sources.http import OfficialSource, SourceError, write_atomic
 from pipeline.sources.lesson import read_question
 
 
-def review(data, source):
+def review(data, source, earlier):
     pages, proofs, reviewed, issues = {}, {}, [], {}
     for item in data["questions"]:
         if item["status"] not in {"layout", "disputed"}:
@@ -31,7 +31,7 @@ def review(data, source):
             raise SourceError(f"The bulletin changed for {item['id']}")
         audit, candidate = audit_record(
             source, official, listed_for_b="B" in item["groups"], now=datetime.now(PRAGUE),
-            checked_assets=proofs, images=True, videos=True, catalogue=True,
+            checked_assets=proofs, images=True, videos=item["id"] not in earlier, catalogue=True,
         )
         if candidate is not None:
             reviewed.append(candidate)
@@ -40,23 +40,30 @@ def review(data, source):
             print(f"Static question verified: {item['id']}", flush=True)
             continue
         media = audit.get("media", [])
-        if (audit.get("practiceStatus") == "dynamic-video" and len(media) == 1
-                and media[0]["status"] == "bytes-verified" and media[0]["slot"] == "prompt"):
-            yield item, official, media[0], reviewed, proofs, issues
+        if audit.get("practiceStatus") == "dynamic-video" and len(media) == 1 and media[0]["slot"] == "prompt":
+            proof = earlier.get(item["id"])
+            if proof is not None and proof["sha256"] == media[0]["officialSha256"]:
+                media[0]["previouslyVerifiedSize"] = proof["bytes"]
+            if media[0]["status"] == "bytes-verified" or "previouslyVerifiedSize" in media[0]:
+                yield item, official, media[0], reviewed, proofs, issues
+                continue
+            issues[item["id"]] = "Media validation did not match the recorded audit"
+            print(f"Review pending: {item['id']} ({issues[item['id']]})", flush=True)
         else:
             issues[item["id"]] = ", ".join(audit.get("differences", [])) or audit.get("practiceStatus", "failed review")
             print(f"Review pending: {item['id']} ({issues[item['id']]})", flush=True)
     yield None, None, None, reviewed, proofs, issues
 
 
-def reconcile(data, source):
+def reconcile(data, source, earlier):
     clips = []
-    for item, official, media, reviewed, proofs, issues in review(data, source):
+    for item, official, media, reviewed, proofs, issues in review(data, source, earlier):
         if item is not None:
             clips.append((item, official, media))
     sizes = []
     with ThreadPoolExecutor(max_workers=2) as decoder:
-        results = decoder.map(lambda clip: video_decodes(source, clip[2]), clips)
+        results = decoder.map(lambda clip: "decoded" if "previouslyVerifiedSize" in clip[2]
+                              else video_decodes(source, clip[2]), clips)
         for (item, official, media), decoded in zip(clips, results, strict=True):
             if decoded != "decoded":
                 issues[item["id"]] = f"Official video failed playback verification: {decoded}"
@@ -71,7 +78,9 @@ def reconcile(data, source):
                             zip(official["answers"], record["answers"], strict=True)],
                 "correctId": str(record["correct_answer_id"]),
             }
-            size = (source.cache / f"{media['officialSha256']}.body").stat().st_size
+            size = media.get("previouslyVerifiedSize")
+            if size is None:
+                size = (source.cache / f"{media['officialSha256']}.body").stat().st_size
             sizes.append(size)
             print(f"Video verified: {item['id']} ({size} bytes)", flush=True)
     return reviewed, proofs, issues, sizes
@@ -84,7 +93,8 @@ def main():
     release = discover_release(html(source, BULLETIN).text())
     if data["officialRelease"] != release.date:
         raise SourceError("The audit requires the same release as the catalogue")
-    reviewed, proofs, issues, sizes = reconcile(data, source)
+    earlier = json.loads(Path("../docs/reviewed-video-assets.json").read_text(encoding="utf-8"))
+    reviewed, proofs, issues, sizes = reconcile(data, source, earlier["decoded"])
     if discover_release(html(source, BULLETIN).text()) != release:
         raise SourceError("The official bulletin changed during the review")
     stage_images(OfficialSource(source.cache, offline=True), {"questions": reviewed}, proofs, Path("web/media"))

@@ -1,4 +1,4 @@
-name: Recheck the last catalogue entries
+name: Recheck remaining questions against retained media proofs
 on:
   push:
     branches: [audit/catalogue-playback]
