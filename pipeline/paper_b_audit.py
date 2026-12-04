@@ -118,6 +118,7 @@ def parse_slots(text_pages: list[str], key: list[int]) -> list[PaperSlot]:
         raise SourceError("The official paper sample does not contain a complete answer key")
 
     questions: list[tuple[int, int, list[str], list[list[str]]]] = []
+    ambiguous_choice_layouts = set()
     for page in text_pages:
         for line in page.splitlines():
             value = line.strip()
@@ -127,11 +128,11 @@ def parse_slots(text_pages: list[str], key: list[int]) -> list[PaperSlot]:
             if header:
                 questions.append((int(header[1]), int(header[2]), [header[3]], []))
             elif questions:
-                _, _, prompt, answers = questions[-1]
+                ordinal, _, prompt, answers = questions[-1]
                 option = CHOICE.fullmatch(value)
                 if option:
                     if ord(option[1].lower()) - ord("a") != len(answers):
-                        raise SourceError("Paper answer labels are missing, ambiguous or unordered")
+                        ambiguous_choice_layouts.add(ordinal)
                     answers.append([option[2]])
                 elif answers:
                     answers[-1].append(value)
@@ -142,10 +143,13 @@ def parse_slots(text_pages: list[str], key: list[int]) -> list[PaperSlot]:
 
     slots = []
     for index, ((ordinal, score, prompt, answers), (category, points)) in enumerate(zip(questions, SLOTS, strict=True)):
-        if ordinal != index + 1 or score != points or len(answers) not in {2, 3} or key[index] >= len(answers):
-            raise SourceError("Paper question ordinals, official points or choice counts do not match")
+        if ordinal != index + 1 or score != points:
+            raise SourceError(f"Paper question ordinal or point value differs at slot {index + 1}")
+        choices = ()
+        if ordinal not in ambiguous_choice_layouts and len(answers) in {2, 3} and 0 <= key[index] < len(answers):
+            choices = tuple(display_text(" ".join(answer)) for answer in answers)
         slots.append(PaperSlot(ordinal, category, points, display_text(" ".join(prompt)),
-                               tuple(display_text(" ".join(answer)) for answer in answers), key[index]))
+                               choices, key[index]))
     return slots
 
 
@@ -201,6 +205,9 @@ def audit_paper(source: OfficialSource, expected_release: str | None = None) -> 
     active_at = datetime.fromisoformat(paper.retrieved_at).astimezone(PRAGUE)
     for slot in slots:
         row = {"ordinal": slot.ordinal, "category": slot.category, "points": slot.points}
+        if not slot.text or not slot.choices or not all(slot.choices):
+            rows.append({**row, "status": "choice-layout-unresolved"})
+            continue
         candidates = signatures[(slot.category, slot.points, slot.text, slot.choices)]
         if len(candidates) != 1:
             rows.append({**row, "status": "ambiguous" if candidates else "no-exact-bulletin-match"})
