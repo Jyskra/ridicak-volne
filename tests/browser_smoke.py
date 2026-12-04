@@ -348,8 +348,14 @@ class BrowserSmokeTests(unittest.TestCase):
             entry["image"]["src"] for question in self.questions.values() if "B" in question["groups"]
             for entry in [question, *question["choices"]] if "image" in entry
         }
-        question = next((q for q in self.questions.values()
-                         if q.get("image") and q["image"]["src"] not in b_images), None)
+        catalogue_images = [
+            question for question in self.questions.values()
+            if question.get("image") and question["image"]["src"] not in b_images
+        ]
+        question = next(
+            (question for question in catalogue_images if question["image"]["src"].endswith(".gif")),
+            catalogue_images[0] if catalogue_images else None,
+        )
         if question is None:
             self.skipTest("The current build has no catalogue-only prompt images")
         image_path = question["image"]["src"]

@@ -5,9 +5,14 @@ Official edition 2026-10-08. [Electronic bulletin](https://etesty.md.gov.cz/ro/B
 - Bulletin codes found: 1136
 - Available for practice: 925
 - Confirmed Group B memberships: 114 (111 playable)
+- Missing structured records: 0
 - Source-only catalogue entries: 211
-- Conflicting records: 26
+  - Video and playback review: 178
+  - Presentation settings: 7
+  - Conflicting or unverifiable records: 26
 - Video decoding: {"decoded": 178}
+
+The audit matched the two online bulletin listings and compared every listed record with the structured practice response. The follow-up GIF check promoted 29 questions after verifying the official checksums and decoding each still image. Video files passed local decoding. The catalogue links to official eTesty for the records below.
 
 Catalogue coverage and verified Group B membership have separate scopes. The paper sample provides positive evidence only for exact unchanged items. The full Group B exam pool is unconfirmed.
 
