@@ -6,7 +6,7 @@ Svobodná aplikace pro přípravu na české teoretické zkoušky v autoškole. 
 
 ## Zkušební verze
 
-Větev `preview` obsahuje 65 oficiálních textových otázek ze zásad bezpečné jízdy pro skupinu B. Nabízí rychlé procvičování, trénink na čas, opakování chyb, katalog, pokrok a offline použití po prvním načtení. Úplná zkouška skupiny B zůstává podmíněná validací databáze a médií.
+Zkušební verze obsahuje ověřený výběr oficiálních otázek pro skupinu B. Rozsah a vydání věstníku najdeš v aplikaci pod „Nápověda a zdroje“. Nabízí procvičování s okamžitou zpětnou vazbou, časovaný trénink, opakování chyb, katalog a offline použití po prvním načtení. Úplná zkouška skupiny B zůstává podmíněná ověřením rozsahu databáze a médií.
 
 ### Cloudflare Pages
 

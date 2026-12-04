@@ -132,8 +132,10 @@ class BrowserSmokeTests(unittest.TestCase):
         expect(self.page.get_by_role("heading", level=1)).to_contain_text("Příprava na řidičák")
         self.page.get_by_role("link", name="Co se změnilo").click()
         expect(self.page.get_by_role("heading", name="Co se změnilo")).to_be_visible()
-        expect(self.page.locator(".release-entry")).to_have_count(2)
-        expect(self.page.locator(".release-entry").first.get_by_role("heading", name="Sada otázek")).to_be_visible()
+        latest = self.page.locator(".release-entry").first
+        expect(latest.locator("time")).to_be_visible()
+        expect(latest.get_by_role("heading", name="Aplikace")).to_be_visible()
+        expect(latest.get_by_role("heading", name="Sada otázek")).to_be_visible()
         self.page.get_by_role("link", name="Řidičák volně – domů").click()
         self.page.get_by_role("button", name="Začít procvičovat").click()
         self.answer()
