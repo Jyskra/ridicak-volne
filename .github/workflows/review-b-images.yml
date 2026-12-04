@@ -1,0 +1,48 @@
+name: Review verified Group B practice images
+on:
+  push:
+    branches: [audit/verified-b-images]
+    paths: [.github/workflows/review-b-images.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -m venv .venv
+      - run: .venv/bin/python -m pip install -r requirements-pipeline.txt Pillow==13.0.0
+      - name: Reconcile the official Group B lesson and verify media
+        run: |
+          .venv/bin/python -m pipeline.group_b_audit --report .work/scoped-report.json --candidate .work/scoped-candidate.json --asset-dir .work/scoped-assets --expected-release 2026-10-08 --verify-images --verify-videos
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: develop/textbook-and-question-audit
+          path: release
+          persist-credentials: false
+      - name: Stage checked still images and test the review build
+        run: |
+          set -euo pipefail
+          .venv/bin/python -m pipeline.stage_b_review
+          cd release
+          node --test tests/model.test.mjs
+          node scripts/build.mjs
+      - name: Send the verified changes to the draft review branch
+        env:
+          REVIEW_PUSH_TOKEN: ${{ github.token }}
+        working-directory: release
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- web/data/practice.json; then
+            exit 0
+          fi
+          git add -- web/data/practice.json web/media web/assets/releases.mjs
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Expand practice with verified official still-image questions'
+          auth="$(printf 'x-access-token:%s' "$REVIEW_PUSH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" git push origin HEAD:refs/heads/develop/textbook-and-question-audit
