@@ -1,9 +1,9 @@
 name: Preview build
 on:
   push:
-    branches: [preview]
+    branches: [main, preview]
   pull_request:
-    branches: [preview]
+    branches: [main, preview]
 
 permissions:
   contents: read

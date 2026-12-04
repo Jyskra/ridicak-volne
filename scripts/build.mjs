@@ -41,13 +41,19 @@ const hash = createHash("sha256");
 for (const file of files) hash.update(file);
 hash.update(template);
 const version = hash.digest("hex").slice(0, 16);
+const releasePath = `releases/${version}`;
+const publishedPaths = paths.map((path) =>
+  path.startsWith("assets/") || path.startsWith("data/") ? `${releasePath}/${path}` : path,
+);
+const index = paths.indexOf("index.html");
+files[index] = Buffer.from(files[index].toString("utf8").replaceAll("./assets/", `./${releasePath}/assets/`));
 
-for (const [index, path] of paths.entries()) {
+for (const [index, path] of publishedPaths.entries()) {
   const target = join(output, path);
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, files[index]);
 }
-const cachedPaths = paths.filter((path) => path !== "_headers").map((path) => "./" + path);
+const cachedPaths = publishedPaths.filter((path) => path !== "_headers").map((path) => "./" + path);
 const worker = template
   .replace("__BUILD_HASH__", version)
   .replace("__BUILD_FILES__", JSON.stringify(["./", ...cachedPaths]));

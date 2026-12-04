@@ -121,35 +121,46 @@ function topicRows() {
   return `<ul class="topic-list">${Object.entries(TOPICS).map(([id, label]) => {
     const count = counts.get(id);
     return count
-      ? `<li class="topic-row"><button type="button" class="button" data-action="start" data-value="practice:10:${id}"><span>${label}</span> <span>${count}</span></button></li>`
-      : `<li class="topic-row"><span>${label}</span><small>Ověřuje se</small></li>`;
+      ? `<li class="topic-row"><button type="button" class="topic-action" data-action="start" data-value="practice:10:${id}">
+        <span>${label}</span>
+        <span class="topic-end"><span class="topic-count">${count}<span class="sr-only"> otázek</span></span><span aria-hidden="true">→</span></span>
+      </button></li>`
+      : `<li class="topic-row"><div class="topic-unavailable"><span>${label}</span><small>Ověřuje se</small></div></li>`;
   }).join("")}</ul>`;
 }
 
 function dashboard() {
   const active = state.session?.status === "active";
   const label = active || state.progress.history.length ? "Pokračovat v procvičování" : "Začít procvičovat";
+  const { seen, total } = progressSummary(state.progress, dataset);
   return `<section class="home-intro">
-    <p class="eyebrow">Autoškola · skupina B</p>
-    <h1 tabindex="-1">Příprava na řidičák</h1>
-    <p>Procvičuj si ověřené otázky z eTestů vlastním tempem.</p>
-    <div class="home-actions">
-      ${active
-        ? `<a class="button primary" href="#lekce">${label}</a>`
-        : button(label, "start", { primary: true, value: "practice:10" })}
-      <div class="home-links">
-        <a href="#zkouska">Zkouška nanečisto</a>
-        <a href="#chyby">Procvičit chyby</a>
+    <div class="home-copy">
+      <p class="eyebrow">Autoškola · skupina B</p>
+      <h1 tabindex="-1">Příprava na řidičák</h1>
+      <p>Procvičuj si ověřené otázky z eTestů vlastním tempem.</p>
+      <div class="home-actions">
+        ${active
+          ? `<a class="button primary" href="#lekce">${label}</a>`
+          : button(label, "start", { primary: true, value: "practice:10" })}
+        <div class="home-links">
+          <a href="#zkouska">Zkouška nanečisto</a>
+          <a href="#chyby">Procvičit chyby</a>
+        </div>
       </div>
+    </div>
+    <div class="home-sign">
+      <span class="sign-road" aria-hidden="true"></span>
+      <p><strong>${total}</strong><span>ověřených otázek</span></p>
     </div>
   </section>
   <div class="textbook-grid">
-    <section aria-labelledby="temata">
+    <section class="textbook-panel" aria-labelledby="temata">
       <header class="section-header"><h2 id="temata">Témata</h2><a href="#otazky">Katalog otázek</a></header>
       ${topicRows()}
     </section>
-    <section aria-labelledby="prehled-pokroku">
+    <section class="textbook-panel home-progress" aria-labelledby="prehled-pokroku">
       <header class="section-header"><h2 id="prehled-pokroku">Tvůj pokrok</h2><a href="#pokrok">Historie</a></header>
+      <progress class="progress-track" value="${seen}" max="${total}" aria-label="Probrané otázky"></progress>
       ${progressRows()}
     </section>
   </div>`;
@@ -620,7 +631,7 @@ async function init() {
   render();
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register(new URL("../sw.js", import.meta.url)).catch(() => {
+    navigator.serviceWorker.register(new URL("./sw.js", document.baseURI)).catch(() => {
       if (route() === "projekt") {
         notice = "Offline režim se v tomto prohlížeči nepodařilo zapnout.";
         render();

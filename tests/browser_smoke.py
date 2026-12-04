@@ -26,7 +26,7 @@ class BrowserSmokeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         directory = ROOT / "dist"
-        dataset = json.loads((directory / "data/practice.json").read_text(encoding="utf-8"))
+        dataset = json.loads((ROOT / "web/data/practice.json").read_text(encoding="utf-8"))
         cls.dataset = dataset
         cls.questions = {question["id"]: question for question in dataset["questions"]}
         handler = partial(QuietHandler, directory=directory)
@@ -54,6 +54,32 @@ class BrowserSmokeTests(unittest.TestCase):
 
     def state(self):
         return self.page.evaluate("(key) => JSON.parse(localStorage.getItem(key))", STORAGE_KEY)
+
+    def test_home_layout_and_assets_use_one_release(self):
+        self.page.set_viewport_size({"width": 1365, "height": 850})
+        state = self.page.evaluate("""() => {
+            const paths = [
+                document.querySelector('link[rel="stylesheet"]').href,
+                document.querySelector('script[type="module"]').src,
+                performance.getEntriesByType('resource').find(
+                    (entry) => entry.name.endsWith('/data/practice.json')
+                ).name,
+            ];
+            return {
+                paths: paths.map((path) => new URL(path).pathname.split('/').slice(1, 3)),
+                paper: getComputedStyle(document.body).backgroundColor,
+                green: getComputedStyle(document.querySelector('.home-sign')).backgroundColor,
+                nav: getComputedStyle(document.querySelector('.site-nav')).display,
+                topics: getComputedStyle(document.querySelector('.topic-list')).listStyleType,
+            };
+        }""")
+        self.assertEqual(state["paper"], "rgb(246, 244, 237)")
+        self.assertEqual(state["green"], "rgb(25, 76, 59)")
+        self.assertEqual(state["nav"], "flex")
+        self.assertEqual(state["topics"], "none")
+        self.assertEqual(state["paths"][0][0], "releases")
+        self.assertRegex(state["paths"][0][1], r"^[a-f0-9]{16}$")
+        self.assertTrue(all(path == state["paths"][0] for path in state["paths"]))
 
     def answer(self, *, correctly=True):
         state = self.state()

@@ -3,7 +3,11 @@ const CACHE = CACHE_PREFIX + "__BUILD_HASH__";
 const FILES = __BUILD_FILES__;
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(FILES.map((path) => new Request(path, { cache: "reload" })));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", (event) => {
@@ -24,10 +28,20 @@ self.addEventListener("fetch", (event) => {
   const scope = new URL(self.registration.scope);
   if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
   const path = "./" + url.pathname.slice(scope.pathname.length);
-  const entry = request.mode === "navigate" ? "./" : path;
-  if (!FILES.includes(entry)) return;
+  if (request.mode === "navigate") {
+    event.respondWith((async () => {
+      try {
+        return await fetch(request, { cache: "no-cache" });
+      } catch {
+        const cache = await caches.open(CACHE);
+        return await cache.match("./") ?? Response.error();
+      }
+    })());
+    return;
+  }
+  if (!FILES.includes(path)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    return await cache.match(entry) ?? await fetch(request);
+    return await cache.match(path) ?? await fetch(request);
   })());
 });
