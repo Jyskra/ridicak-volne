@@ -1,0 +1,44 @@
+name: Verify additional official still images
+on:
+  push:
+    branches: [audit/full-catalogue]
+    paths: [.github/workflows/catalogue-still-images.yml]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: develop/full-catalogue
+          path: release
+          persist-credentials: false
+      - name: Reconcile required images against eTesty
+        working-directory: release
+        run: |
+          set -euo pipefail
+          python3 -m pip install -r requirements-pipeline.txt Pillow==13.0.0
+          python3 -m unittest discover -s pipeline/tests -q
+          PYTHONPATH=. python3 ../scripts/recheck-official-gifs.py
+          node --test tests/model.test.mjs
+          node scripts/build.mjs
+      - name: Commit only the reviewed catalogue projection and verified still images
+        working-directory: release
+        env:
+          CATALOGUE_PUSH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -- web/data/catalogue.json web/media docs/CATALOGUE_AUDIT.md
+          git diff --cached --check
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add official questions with verified still GIFs'
+          auth="$(printf 'x-access-token:%s' "$CATALOGUE_PUSH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" git push origin HEAD:refs/heads/develop/full-catalogue
