@@ -697,8 +697,8 @@ async function init() {
     catalogueEntries = new Map(dataset.entries.map((question) => [question.id, question]));
     groupBIds = dataset.questions.filter(({ groups }) => groups.includes("B")).map(({ id }) => id);
     const date = footer.querySelector("time");
-    date.dateTime = dataset.officialRelease;
-    date.textContent = dateFormat.format(new Date(dataset.officialRelease + "T12:00:00Z"));
+    date.dateTime = releases[0].date;
+    date.textContent = dateFormat.format(new Date(date.dateTime + "T12:00:00Z"));
   } catch {
     main.innerHTML = `${heading("Otázky se nepodařilo načíst", "Zkontroluj připojení a zkus stránku načíst znovu.")}
       ${button("Načíst znovu", "reload", { primary: true })}`;
