@@ -1,0 +1,48 @@
+name: Recheck the last catalogue entries
+on:
+  push:
+    branches: [audit/catalogue-playback]
+    paths: [.github/workflows/recheck-remaining-catalogue.yml]
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: develop/aqua-and-catalogue
+          path: release
+          persist-credentials: false
+      - name: Install decoder
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Verify the last catalogue entries
+        working-directory: release
+        run: |
+          set -euo pipefail
+          python3 -m pip install -r requirements-pipeline.txt Pillow==13.0.0
+          python3 -m unittest discover -s pipeline/tests -q
+          PYTHONPATH=. python3 ../scripts/recheck-remaining-catalogue.py
+          node scripts/build.mjs
+      - name: Commit only the verified catalogue data
+        working-directory: release
+        env:
+          VIDEO_CATALOGUE_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -- web/data/catalogue.json web/media docs/CATALOGUE_AUDIT.md
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Complete the catalogue with verified modern clips and static questions'
+          auth="$(printf 'x-access-token:%s' "$VIDEO_CATALOGUE_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" git push origin HEAD:refs/heads/develop/aqua-and-catalogue
