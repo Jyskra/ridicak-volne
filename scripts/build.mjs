@@ -12,6 +12,7 @@ const paths = [
   "assets/app.css",
   "assets/app.mjs",
   "assets/model.mjs",
+  "assets/releases.mjs",
   "data/practice.json",
   "icons/icon-192.png",
   "icons/icon-512.png",
@@ -21,6 +22,20 @@ const paths = [
 
 const files = await Promise.all(paths.map((path) => readFile(join(input, path))));
 const dataset = validateDataset(JSON.parse(files[paths.indexOf("data/practice.json")]));
+const images = new Map();
+for (const question of dataset.questions) {
+  for (const { image } of [question, ...question.choices]) {
+    if (image) images.set(image.src.slice(2), image.sha256);
+  }
+}
+for (const [path, expectedHash] of images) {
+  const file = await readFile(join(input, path));
+  if (createHash("sha256").update(file).digest("hex") !== expectedHash) {
+    throw new Error(`Question image has changed: ${path}`);
+  }
+  paths.push(path);
+  files.push(file);
+}
 const template = await readFile(join(input, "sw.template.js"), "utf8");
 const hash = createHash("sha256");
 for (const file of files) hash.update(file);

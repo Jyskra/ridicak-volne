@@ -1,5 +1,15 @@
 const schema = 1;
+export const TOPICS = {
+  "road-rules": "Pravidla provozu",
+  "safe-driving": "Zásady bezpečné jízdy",
+  "signs-signals": "Dopravní značky a signály",
+  "traffic-situations": "Řešení dopravních situací",
+  "vehicle-conditions": "Podmínky provozu vozidel",
+  "related-regulations": "Související předpisy",
+  "first-aid": "Zdravotnická příprava",
+};
 const modes = new Set(["practice", "mistakes", "timed"]);
+const imagePath = /^\.\/media\/([a-f0-9]{64})\.(jpg|jpeg|png|gif|webp)$/;
 const completionStates = new Set(["submitted", "expired"]);
 
 function isRecord(value) {
@@ -36,20 +46,36 @@ function isReleaseDate(value) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
+function validImage(image) {
+  return isRecord(image) && typeof image.sha256 === "string" && typeof image.src === "string" &&
+    imagePath.exec(image.src)?.[1] === image.sha256 && Number.isSafeInteger(image.width) && image.width > 0 &&
+    Number.isSafeInteger(image.height) && image.height > 0 && image.width * image.height <= 16_000_000;
+}
+
+function validContent(entry) {
+  return typeof entry.text === "string" && (isText(entry.text) || validImage(entry.image)) &&
+    (entry.image === undefined || validImage(entry.image));
+}
+
 export function validateDataset(dataset) {
   if (
     !isRecord(dataset) || dataset.schema !== schema || !isId(dataset.version) ||
+    (dataset.status !== undefined && dataset.status !== "approved-practice") ||
     !isReleaseDate(dataset.officialRelease) || !isOfficialUrl(dataset.sourceUrl) ||
     !isText(dataset.scope) || !Array.isArray(dataset.questions) || !dataset.questions.length
   ) {
     throw new TypeError("Invalid practice dataset metadata");
   }
 
+  if (dataset.compatibleVersions !== undefined &&
+      (!Array.isArray(dataset.compatibleVersions) || !dataset.compatibleVersions.every(isId))) {
+    throw new TypeError("Invalid compatible dataset versions");
+  }
   const questionIds = new Set();
   for (const question of dataset.questions) {
     if (
       !isRecord(question) || !isId(question.id) || questionIds.has(question.id) ||
-      !isId(question.revision) || question.category !== "safe-driving" || !isText(question.text) ||
+      !isId(question.revision) || !Object.hasOwn(TOPICS, question.category) || !validContent(question) ||
       !isOfficialUrl(question.sourceUrl) || !Array.isArray(question.choices) ||
       ![2, 3].includes(question.choices.length)
     ) {
@@ -59,13 +85,18 @@ export function validateDataset(dataset) {
 
     const choiceIds = new Set();
     for (const choice of question.choices) {
-      if (!isRecord(choice) || !isId(choice.id) || !isText(choice.text) || choiceIds.has(choice.id)) {
+      if (!isRecord(choice) || !isId(choice.id) || !validContent(choice) || choiceIds.has(choice.id)) {
         throw new TypeError(`Invalid or repeated choice for ${question.id}`);
       }
       choiceIds.add(choice.id);
     }
     if (!choiceIds.has(question.correctId)) {
       throw new TypeError(`Invalid correct choice for ${question.id}`);
+    }
+    if (question.explanation !== undefined &&
+        (!isRecord(question.explanation) || question.explanation.verified !== true ||
+         !isText(question.explanation.text) || !isOfficialUrl(question.explanation.sourceUrl))) {
+      throw new TypeError(`Invalid verified explanation for ${question.id}`);
     }
   }
   return dataset;
@@ -165,6 +196,7 @@ export function createSession(dataset, {
   durationMs = 15 * 60 * 1000,
   random = Math.random,
   progress = emptyProgress(),
+  category = null,
   id = newId(),
 } = {}) {
   if (!modes.has(mode) || !isId(id) || !isUnsignedInteger(now) || !isUnsignedInteger(count) || !count) {
@@ -178,9 +210,10 @@ export function createSession(dataset, {
     deadline = now + durationMs;
   }
 
-  const pool = mode === "mistakes"
+  const eligible = mode === "mistakes"
     ? dataset.questions.filter((question) => currentProgress(progress, question)?.lastCorrect === false)
     : dataset.questions;
+  const pool = category === null ? eligible : eligible.filter((question) => question.category === category);
   if (!pool.length) throw new RangeError("No eligible questions");
 
   const questionIds = sampleQuestions(pool, Math.min(count, pool.length), random).map(({ id: questionId }) => questionId);
@@ -190,8 +223,12 @@ export function createSession(dataset, {
   };
 }
 
+export function supportsSessionVersion(dataset, version) {
+  return version === dataset.version || (dataset.compatibleVersions ?? []).includes(version);
+}
+
 function findSessionQuestions(session, dataset) {
-  if (session.datasetVersion !== dataset.version) {
+  if (!supportsSessionVersion(dataset, session.datasetVersion)) {
     throw new TypeError("Session requires a different dataset version");
   }
   const pool = new Map(dataset.questions.map((question) => [question.id, question]));

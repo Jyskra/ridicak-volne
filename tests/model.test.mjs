@@ -45,6 +45,7 @@ test("validates IDs, releases, official URLs, and the explicit correct choice", 
     { ...dataset, officialRelease: "2026-02-31" },
     { ...dataset, sourceUrl: "https://etesty.md.gov.cz.example.com/" },
     { ...dataset, sourceUrl: "https://reviewer@etesty.md.gov.cz/" },
+    { ...dataset, status: "candidate-unapproved" },
     { ...dataset, questions: [dataset.questions[0], dataset.questions[0]] },
     { ...dataset, questions: [{ ...dataset.questions[0], correctId: "D" }] },
     { ...dataset, questions: [{ ...dataset.questions[0], category: "other" }] },
@@ -52,6 +53,26 @@ test("validates IDs, releases, official URLs, and the explicit correct choice", 
   ]) {
     assert.throws(() => validateDataset(damaged), TypeError);
   }
+});
+
+test("accepts image-only options with local verified metadata and rejects external or changed media paths", () => {
+  const dataset = fixture();
+  const checksum = "a".repeat(64);
+  const image = { src: `./media/${checksum}.jpg`, sha256: checksum, width: 800, height: 600 };
+  dataset.questions[0].choices[0] = { id: "A", text: "", image };
+  assert.equal(validateDataset(dataset), dataset);
+  for (const src of ["https://etesty.md.gov.cz/image.jpg", `./media/${"b".repeat(64)}.jpg`]) {
+    dataset.questions[0].choices[0].image = { ...image, src };
+    assert.throws(() => validateDataset(dataset), TypeError);
+  }
+});
+
+test("restores a session from an explicitly compatible practice release", () => {
+  const dataset = fixture();
+  const session = start(dataset, { count: 2 });
+  const updated = { ...dataset, version: "fixture-v2", compatibleVersions: [dataset.version] };
+  assert.equal(validateSession(session, validateDataset(updated)), session);
+  assert.throws(() => validateSession(session, { ...updated, compatibleVersions: [] }), TypeError);
 });
 
 test("partial Fisher–Yates samples every ordered pair with equal probability", () => {

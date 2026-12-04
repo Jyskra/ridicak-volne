@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8f2">
-  <meta name="description" content="Procvičuj si oficiální otázky k řidičáku zdarma. Zkušební verze pro skupinu B.">
+  <meta name="theme-color" content="#F6F4ED">
+  <meta name="description" content="Procvičuj si ověřené otázky z eTestů pro skupinu B.">
   <title>Řidičák volně</title>
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
@@ -14,35 +14,36 @@
 </head>
 <body>
   <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
-  <div class="shell">
-    <aside class="sidebar">
+  <header class="site-header">
+    <div class="site-header-inner">
       <a class="brand" href="#domu" aria-label="Řidičák volně – domů">
-        <img class="brand-icon" src="./icons/icon-192.png" width="44" height="44" alt="">
-        <span>
-          <strong class="brand-name">Řidičák volně</strong>
-          <span class="brand-subtitle">Příprava do autoškoly</span>
-        </span>
+        <span class="brand-icon" aria-hidden="true"></span>
+        <span class="brand-name">Řidičák volně</span>
       </a>
-      <nav class="nav" aria-label="Hlavní navigace">
-        <a class="nav-link" href="#domu">Přehled</a>
+      <nav class="site-nav" aria-label="Hlavní navigace">
         <a class="nav-link" href="#trenink">Procvičování</a>
         <a class="nav-link" href="#otazky">Otázky</a>
         <a class="nav-link" href="#pokrok">Pokrok</a>
       </nav>
-      <div class="sidebar-footer">
-        <a class="nav-link" href="#projekt">O projektu</a>
-      </div>
-    </aside>
-    <div class="workspace">
-      <header class="topbar">
-        <span class="eyebrow">Skupina B</span>
-        <span class="tag">Zkušební verze</span>
-      </header>
-      <main class="content" id="obsah" tabindex="-1">
-        <p role="status">Načítám otázky…</p>
-        <noscript><p>Pro fungování procvičování zapni JavaScript.</p></noscript>
-      </main>
     </div>
-  </div>
+  </header>
+  <main class="content" id="obsah" tabindex="-1">
+    <p role="status">Načítám otázky…</p>
+    <noscript><p>Pro fungování procvičování zapni JavaScript.</p></noscript>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <a href="#projekt">Nápověda a zdroje</a>
+      <a href="#zmeny">Co se změnilo</a>
+    </div>
+  </footer>
+  <dialog class="zoom-dialog" id="image-zoom" aria-labelledby="zoom-title">
+    <h2 id="zoom-title">Zvětšený obrázek</h2>
+    <form method="dialog" class="button-row">
+      <button class="button" autofocus>Zavřít</button>
+      <button class="button" id="zoom-scale" type="button" aria-pressed="false">Zvětšení 200 %</button>
+    </form>
+    <div class="zoom-frame" role="region" aria-label="Detail obrázku" tabindex="0"><img alt=""></div>
+  </dialog>
 </body>
 </html>
