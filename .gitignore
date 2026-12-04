@@ -10,3 +10,8 @@ test-results/
 .env
 .env.*
 !.env.example
+
+# Local AI tooling
+AGENTS.md
+.agents/
+.codex/
