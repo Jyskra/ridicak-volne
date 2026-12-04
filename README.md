@@ -12,7 +12,7 @@ Bezplatné procvičování na teoretickou zkoušku v autoškole pro skupinu B. F
 
 ## Pokrok a procvičování offline
 
-Pokrok se ukládá v prohlížeči, ve kterém procvičuješ. Po prvním úplném načtení s internetem můžeš pokračovat i offline.
+Pokrok se ukládá v prohlížeči, ve kterém procvičuješ. Po prvním úplném načtení můžeš pokračovat v tréninku B offline. Obrázky ostatních otázek se ukládají při prvním zobrazení.
 
 ## Odkud jsou otázky
 

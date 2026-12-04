@@ -141,7 +141,9 @@ function dashboard() {
     <div class="home-copy">
       <p class="eyebrow">Autoškola · skupina B</p>
       <h1 tabindex="-1">Příprava na řidičák</h1>
-      <p>Procvičuj ověřené otázky pro skupinu B nebo si projdi celý věstník.</p>
+      <p>${dataset.fullCatalogue
+        ? "Procvičuj ověřené otázky pro skupinu B nebo si projdi celý věstník."
+        : "Procvičuj ověřené otázky pro skupinu B."}</p>
       <div class="home-actions">
         ${active
           ? `<a class="button primary" href="#lekce">${label}</a>`
@@ -153,7 +155,8 @@ function dashboard() {
       </div>
     </div>
     <a class="home-catalogue" href="#otazky">
-      <span class="home-catalogue-label">Katalog všech otázek <span aria-hidden="true">↗</span></span>
+      <span class="home-catalogue-label">${dataset.fullCatalogue ? "Katalog všech otázek" : "Katalog otázek"}
+        <span aria-hidden="true">↗</span></span>
       <strong>${dataset.entries.length.toLocaleString("cs-CZ")}</strong>
       <span>${dataset.fullCatalogue ? "záznamů ve věstníku" : "otázek v dostupném výběru"}</span>
     </a>
@@ -420,7 +423,7 @@ function fold(value) {
 }
 
 function catalogueMatches() {
-  const text = fold(main.querySelector("#query").value.trim());
+  const terms = fold(main.querySelector("#query").value.trim()).split(/\s+/).filter(Boolean);
   const filter = main.querySelector("#question-filter").value;
   const topic = main.querySelector("#topic-filter").value;
   const group = main.querySelector("#group-filter").value;
@@ -433,8 +436,9 @@ function catalogueMatches() {
     const current = entry?.revision === question.revision ? entry : null;
     if (filter === "unseen" && (current || question.status !== "ready")) return false;
     if (filter === "mistakes" && current?.lastCorrect !== false) return false;
-    return !text || fold([question.id, question.text, ...(question.choices ?? []).map(({ text }) => text)].join(" "))
-      .includes(text);
+    if (!terms.length) return true;
+    const searchable = fold([question.id, question.text, ...(question.choices ?? []).map(({ text }) => text)].join(" "));
+    return terms.every((term) => searchable.includes(term));
   });
 }
 
@@ -493,15 +497,15 @@ function about() {
 }
 
 function changelog() {
+  const [current, ...previous] = releases;
+  const entries = dataset.fullCatalogue ? [{
+    ...current,
+    app: [...current.app, "Přehled celého katalogu, hledání podle kódu či slov a filtr skupiny."],
+    questions: [...current.questions, `Katalog pokrývá ${dataset.entries.length} záznamů věstníku.
+      K procvičování je ${dataset.questions.length} otázek.`],
+  }, ...previous] : releases;
   return `${heading("Co se změnilo")}
-    ${dataset.fullCatalogue ? `<article class="release-entry">
-      <h2>Celý katalog</h2>
-      <p>Vydání věstníku <time datetime="${dataset.officialRelease}">${dateFormat.format(new Date(dataset.officialRelease + "T12:00:00Z"))}</time></p>
-      <section><h3>Aplikace</h3><p>Katalog umí hledat podle kódu nebo slov a filtrovat podle doložené skupiny.</p></section>
-      <section><h3>Sada otázek</h3><p>Přidali jsme ${dataset.entries.length} záznamů. K procvičování je
-        ${dataset.questions.length} otázek. Trénink B vychází z doloženého výběru.</p></section>
-    </article>` : ""}
-    <div class="changelog">${releases.map(({ date, app, questions: changes }) => `<article class="release-entry">
+    <div class="changelog">${entries.map(({ date, app, questions: changes }) => `<article class="release-entry">
       <h2><time datetime="${date}">${dateFormat.format(new Date(date + "T12:00:00Z"))}</time></h2>
       <section><h3>Aplikace</h3><ul>${app.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("")}</ul></section>
       <section><h3>Sada otázek</h3><ul>${changes.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("")}</ul></section>
