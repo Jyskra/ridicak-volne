@@ -12,6 +12,7 @@ import sys
 
 from pipeline.__main__ import acquire_candidate, html
 from pipeline.group_b_audit import compare_content, display_text, save_json
+from pipeline.pdf_audit import extract_pdf_text
 from pipeline.preview import PRAGUE, local_datetime
 from pipeline.sources.bulletin import BULLETIN, discover_release
 from pipeline.sources.http import OfficialSource, SourceError
@@ -31,8 +32,8 @@ QUOTAS = (
     ("first-aid", 1, 1),
 )
 SLOTS = [(category, points) for category, count, points in QUOTAS for _ in range(count)]
-QUESTION = re.compile(r"^([0-9]{1,2})\.\s*\[\s*([124])\s*b\.\s*\]\s*(.*)$")
-CHOICE = re.compile(r"^([abc])\)\s*(.*)$", re.I)
+QUESTION = re.compile(r"^([0-9]{1,2})\s*\.\s*\[\s*([124])\s*b\s*\.\s*\]\s*(.*)$")
+CHOICE = re.compile(r"^([abc])\s*\)\s*(.*)$", re.I)
 KEY_HEADER = "Otázkač.ABCDEFBodů"
 
 
@@ -154,17 +155,22 @@ def decode_paper(body: bytes) -> list[PaperSlot]:
     except ImportError as error:
         raise SourceError("Install pdfplumber to parse the official paper sample") from error
 
+    body_text = extract_pdf_text(body).split("\f")
+    if not body_text[-1].strip():
+        body_text.pop()
     with pdfplumber.open(BytesIO(body)) as document:
         if not 3 <= len(document.pages) <= 35:
             raise SourceError("Unexpected official paper sample page count")
+        if len(body_text) != len(document.pages):
+            raise SourceError("The PDF text extraction and key reader disagree on the page count")
         text_pages = []
         keys = []
-        for page in document.pages:
+        for page, page_text in zip(document.pages, body_text, strict=True):
             is_grid, key = key_grid(page.chars)
             if key:
                 keys.append(key)
             if not is_grid:
-                text_pages.append(page.extract_text() or "")
+                text_pages.append(page_text)
         if len(keys) != 1:
             raise SourceError("The paper sample answer key was not uniquely identified")
         return parse_slots(text_pages, keys[0])
