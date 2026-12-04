@@ -1,0 +1,40 @@
+name: Group B source audit
+on:
+  push:
+    branches:
+      - audit/group-b-sources
+
+permissions:
+  contents: read
+
+concurrency:
+  group: group-b-source-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Record audit tree
+        run: git rev-parse 'HEAD^{tree}'
+      - name: Install audit dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -r requirements-pipeline.txt Pillow==13.0.0
+          .venv/bin/python -m pip check
+          if command -v ffprobe > /dev/null; then ffprobe -version | head -n 1; fi
+      - name: Verify the explicitly Group B lesson and the referenced bytes
+        run: >-
+          .venv/bin/python -m pipeline.group_b_audit
+          --report .work/b-audit.json --candidate .work/b-candidate.json
+          --expected-release 2026-10-08 --verify-images --verify-videos
+          --asset-dir .work/b-assets
+      - name: Compare all current bulletin entries with structured records
+        run: >-
+          .venv/bin/python -m pipeline.group_b_audit
+          --report .work/bulletin-audit.json
+          --expected-release 2026-10-08 --audit-all
