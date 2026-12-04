@@ -16,6 +16,12 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m pip install -r requirements-pipeline.txt pdfplumber==0.11.11
+      - name: Install Poppler when unavailable
+        run: |
+          if ! command -v pdftotext > /dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
       - name: Verify the slots, answer key, bulletin and structured evidence
         run: >-
           python3 -m pipeline.paper_b_audit
@@ -30,6 +36,7 @@ jobs:
           from pathlib import Path
           import pdfplumber
           from pipeline.paper_b_audit import PAPER_B, PAPER_LIMIT, GROUP_HEADING, QUESTION, answer_rows
+          from pipeline.pdf_audit import extract_pdf_text
           from pipeline.sources.http import OfficialSource, SourceError
           try:
               pdf = OfficialSource(Path(".work/evidence"), offline=True).get(
@@ -37,6 +44,7 @@ jobs:
               )
           except SourceError:
               raise SystemExit("No cached paper snapshot from the original audit")
+          layout = extract_pdf_text(pdf.body).split('\f')
           with pdfplumber.open(BytesIO(pdf.body)) as document:
               stats = []
               for idx, page in enumerate(document.pages, start=1):
@@ -45,6 +53,7 @@ jobs:
                   stats.append({
                       "page": idx,
                       "numberedQuestionHeaders": sum(bool(QUESTION.fullmatch(line.strip())) for line in text.splitlines()),
+                      "popplerNumberedHeaders": sum(bool(QUESTION.fullmatch(line.strip())) for line in layout[idx - 1].splitlines()),
                       "hasGroupBHeading": GROUP_HEADING in text,
                       "hasGridQuestionHeading": any("Otázkač." in row for row in rows),
                       "hasGridPointsHeading": any("Bodů" in row for row in rows),
