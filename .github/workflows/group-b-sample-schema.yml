@@ -1,0 +1,107 @@
+name: Public Group B sample schema
+on:
+  push:
+    branches:
+      - audit/group-b-sample-schema
+
+permissions:
+  contents: read
+
+jobs:
+  sample-schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Inspect a single public B sample response
+        run: |
+          python3 - <<'PY'
+          from collections import Counter
+          from html.parser import HTMLParser
+          import json
+          from pathlib import Path
+          import re
+          from urllib.parse import urlsplit
+
+          from pipeline.sources.http import OfficialSource
+
+          class Schema(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.inline = False
+                  self.script_text = []
+                  self.script_paths = []
+                  self.hidden_fields = []
+                  self.question_id_attrs = Counter()
+                  self.id_attr_values = {}
+                  self.data_lists = []
+
+              def handle_starttag(self, tag, attrs):
+                  d = dict(attrs)
+                  if tag == "script":
+                      src = d.get("src")
+                      self.inline = not src
+                      if src:
+                          name = urlsplit(src).path.rsplit("/", 1)[-1]
+                          if re.fullmatch(r"[a-zA-Z0-9._-]{1,120}", name):
+                              self.script_paths.append(name)
+                  if tag == "input" and d.get("type") == "hidden":
+                      name = d.get("name") or d.get("id")
+                      if name and re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", name):
+                          self.hidden_fields.append(name)
+                  for name, value in d.items():
+                      if not name.startswith("data-") or not value:
+                          continue
+                      name_key = re.sub(r"[^a-z]", "", name)
+                      if "question" in name_key and "id" in name_key:
+                          self.question_id_attrs[name] += 1
+                          if value.isascii() and value.isdecimal():
+                              self.id_attr_values.setdefault(name, set()).add(value)
+                      if re.fullmatch(r"(?:\s*[0-9]+,\s*){24}[0-9]+\s*", value):
+                          self.data_lists.append(name)
+
+              def handle_endtag(self, tag):
+                  if tag == "script":
+                      self.inline = False
+
+              def handle_data(self, content):
+                  if self.inline:
+                      self.script_text.append(content)
+
+          source = OfficialSource(Path(".work/sample-schema"))
+          snapshot = source.get(
+              "https://etesty.md.gov.cz/co/DLTest/SampleTest/B",
+              content_types={"text/html"},
+              max_bytes=4 * 1024 * 1024,
+          )
+          markup = snapshot.text()
+          schema = Schema()
+          schema.feed(markup)
+          scripts = "\n".join(schema.script_text)
+          integer_arrays = []
+          pattern = r"(?<![\w$])([A-Za-z_$][\w$]{0,80})\s*[:=]\s*\[([0-9,\s]+)\]"
+          for match in re.finditer(pattern, scripts):
+              values = [int(value) for value in re.findall(r"[0-9]+", match[2])]
+              if 20 <= len(values) <= 30 or re.search(r"question|basket", match[1], re.I):
+                  integer_arrays.append({
+                      "field": match[1], "length": len(values),
+                      "unique": len(set(values)),
+                      "positionsOnly": sorted(values) == list(range(1, len(values) + 1)),
+                  })
+          report = {
+              "sourceHost": "etesty.md.gov.cz",
+              "responseBytes": len(snapshot.body),
+              "responseSha256": snapshot.sha256,
+              "candidateCodeCount": len(set(re.findall(r"\b[A-Z]{2}[0-9]{7}\b", markup))),
+              "scriptFiles": sorted(set(schema.script_paths)),
+              "hiddenFieldNames": sorted(set(schema.hidden_fields)),
+              "questionIdAttributeOccurrences": dict(schema.question_id_attrs),
+              "distinctNumericValuesByAttribute": {k: len(v) for k, v in schema.id_attr_values.items()},
+              "integerListAttributeNames": sorted(set(schema.data_lists)),
+              "integerArraySchemas": integer_arrays,
+              "structuredQuestionPathReferenced": "/api/v1/PublicWeb/Question/" in scripts,
+          }
+          print(json.dumps(report, sort_keys=True))
+          PY
