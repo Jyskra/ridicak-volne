@@ -1,17 +1,20 @@
 {
   "schema": 1,
-  "version": "preview-b-safe-driving-2026-10-08-d7d1d93b3643",
+  "status": "approved-practice",
+  "version": "preview-b-safe-driving-2026-10-08-584d99dd4dfe",
   "officialRelease": "2026-10-08",
   "sourceUrl": "https://etesty.md.gov.cz/ro/DLArea/Index?id=3",
-  "scope": "public-practice-group-b-safe-driving-text-only",
-  "verifiedAt": "2026-12-03T20:08:38.567506+00:00",
+  "scope": "public-practice-group-b-safe-driving-verified-still-images",
+  "verifiedAt": "2026-12-04T15:49:50.284624+00:00",
   "scopeCounts": {
     "listed": 101,
-    "included": 65,
-    "excluded": 36,
-    "media": 36,
+    "included": 98,
+    "excluded": 3,
+    "media": 3,
     "conditional": 0,
-    "inactive": 0
+    "inactive": 0,
+    "missing": 0,
+    "disputed": 0
   },
   "questions": [
     {
@@ -1423,6 +1426,726 @@
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
     },
     {
+      "id": "RP2202010",
+      "category": "safe-driving",
+      "text": "Řidič vozidla z výhledu:",
+      "choices": [
+        {
+          "id": "3429428",
+          "text": "porušuje předpisy tím, že objíždí autobus po tramvajovém pásu."
+        },
+        {
+          "id": "3429429",
+          "text": "nesmí objíždět autobus; zastaví za ním a vyčká jeho odjezdu ze zastávky."
+        },
+        {
+          "id": "3429430",
+          "text": "musí předpokládat nečekané vběhnutí chodce do vozovky v místě zastávky autobusu."
+        }
+      ],
+      "correctId": "3429430",
+      "image": {
+        "src": "./media/881c5debb30877ede7c185ee034ff576622258dd7f9fbd08cd02c561824a836a.png",
+        "sha256": "881c5debb30877ede7c185ee034ff576622258dd7f9fbd08cd02c561824a836a",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "31d2d42ed247dd2472d761f99c9977a3eb86613c6f9efb5fff1a626887e550ae",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP2202035",
+      "category": "safe-driving",
+      "text": "Řidič vozidla z výhledu:",
+      "choices": [
+        {
+          "id": "3429500",
+          "text": "nesmí objíždět autobus; zastaví za ním a vyčká jeho odjezdu ze zastávky."
+        },
+        {
+          "id": "3429501",
+          "text": "autobus v zastávce objede."
+        },
+        {
+          "id": "3429502",
+          "text": "porušuje předpisy tím, že objíždí autobus po tramvajovém pásu."
+        }
+      ],
+      "correctId": "3429500",
+      "image": {
+        "src": "./media/090bd2061a36262a94a2a5fc3f64fb3f655124211e80a70c5d042ce7baf8784b.png",
+        "sha256": "090bd2061a36262a94a2a5fc3f64fb3f655124211e80a70c5d042ce7baf8784b",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "a9eea922069ddd71315da9f3bb1b77f5af9ac04d3bb026117ebea23806c709ab",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP2210014",
+      "category": "safe-driving",
+      "text": "Dodržel řidič červeného nákladního automobilu při rychlosti 72 km/h (20m/s) bezpečnou vzdálenost za vozidlem jedoucím před ním?",
+      "choices": [
+        {
+          "id": "3429668",
+          "text": "Ne."
+        },
+        {
+          "id": "3429669",
+          "text": "Ano."
+        }
+      ],
+      "correctId": "3429668",
+      "image": {
+        "src": "./media/de41817e1d72ecfee17a9f19c4deecc4e88656bea79f2788eb15b81e0b3e940a.png",
+        "sha256": "de41817e1d72ecfee17a9f19c4deecc4e88656bea79f2788eb15b81e0b3e940a",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "c16e05696de1ffbed9f051c287b915bceadd5497c81dba50ecca509461462abf",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP2210018",
+      "category": "safe-driving",
+      "text": "Může telefonování za jízdy při použití Handsfree ovlivnit reakční dobu řidiče?",
+      "choices": [
+        {
+          "id": "3429679",
+          "text": "Ne, reakční doba řidiče při použití Handsfree zůstává stejná a nemá vliv na dráhu pro zastavení vozidla."
+        },
+        {
+          "id": "3429680",
+          "text": "Ano."
+        },
+        {
+          "id": "3429681",
+          "text": "Ne, závisí pouze na tom s kým telefonuje."
+        }
+      ],
+      "correctId": "3429680",
+      "image": {
+        "src": "./media/dac17cdf58053504c86f1a29eff348e728d0baa25e857d63bacbf00636905f36.png",
+        "sha256": "dac17cdf58053504c86f1a29eff348e728d0baa25e857d63bacbf00636905f36",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "62ad22a0f3ad188f27d50388e5f4e12931bc295b1b7b7de9ba79a90b71e0a05b",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP2210019",
+      "category": "safe-driving",
+      "text": "Je minimální bezpečná vzdálenost mezi jedoucími vozidly zákonem přesně definována v metrech?",
+      "choices": [
+        {
+          "id": "3429682",
+          "text": "Ne, je třeba zvážit všechny možné faktory. Zejména rychlost, technický stav a konstrukci vozidla, klimatické a adhezní podmínky a reakční dobu řidiče."
+        },
+        {
+          "id": "3429683",
+          "text": "Ano, je třeba dodržet vždy bezpečnou vzdálenost minimálně 20 metrů a u nákladních automobilů a autobusů vždy 30 metrů."
+        },
+        {
+          "id": "3429684",
+          "text": "Ano, je třeba dodržet vždy bezpečnou vzdálenost minimálně 30 metrů a u nákladních automobilů a autobusů vždy 40 metrů."
+        }
+      ],
+      "correctId": "3429682",
+      "image": {
+        "src": "./media/c35c4850193a469ef422bd46c00b621a74a23c6170da655d350d5e321f602437.png",
+        "sha256": "c35c4850193a469ef422bd46c00b621a74a23c6170da655d350d5e321f602437",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "e70eb2ea2ad4691cc806ca3a666f70a9e71149d6b6f6afb79331452115a556a6",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP2210020",
+      "category": "safe-driving",
+      "text": "Ovlivní ovládání navigačního systému vozidla za jízdy reakční dobu řidiče nutnou k vyřešení mimořádné události v provozu na pozemních komunikacích?",
+      "choices": [
+        {
+          "id": "3429685",
+          "text": "Ano. Řidič se musí plně věnovat řízení vozidla a sledovat situaci v provozu na pozemních komunikacích."
+        },
+        {
+          "id": "3429686",
+          "text": "Ne. Ovládat navigační systém vozidla za jízdy neprodlužuje reakční dobu řidiče."
+        }
+      ],
+      "correctId": "3429685",
+      "image": {
+        "src": "./media/fb5652c8bde28636057359a8944f587c331a77251d6d7ea8ce931460026d1b27.png",
+        "sha256": "fb5652c8bde28636057359a8944f587c331a77251d6d7ea8ce931460026d1b27",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "e43298be84754c242e380f62d3b66dffa59b3bf67ebcfe25607df90158a758f1",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP2210021",
+      "category": "safe-driving",
+      "text": "Ovlivní připojování nabíječky k mobilnímu telefonu za jízdy reakční dobu řidiče nutnou k vyřešení mimořádné události v provozu na pozemních komunikacích?",
+      "choices": [
+        {
+          "id": "3429687",
+          "text": "Ne. Řidič má povinnost mít ve vozidle zapnutý mobilní telefon."
+        },
+        {
+          "id": "3429688",
+          "text": "Ne. Pouhé zapojení nabíječky k mobilnímu telefonu nemůže mít vliv na reakční dobu řidiče a ovlivnit tak vyřešení mimořádné události v provozu na pozemních komunikacích."
+        },
+        {
+          "id": "3429689",
+          "text": "Ano. Řidič se musí plně věnovat řízení vozidla a sledovat situaci v provozu na pozemních komunikacích."
+        }
+      ],
+      "correctId": "3429689",
+      "image": {
+        "src": "./media/7f0d223324700544332d234b59b808cefa8ce9c2a93e3b160b206eaf6a2d0dfe.png",
+        "sha256": "7f0d223324700544332d234b59b808cefa8ce9c2a93e3b160b206eaf6a2d0dfe",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "eeb0a7b86be1c73300807679b182f61f0b538da0d6b06228359bca3833b35c8e",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP2210023",
+      "category": "safe-driving",
+      "text": "Může ovlivnit nevhodné obutí řidiče reakční dobu nutnou k vyřešení mimořádné události v provozu na pozemních komunikacích?",
+      "choices": [
+        {
+          "id": "3429693",
+          "text": "Ne. Je důležité dobře vypadat i při řízení motorového vozidla."
+        },
+        {
+          "id": "3429694",
+          "text": "Ano. Je vhodné používat k řízení obuv nelimitující řidiče při ovládání vozidla. Zejména při krizovém brzdění."
+        },
+        {
+          "id": "3429695",
+          "text": "Ne. Obuv nemá žádný vliv na řízení vozidla."
+        }
+      ],
+      "correctId": "3429694",
+      "image": {
+        "src": "./media/0caadd3f46d8e73eef2a70f2580e28fc380e34b4d9382b79cd7deb45d8460add.png",
+        "sha256": "0caadd3f46d8e73eef2a70f2580e28fc380e34b4d9382b79cd7deb45d8460add",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "80bece61af721496535e0978ad5151f394cf7a1987903949d153438d3954cbdb",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP2210024",
+      "category": "safe-driving",
+      "text": "Může ovlivnit používání nevhodného obutí za jízdy reakční dobu řidiče nutnou k řešení situací v provozu na pozemních komunikacích?",
+      "choices": [
+        {
+          "id": "3429696",
+          "text": "Ano. Je vhodné používat k řízení obuv nelimitující řidiče při ovládání vozidla. Zejména při krizovém brždění."
+        },
+        {
+          "id": "3429697",
+          "text": "Ne. Obuv nemá žádný vliv na řízení vozidla."
+        },
+        {
+          "id": "3429698",
+          "text": "Ne. Zejména v letním období je vhodné používat otevřenou obuv."
+        }
+      ],
+      "correctId": "3429696",
+      "image": {
+        "src": "./media/aef44c82d571f1aab7044c9a3d4b8b15ad058ac2022e09dbb66effb65247a4d8.png",
+        "sha256": "aef44c82d571f1aab7044c9a3d4b8b15ad058ac2022e09dbb66effb65247a4d8",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "8a1a175ee07029e71bb98e602a4cf4a1d1b43fc0f08c9d371da014991600bcd4",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP2210025",
+      "category": "safe-driving",
+      "text": "Může ovlivnit nevhodně zabezpečené zvíře za jízdy reakční dobu řidiče a čas nutný k vyřešení mimořádné události v provozu na pozemních komunikacích?",
+      "choices": [
+        {
+          "id": "3429699",
+          "text": "Ne. Pokud nepřesahuje 20 cm v kohoutku."
+        },
+        {
+          "id": "3429700",
+          "text": "Ano. Povinností řidiče je zabezpečit přepravované zvíře tak, aby neohrozilo řidiče a přepravované osoby."
+        },
+        {
+          "id": "3429701",
+          "text": "Ne. Pokud prošlo náležitým výcvikem a tréninkem zajišťujícím jeho bezproblémové chování za jízdy vozidlem."
+        }
+      ],
+      "correctId": "3429700",
+      "image": {
+        "src": "./media/2fed7d7b2f9b28e75519a546248d3b6040839dda66b861b7be78151cc5714405.png",
+        "sha256": "2fed7d7b2f9b28e75519a546248d3b6040839dda66b861b7be78151cc5714405",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "46b36b937e3772a0b439ae09a02b0f470dfff28b62875089fe7ab57eecf84578",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP2210026",
+      "category": "safe-driving",
+      "text": "Za snížené viditelnosti, deště a zhoršených klimatických podmínek je bezpečný odstup za vpředu jedoucím vozidlem?",
+      "choices": [
+        {
+          "id": "3429702",
+          "text": "Časový odstup minimálně o 1 sekundu delší než za běžných podmínek."
+        },
+        {
+          "id": "3429703",
+          "text": "Kratší než za dobré viditelnosti nebo běžných povětrnostních podmínek."
+        },
+        {
+          "id": "3429704",
+          "text": "Stejný jako za dobré viditelnosti nebo běžných povětrnostních podmínek."
+        }
+      ],
+      "correctId": "3429702",
+      "image": {
+        "src": "./media/66c1a3a20bd43954f6e7be3b87c594014323d13a07a5ecf430f09ce24b20af65.png",
+        "sha256": "66c1a3a20bd43954f6e7be3b87c594014323d13a07a5ecf430f09ce24b20af65",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "97ba4b9905bbd6db6647e65d94ac47fa3fc5149f2d4b3b9e7967ae1635764556",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP2210027",
+      "category": "safe-driving",
+      "text": "Nedodržení bezpečné vzdálenosti za vpředu jedoucím vozidlem je v ČR:",
+      "choices": [
+        {
+          "id": "3429705",
+          "text": "jednou z nejméně častých příčin vzniku dopravních nehod."
+        },
+        {
+          "id": "3429706",
+          "text": "jedním z faktorů, který nemá na bezpečnost silničního provozu významný vliv."
+        },
+        {
+          "id": "3429707",
+          "text": "jednou z nejčastějších příčin vzniku dopravních nehod."
+        }
+      ],
+      "correctId": "3429707",
+      "image": {
+        "src": "./media/4fef7ec09840b19cd6a6436e5d72fe6b3b191f3fab23afe25bd72fe61f4048ba.png",
+        "sha256": "4fef7ec09840b19cd6a6436e5d72fe6b3b191f3fab23afe25bd72fe61f4048ba",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "751cc1a32ffeea4f5c47de581890f7af525eaa5454a23da5e70cfb0dacbc324b",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP2210028",
+      "category": "safe-driving",
+      "text": "Jakou metodou lze v případě krizové situace minimalizovat brzdnou dráhu na většině povrchů vozovky s vozidlem, které je vybaveno ABS?",
+      "choices": [
+        {
+          "id": "3429708",
+          "text": "Citlivým zabrzděním, zejména na kluzkých površích, a podřazováním na nižší převodové stupně."
+        },
+        {
+          "id": "3429709",
+          "text": "Přerušovaným brzděním."
+        },
+        {
+          "id": "3429710",
+          "text": "Prudkým a silným sešlápnutím brzdového pedálu společně se sešlápnutím spojkového pedálu až k podlaze vozidla."
+        }
+      ],
+      "correctId": "3429710",
+      "image": {
+        "src": "./media/7e74240f015aac4f1cd0127317d513fc96b56a7e8df0ac6f1c7c919ae3dc810e.png",
+        "sha256": "7e74240f015aac4f1cd0127317d513fc96b56a7e8df0ac6f1c7c919ae3dc810e",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "113f9e51056993dc459ea9ccced7d80ab879eb03bbc8c9ec425618fba1876ae5",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP2210029",
+      "category": "safe-driving",
+      "text": "Jakým způsobem lze určit optimální bezpečnou vzdálenost za vpředu jedoucím vozidlem?",
+      "choices": [
+        {
+          "id": "3429711",
+          "text": "Metodou, při které se údaje vzdálenosti převádí na odhad času. Na začátek je třeba zvolit nějaký pevný bod na okraji pozemní komunikace (například strom). Od okamžiku, kdy vozidlo jedoucí před námi tento bod míjí, začne řidič počítat sekundy. Je-li interval, kdy ke zvolenému bodu přijede vozidlo kratší než 2 sekundy, nejedná se o minimální bezpečnou vzdálenost."
+        },
+        {
+          "id": "3429712",
+          "text": "Vzdáleností mezi patníky u pozemní komunikace při jakékoliv rychlosti."
+        },
+        {
+          "id": "3429713",
+          "text": "Vždy minimálně 20 metrů od předu jedoucího vozidla, přičemž tuto vzdálenost řidičodhadne pomocí pevných bodů u pozemní komunikace."
+        }
+      ],
+      "correctId": "3429711",
+      "image": {
+        "src": "./media/0ec774ab8fa0339b6797eba91336449bc4f27997fa40d652bed4b01e73ec7732.png",
+        "sha256": "0ec774ab8fa0339b6797eba91336449bc4f27997fa40d652bed4b01e73ec7732",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "39ff72fc9978820d96df6f190ee5a8a822c3fef18b69d77a67d4cde81c0f8260",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=4"
+    },
+    {
+      "id": "RP2210030",
+      "category": "safe-driving",
+      "text": "Jakým způsobem systém Front assist (systém zabraňující, nebo snižující následky čelního střetu) pomáhá v krizové situaci?",
+      "choices": [
+        {
+          "id": "3429714",
+          "text": "Kamerou umístěnou v přední části automobilu nahrává viníka dopravní nehody."
+        },
+        {
+          "id": "3429715",
+          "text": "Zesílením přední části automobilu zmírňuje následky případné dopravní nehody."
+        },
+        {
+          "id": "3429716",
+          "text": "Radarovým senzorem, případně doplněným o obrysovou kameru, umístěným v přední části automobilu vyhodnocuje jeho vzdálenost od překážky a v případě nutnosti aktivuje brzdový systém. Před aktivací brzd upozorní řidiče zvukovým a vizuálním znamením."
+        }
+      ],
+      "correctId": "3429716",
+      "image": {
+        "src": "./media/a22dfc83662262d95d5680869b5ed5e6a829801ff521ebda18a5184718f260bc.png",
+        "sha256": "a22dfc83662262d95d5680869b5ed5e6a829801ff521ebda18a5184718f260bc",
+        "width": 1908,
+        "height": 972
+      },
+      "revision": "6d1b611ac6f08c03b96693c12d8e3b32e32f20310b842b50838beba10e32411d",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP2210036",
+      "category": "safe-driving",
+      "text": "V rámci dodržování bezpečné a defenzivní jízdy (například na dovolenou či služební cestu) by měl řidič vozidla z výhledu ve vyobrazené dopravní situaci:",
+      "choices": [
+        {
+          "id": "3429732",
+          "text": "vidět na vozovce minimálně jednu šipku za vpředu jedoucím vozidlem za běžných podmínek a dodržet tak doporučenou bezpečnou vzdálenost jedoucích vozidel."
+        },
+        {
+          "id": "3429733",
+          "text": "vidět na vozovce minimálně dvě šipky za vpředu jedoucím vozidlem za běžných podmínek a dodržet tak doporučenou bezpečnou vzdálenost jedoucích vozidel."
+        },
+        {
+          "id": "3429734",
+          "text": "vidět na vozovce minimálně jednu šipku pouze za vpředu jedoucím osobním vozidlem za běžných podmínek."
+        }
+      ],
+      "correctId": "3429733",
+      "image": {
+        "src": "./media/ba4d4aa416b4e875a5a4d0d042ba8f2255b42cd191ea164114413d1404d1aed3.png",
+        "sha256": "ba4d4aa416b4e875a5a4d0d042ba8f2255b42cd191ea164114413d1404d1aed3",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "d379a136b8541c0b58da1ed9a8392b9602d0fb51114afe43358a2aaa2c517772",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP2210037",
+      "category": "safe-driving",
+      "text": "Systém ESC (ESP):",
+      "choices": [
+        {
+          "id": "3429735",
+          "text": "Udržuje vozidlo v jízdních pruzích."
+        },
+        {
+          "id": "3429736",
+          "text": "Zajišťuje vyšší brzdný účinek automobilu."
+        },
+        {
+          "id": "3429737",
+          "text": "Systém který pomáhá stabilizovat vozidlo při začínajícím smyku."
+        }
+      ],
+      "correctId": "3429737",
+      "image": {
+        "src": "./media/de3c24c121694a34db2e09bb85d8f564ecc8083defb1f327be616c1c6eacb7e4.png",
+        "sha256": "de3c24c121694a34db2e09bb85d8f564ecc8083defb1f327be616c1c6eacb7e4",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "345bbe115903d737e228194c10cb5536d9eb6fe26950b71c94912118b896108d",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP2210038",
+      "category": "safe-driving",
+      "text": "Airbag:",
+      "choices": [
+        {
+          "id": "3429738",
+          "text": "Plní svou funkci pouze při řádném užití bezpečnostních pásů."
+        },
+        {
+          "id": "3429739",
+          "text": "Plně nahrazuje funkci bezpečnostních pásů."
+        },
+        {
+          "id": "3429740",
+          "text": "Aktivuje se pouze při zapnutí bezpečnostního pásu."
+        }
+      ],
+      "correctId": "3429738",
+      "image": {
+        "src": "./media/16445bea8989ac799ec41e40decb9777deebadab07428890a969ee8aef35a83f.png",
+        "sha256": "16445bea8989ac799ec41e40decb9777deebadab07428890a969ee8aef35a83f",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "3e3ab18b400351f679fc0b090e25196ca973ddb72c9ff50396dbad361a7751ba",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP2210040",
+      "category": "safe-driving",
+      "text": "Ovlivní používání zkrášlovacích prostředků za jízdy reakční dobu řidiče nutnou ke sledování a řešení situací v provozu na pozemních komunikacích?",
+      "choices": [
+        {
+          "id": "3429744",
+          "text": "Ano. Řidič se musí věnovat plně řízení vozidla a sledovat situace v provozu na pozemních komunikacích."
+        },
+        {
+          "id": "3429745",
+          "text": "Ne. Je důležité přijet do cílové destinace řádně a náležitě upraven/upravena."
+        },
+        {
+          "id": "3429746",
+          "text": "Ne. Při řazení rychlostních stupňů také nemusím držet volant oběma rukama."
+        }
+      ],
+      "correctId": "3429744",
+      "image": {
+        "src": "./media/31197de321f4b1921adb2da224688fb905448bf7d822d5463dee6e80ce271ca6.png",
+        "sha256": "31197de321f4b1921adb2da224688fb905448bf7d822d5463dee6e80ce271ca6",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "9cefaa02c098b77ac3598ba398040b042ea5811dffa42349d92085a102bddd14",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP2210041",
+      "category": "safe-driving",
+      "text": "Ovlivní konzumace potravin za jízdy reakční dobu řidiče nutnou k vyřešení mimořádné události v provozu na pozemních komunikacích?",
+      "choices": [
+        {
+          "id": "3429747",
+          "text": "Ne. Konzumace potravin není zakázána."
+        },
+        {
+          "id": "3429748",
+          "text": "Ano. Řidič se musí věnovat plně řízení vozidla a sledovat situaci v provozu na pozemních komunikacích."
+        },
+        {
+          "id": "3429749",
+          "text": "Ne. Pokud konzumuje lehkou a vyváženou stravu."
+        }
+      ],
+      "correctId": "3429748",
+      "image": {
+        "src": "./media/c4b38684b44e61f12a74be081e5f9406e0f740880048e4db43a4d010c3a5be65.png",
+        "sha256": "c4b38684b44e61f12a74be081e5f9406e0f740880048e4db43a4d010c3a5be65",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "9cd94f6e80b19d03527b72544b1150d2e50049ba09a1fc4b03edb3d933c24d68",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP2303030",
+      "category": "safe-driving",
+      "text": "Při přepravě dětí a jejich umístění do dětské autosedačky je důležité zejména dbát na:",
+      "choices": [
+        {
+          "id": "3429848",
+          "text": "Dostatečnou hmotnost přepravovaného dítěte a jeho neustálého kontaktu dolních končetin s podlahou vozidla."
+        },
+        {
+          "id": "3429849",
+          "text": "Výšku přepravovaného dítěte, která má zásadní vliv na polohu bezpečnostního pásu, ten nikdy nesmí vést přes krk dítěte."
+        },
+        {
+          "id": "3429850",
+          "text": "Umístění dětské autosedačky pouze za sedadlem spolujezdce, tedy vzadu vpravo. Jiná sedadla ve vozidle nejsou vybavena systémem ISOFIX."
+        }
+      ],
+      "correctId": "3429849",
+      "image": {
+        "src": "./media/f39db97d8b969acba8f4ef00cecb827095d4dc91b34ff0bf0b33a1c60c3ebccc.png",
+        "sha256": "f39db97d8b969acba8f4ef00cecb827095d4dc91b34ff0bf0b33a1c60c3ebccc",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "952623ec0abcd8957b4af804814cb9ab4093bc2a3b89766a598839e09ba65e8c",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
+      "id": "RP2303032",
+      "category": "safe-driving",
+      "text": "Kdy je nutné vypnout čelní airbag před sedadlem spolujezdce s ohledem na přepravu dětí v zádržném systému?",
+      "choices": [
+        {
+          "id": "3429860",
+          "text": "Bezpodmínečně pokaždé, když je dítě přepravováno v dětském zádržném systému čelem proti směru jízdy automobilu (tzv. vajíčko/protisměrná dětská autosedačka). V případě zádržných systémů instalovaných ve směru jízdy vozidla se airbag nevypíná, ale doporučuje se posunout sedadlo s dětskou autosedačkou směrem dozadu od čelního airbagu."
+        },
+        {
+          "id": "3429861",
+          "text": "Pokud mám na dětském zádržném systému použitém čelem proti směru jízdy automobilu (na tzv. vajíčku) ochranné madlo, není nutné čelní airbag vypínat."
+        },
+        {
+          "id": "3429862",
+          "text": "V případě umístění dětské autosedačky na přední sedadlo zůstává tento bezpečnostní prvek vždy aktivní."
+        }
+      ],
+      "correctId": "3429860",
+      "image": {
+        "src": "./media/5d527158cd84a3ada946eef43a82efd8c5d2ce168a6b04e293459ad514fcb2dd.png",
+        "sha256": "5d527158cd84a3ada946eef43a82efd8c5d2ce168a6b04e293459ad514fcb2dd",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "b061b275b1a8ec7ce063a753950962a8c733db53c117e5cb8d640988fd51bca9",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP2306012",
+      "category": "safe-driving",
+      "text": "S jakým rizikem může řidič počítat při jízdě za označeným výcvikovým vozidlem autoškoly?",
+      "choices": [
+        {
+          "id": "3429902",
+          "text": "S žádným rizikem. Nemusí brát ohled na tyto účastníky silničního provozu."
+        },
+        {
+          "id": "3429903",
+          "text": "S tím, že vozidlo autoškoly může doprovázet žadatele o ŘO na motocyklu při výcviku nebo při závěrečných zkouškách."
+        },
+        {
+          "id": "3429904",
+          "text": "Nemusí brát zřetel na žádné zvýšené riziko."
+        }
+      ],
+      "correctId": "3429903",
+      "image": {
+        "src": "./media/4009a32bef502f699274c078d7d5c3930de6d88dbab3d9261df79d65cea88420.png",
+        "sha256": "4009a32bef502f699274c078d7d5c3930de6d88dbab3d9261df79d65cea88420",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "f1fdf3a93710396b3089fc05b7e25a3bb22b8c3f1cf56a961f223f3fce79b23e",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP2306029",
+      "category": "safe-driving",
+      "text": "Jedete za dvěma motocykly, jejichž řidiči používají označení “L” (autoškola). Je vzhledem k bezpečnosti silničního provozu vhodné se zařazovat při předjíždění mezi tato vozidla?",
+      "choices": [
+        {
+          "id": "3429953",
+          "text": "Ano. Navíc to přispěje ke zvýšení plynulosti silničního provozu."
+        },
+        {
+          "id": "3429954",
+          "text": "Ne. Zákon o silničním provozu to sice nezakazuje, avšak nepřispěje to ke zvýšení bezpečnosti silničního provozu."
+        },
+        {
+          "id": "3429955",
+          "text": "Zařazování se mezi tato vozidla při předjíždění nemá žádný negativní vliv na bezpečnost provozu."
+        }
+      ],
+      "correctId": "3429954",
+      "image": {
+        "src": "./media/95e8ed56d54ad3652dc0b5c9b5e28171bf87f88c3060478756a1f28690575af2.png",
+        "sha256": "95e8ed56d54ad3652dc0b5c9b5e28171bf87f88c3060478756a1f28690575af2",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "e2f19f2c2366f5a067f31e3e27f330aeb389080d8345b826add3112fc36815f3",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP2306030",
+      "category": "safe-driving",
+      "text": "Smí řidič vozidla z výhledu přejíždět podélnou čáru souvislou při předjíždění cyklisty?",
+      "choices": [
+        {
+          "id": "3429956",
+          "text": "Ne, řidič nesmí předjíždět, jelikož vodorovnou dopravní značku podélnou čáru souvislou je zakázáno přejíždět nebo ji nákladem přesahovat."
+        },
+        {
+          "id": "3429957",
+          "text": "Ano, ale pouze v obci."
+        },
+        {
+          "id": "3429958",
+          "text": "Ano."
+        }
+      ],
+      "correctId": "3429958",
+      "image": {
+        "src": "./media/d7ecb309bcf0ba60d4bc2684cac2e84abe94c41c2fb9633b6c7bd8f46bf7f870.png",
+        "sha256": "d7ecb309bcf0ba60d4bc2684cac2e84abe94c41c2fb9633b6c7bd8f46bf7f870",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "3496a3efe495013db65b1cf8f305f398e10872f9d0b506d300e551f728918f04",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP2306045",
+      "category": "safe-driving",
+      "text": "Jak může řidič snížit riziko střetu s projíždějícím cyklistou při vystupovaní z vozidla?",
+      "choices": [
+        {
+          "id": "3430001",
+          "text": "Řidič vozidla nemá povinnost, aby v dané situaci přemýšlel za ostatní účastníky provozu. Cyklista musí předvídat a rychlost jízdy přizpůsobit situaci, aby nedošlo ke kolizi."
+        },
+        {
+          "id": "3430002",
+          "text": "Řidič vozidla využívá tzv. holandského manévru, kdy dveře otevře pravou (vzdálenější) rukou, která ho přinutí natočit tělo. Tímto způsobem lépe zkontroluje zpětné zrcátko a přes levé rameno se ohlédne vzad ještě před úplným otevřením dveří."
+        },
+        {
+          "id": "3430003",
+          "text": "Řidič vozidla se musí důkladně podívat do zpětného zrcátka na čelním skle a následně se ohlédne přes pravé rameno, aby celou situaci zkontroloval ve skle zadních dveří. Současně levou rukou otevírá dveře, aby projíždějícím cyklistům dal signál, že hodlá vystupovat."
+        }
+      ],
+      "correctId": "3430002",
+      "image": {
+        "src": "./media/70d4c6a6ce89cc51842dc87d361d83b24ded3bf38675917c749dd776226e35e8.png",
+        "sha256": "70d4c6a6ce89cc51842dc87d361d83b24ded3bf38675917c749dd776226e35e8",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "83f3eea55411c8a91d235f83a8bcea13e30ed086c96bcbdb78f0492d49bc5985",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
+    },
+    {
       "id": "RP2403001",
       "category": "safe-driving",
       "text": "Co se rozumí pod pojmem \"defenzivní jízda\"?",
@@ -1443,6 +2166,277 @@
       "correctId": "3430013",
       "revision": "e2f3feb399bb961a2b558912551822d04affd21044a76803fd2d1bff9163c79e",
       "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP2403004",
+      "category": "safe-driving",
+      "text": "Jakým způsobem může ovlivnit výhled z vozidla sloupek mezi čelnim sklem a bočním oknem?",
+      "choices": [
+        {
+          "id": "3430022",
+          "text": "Taková situace by neměla nastat, konstrukce karoserie je výrobcem uzpůsobena tak, aby měl řidič v každém okamžiku neomezený výhled před vozidlo. Výhled tedy není nikdy omezen."
+        },
+        {
+          "id": "3430023",
+          "text": "Řidič nemůže takovou situaci vůbec ovlivnit."
+        },
+        {
+          "id": "3430024",
+          "text": "Takové omezení výhledu je dané konstrukcí vozidla, řidič by měl zohlednit prostor omezeného výhledu a kontrolovat situaci vyhlédnutím za sloupek, jen tak dokáže omezený výhled eliminovat."
+        }
+      ],
+      "correctId": "3430024",
+      "image": {
+        "src": "./media/daf03246ebe2d0cd66ab9b3315fd51a305da17d4263e42f0af8162bb58913f55.png",
+        "sha256": "daf03246ebe2d0cd66ab9b3315fd51a305da17d4263e42f0af8162bb58913f55",
+        "width": 636,
+        "height": 324
+      },
+      "revision": "b512cc0a75b6ecd239cc07642e58083e81015ae8c7678d98d8bfaad70fd08ed4",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP2403009",
+      "category": "safe-driving",
+      "text": "Který z uvedených sdělovačů informuje řidiče motorového vozidla o rozsvícených obrysových světlech?",
+      "choices": [
+        {
+          "id": "3430037",
+          "text": "",
+          "image": {
+            "src": "./media/e439ce94001801bd0283e1b00a87f67066ca7f5d46540675e9df7de7191a31cc.png",
+            "sha256": "e439ce94001801bd0283e1b00a87f67066ca7f5d46540675e9df7de7191a31cc",
+            "width": 115,
+            "height": 117
+          }
+        },
+        {
+          "id": "3430038",
+          "text": "",
+          "image": {
+            "src": "./media/451a6bb2c557e5e4bd6b22225b7add85188a0db862917ec5b6030342d7e440b6.png",
+            "sha256": "451a6bb2c557e5e4bd6b22225b7add85188a0db862917ec5b6030342d7e440b6",
+            "width": 115,
+            "height": 117
+          }
+        },
+        {
+          "id": "3430039",
+          "text": "",
+          "image": {
+            "src": "./media/84b3c7335cf6a8d360fd7ec85923d8752d5eea8dc42634bb5f19086578654e13.png",
+            "sha256": "84b3c7335cf6a8d360fd7ec85923d8752d5eea8dc42634bb5f19086578654e13",
+            "width": 118,
+            "height": 117
+          }
+        }
+      ],
+      "correctId": "3430037",
+      "revision": "c11d07b3d3699a665931dea1ac2685cf260dbfae69780c2f04df3fb65153b322",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP2403010",
+      "category": "safe-driving",
+      "text": "Který z uvedených sdělovačů informuje řidiče motorového vozidla o rozsvícených potkávacích světlech?",
+      "choices": [
+        {
+          "id": "3430040",
+          "text": "",
+          "image": {
+            "src": "./media/e183403ee97deb9bcec5521165beb2df31d6b7bedaae34e5b91a0b72bbb9d1ba.png",
+            "sha256": "e183403ee97deb9bcec5521165beb2df31d6b7bedaae34e5b91a0b72bbb9d1ba",
+            "width": 115,
+            "height": 117
+          }
+        },
+        {
+          "id": "3430041",
+          "text": "",
+          "image": {
+            "src": "./media/8de412162c154b9ce7f7dda5314a43d59a9f67a1801ebc9f38da43ed1017cb76.png",
+            "sha256": "8de412162c154b9ce7f7dda5314a43d59a9f67a1801ebc9f38da43ed1017cb76",
+            "width": 115,
+            "height": 117
+          }
+        },
+        {
+          "id": "3430042",
+          "text": "",
+          "image": {
+            "src": "./media/84b3c7335cf6a8d360fd7ec85923d8752d5eea8dc42634bb5f19086578654e13.png",
+            "sha256": "84b3c7335cf6a8d360fd7ec85923d8752d5eea8dc42634bb5f19086578654e13",
+            "width": 118,
+            "height": 117
+          }
+        }
+      ],
+      "correctId": "3430040",
+      "revision": "34dc9a1b33f322bd1b218c125cd547bf0aa691bad42e973f2af0f3ae7bf9ffaa",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP2403011",
+      "category": "safe-driving",
+      "text": "Který z uvedených sdělovačů informuje řidiče motorového vozidla o rozsvícených dálkových světlech?",
+      "choices": [
+        {
+          "id": "3430043",
+          "text": "",
+          "image": {
+            "src": "./media/80b83ec35d4d3f3f1bf9ce06b605d419f50cd3e666896e7c04064e6c7b750d94.png",
+            "sha256": "80b83ec35d4d3f3f1bf9ce06b605d419f50cd3e666896e7c04064e6c7b750d94",
+            "width": 118,
+            "height": 117
+          }
+        },
+        {
+          "id": "3430044",
+          "text": "",
+          "image": {
+            "src": "./media/451a6bb2c557e5e4bd6b22225b7add85188a0db862917ec5b6030342d7e440b6.png",
+            "sha256": "451a6bb2c557e5e4bd6b22225b7add85188a0db862917ec5b6030342d7e440b6",
+            "width": 115,
+            "height": 117
+          }
+        },
+        {
+          "id": "3430045",
+          "text": "",
+          "image": {
+            "src": "./media/0b50b48a63c82211a7fad07e5d7f3a2ea2d304a047d3b4755c9566995bfdf77e.png",
+            "sha256": "0b50b48a63c82211a7fad07e5d7f3a2ea2d304a047d3b4755c9566995bfdf77e",
+            "width": 114,
+            "height": 114
+          }
+        }
+      ],
+      "correctId": "3430043",
+      "revision": "5cf60f65f1c94ba4804f67822981bbd9f19560c3c198738026131d1c63f7b838",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=2"
+    },
+    {
+      "id": "RP2403012",
+      "category": "safe-driving",
+      "text": "Který z uvedených sdělovačů informuje řidiče motorového vozidla o rozsvícených předních mlhových světlech?",
+      "choices": [
+        {
+          "id": "3430046",
+          "text": "",
+          "image": {
+            "src": "./media/8de412162c154b9ce7f7dda5314a43d59a9f67a1801ebc9f38da43ed1017cb76.png",
+            "sha256": "8de412162c154b9ce7f7dda5314a43d59a9f67a1801ebc9f38da43ed1017cb76",
+            "width": 115,
+            "height": 117
+          }
+        },
+        {
+          "id": "3430047",
+          "text": "",
+          "image": {
+            "src": "./media/451a6bb2c557e5e4bd6b22225b7add85188a0db862917ec5b6030342d7e440b6.png",
+            "sha256": "451a6bb2c557e5e4bd6b22225b7add85188a0db862917ec5b6030342d7e440b6",
+            "width": 115,
+            "height": 117
+          }
+        },
+        {
+          "id": "3430048",
+          "text": "",
+          "image": {
+            "src": "./media/0b50b48a63c82211a7fad07e5d7f3a2ea2d304a047d3b4755c9566995bfdf77e.png",
+            "sha256": "0b50b48a63c82211a7fad07e5d7f3a2ea2d304a047d3b4755c9566995bfdf77e",
+            "width": 114,
+            "height": 114
+          }
+        }
+      ],
+      "correctId": "3430046",
+      "revision": "db014e21748a2396de7321bbeb6e5ecf9ab063069ed6f32b1213d0f1fbd6817b",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP2403013",
+      "category": "safe-driving",
+      "text": "Který z uvedených sdělovačů informuje řidiče motorového vozidla o rozsvícených zadních mlhových světlech?",
+      "choices": [
+        {
+          "id": "3430049",
+          "text": "",
+          "image": {
+            "src": "./media/f7800deb988ce3ba207c8cbb1e62f1979ee61898e852a772b65b14f7f3886b60.png",
+            "sha256": "f7800deb988ce3ba207c8cbb1e62f1979ee61898e852a772b65b14f7f3886b60",
+            "width": 114,
+            "height": 114
+          }
+        },
+        {
+          "id": "3430050",
+          "text": "",
+          "image": {
+            "src": "./media/7f2dca2d2c34cd8dc4cbe1b3b345a8eb20713d573d281a1a271a1eae73f9df1e.png",
+            "sha256": "7f2dca2d2c34cd8dc4cbe1b3b345a8eb20713d573d281a1a271a1eae73f9df1e",
+            "width": 115,
+            "height": 117
+          }
+        },
+        {
+          "id": "3430051",
+          "text": "",
+          "image": {
+            "src": "./media/a121e767774f611cde1cfa2fc90e3bf8745036e499b8d2673a20c9770456e763.png",
+            "sha256": "a121e767774f611cde1cfa2fc90e3bf8745036e499b8d2673a20c9770456e763",
+            "width": 115,
+            "height": 115
+          }
+        }
+      ],
+      "correctId": "3430049",
+      "revision": "fa033b85290f89e2f91cf08d75cb4bf972a9115bda470691366be29ebbbbe662",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=1"
+    },
+    {
+      "id": "RP2403014",
+      "category": "safe-driving",
+      "text": "Který z uvedených sdělovačů informuje řidiče motorového vozidla o závadě brzdového systému?",
+      "choices": [
+        {
+          "id": "3430052",
+          "text": "",
+          "image": {
+            "src": "./media/2fda9889462384ae45850190751b3552b5755fec1da0a99c8d2835220be4e6e4.png",
+            "sha256": "2fda9889462384ae45850190751b3552b5755fec1da0a99c8d2835220be4e6e4",
+            "width": 120,
+            "height": 120
+          }
+        },
+        {
+          "id": "3430053",
+          "text": "",
+          "image": {
+            "src": "./media/42454a821cadbc0d1450998018d0cb3f3825aa2787220deb76ecc002021b6294.png",
+            "sha256": "42454a821cadbc0d1450998018d0cb3f3825aa2787220deb76ecc002021b6294",
+            "width": 124,
+            "height": 125
+          }
+        },
+        {
+          "id": "3430054",
+          "text": "",
+          "image": {
+            "src": "./media/68f46df524b978136cd1e282dfd134fb7163c6a8d4abd9498bb790ffa6755abb.png",
+            "sha256": "68f46df524b978136cd1e282dfd134fb7163c6a8d4abd9498bb790ffa6755abb",
+            "width": 125,
+            "height": 125
+          }
+        }
+      ],
+      "correctId": "3430052",
+      "revision": "59ed1b0d290ca25100e875837eb748d6b8eda0f5b8a7a5770b77e4bc0d37566c",
+      "sourceUrl": "https://etesty.md.gov.cz/ro/Bulletin/List?id=53&pageSize=50&pagex=3"
     }
+  ],
+  "compatibleVersions": [
+    "preview-b-safe-driving-2026-10-08-d7d1d93b3643"
   ]
 }

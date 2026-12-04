@@ -6,7 +6,7 @@ export const releases = [
       "Přepracované otázky, označování k návratu a přímý přehled chyb po tréninku.",
       "Zvětšování obrázků u ověřených obrazových otázek.",
     ],
-    questions: ["Stávajících 65 ověřených otázek ze zásad bezpečné jízdy."],
+    questions: ["Přibyly ověřené obrazové otázky ze zásad bezpečné jízdy. Počet dostupných otázek v této lekci vzrostl z 65 na 98."],
   },
   {
     date: "2026-12-03",
