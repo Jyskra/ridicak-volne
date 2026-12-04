@@ -197,6 +197,11 @@ def audit_record(
     references = check_assets(source, references, checked_assets, images=images, videos=videos)
     row["media"] = references
     if any(asset["kind"] == "video" for asset in references):
+        if (catalogue and len(references) == 1 and references[0]["slot"] == "prompt"
+                and references[0]["status"] == "bytes-verified" and
+                all(option["text"].strip() for option in online["answers"])):
+            candidate = candidate_question(online, record, {})
+            row["videoPractice"] = {"choices": candidate["choices"], "correctId": candidate["correctId"]}
         return {**row, "practiceStatus": "dynamic-video"}, None
     if any(asset["format"] not in MEDIA_FORMATS for asset in references):
         return {**row, "practiceStatus": "unsupported-media-format"}, None

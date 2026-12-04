@@ -323,7 +323,7 @@ function videoPracticeForm(question) {
         <span class="choice-key">${String.fromCharCode(65 + index)}</span><span class="choice-text">${escapeHtml(choice.text)}</span>
         <span class="choice-state" hidden></span>
       </button>`).join("")}
-      <p class="notice" role="status" hidden></p>
+      <p class="sr-only" role="status"></p>
     </div>
   </details>`;
 }
@@ -345,9 +345,8 @@ function answerVideoQuestion(button) {
     }
   }
   const result = group.querySelector("[role=status]");
-  result.classList.add(correct ? "is-correct" : "is-incorrect");
+  result.className = `notice ${correct ? "is-correct" : "is-incorrect"}`;
   result.textContent = correct ? "Správná odpověď." : "Chybná odpověď. Správná možnost je označená výše.";
-  result.hidden = false;
 }
 
 function item(question, { selected, fromCatalogue = false } = {}) {
