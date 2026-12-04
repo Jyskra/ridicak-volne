@@ -163,12 +163,16 @@ def parse_question(payload: str, expected_id: int) -> dict:
     }
 
 
-def read_question(source: OfficialSource, numeric_id: int) -> tuple[dict, Snapshot]:
+def question_snapshot(source: OfficialSource, numeric_id: int) -> Snapshot:
     if type(numeric_id) is not int or numeric_id < 1:
         raise SourceError("Official question ID must be a positive integer")
-    snapshot = source.get(
+    return source.get(
         f"{QUESTION_URL}{numeric_id}", content_types={"application/json"}, max_bytes=RESPONSE_LIMIT
     )
+
+
+def read_question(source: OfficialSource, numeric_id: int) -> tuple[dict, Snapshot]:
+    snapshot = question_snapshot(source, numeric_id)
     return parse_question(snapshot.text(), numeric_id), snapshot
 
 

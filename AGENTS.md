@@ -2,6 +2,7 @@
 
 - Use Czech for application copy and English for technical documentation, source identifiers and commits.
 - Start with group B. Keep group applicability and versioned rules in the domain model. Use only approved releases in the application.
+- The marked testing branch can use the documented text-only subset reconciled against the official practice lesson and bulletin. Keep that scope visibly distinct from a complete exam release.
 - Preserve exact question wording, option order, source identities and media associations. An answer must have explicit official evidence. Stop an import on incomplete traversal, conflicting evidence or unrecognized markup.
 - Keep source snapshots, candidate datasets, test fixtures and approved releases distinct. Keep raw source data, candidate files and multimedia out of Git unless review has confirmed the applicable rights.
 - Keep the data pipeline independent of the UI. Keep browser persistence and exam behavior independent of presentation.

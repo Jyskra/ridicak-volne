@@ -16,11 +16,17 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 OFFICIAL_HOST = "etesty.md.gov.cz"
 USER_AGENT = "RidicakVolne/0.1 (+https://github.com/Jyskra/ridicak-volne)"
-RETRYABLE_STATUSES = {429, 502, 503, 504}
+ACCESS_CONTROL_STATUSES = {401, 403, 407, 429}
+RETRYABLE_STATUSES = {502, 503, 504}
+HTML_TYPES = {"text/html", "application/xhtml+xml"}
 
 
 class SourceError(ValueError):
     """The source response cannot be trusted or retrieved."""
+
+
+class SourceAccessError(SourceError):
+    """The service challenged, denied or rate-limited the acquisition."""
 
 
 def official_url(url: str) -> str:
@@ -125,6 +131,10 @@ class OfficialSource:
             try:
                 with self.opener.open(Request(url, headers=headers), timeout=20) as response:
                     response_type = response.headers.get_content_type()
+                    if response.status in ACCESS_CONTROL_STATUSES:
+                        raise SourceAccessError(f"HTTP {response.status} from {url}")
+                    if response_type in HTML_TYPES and response_type not in content_types:
+                        raise SourceAccessError(f"Unexpected HTML from the non-HTML endpoint {url}")
                     if response.status != 200 or response_type not in content_types:
                         raise SourceError(f"Unexpected HTTP response type {response_type} at {url}")
                     declared_length = response.headers.get("Content-Length")
@@ -139,6 +149,10 @@ class OfficialSource:
                         raise SourceError(f"Empty or oversized response from {url}")
                     if declared_length and len(body) != int(declared_length):
                         raise IncompleteRead(body, max(0, int(declared_length) - len(body)))
+                    if response_type not in HTML_TYPES:
+                        first = body[:512].removeprefix(b"\xef\xbb\xbf").lstrip().lower()
+                        if first.startswith((b"<!doctype html", b"<html", b"<head", b"<body")):
+                            raise SourceAccessError(f"HTML challenge at the non-HTML endpoint {url}")
                     if response_type == "application/pdf" and not body.startswith(b"%PDF-"):
                         raise SourceError(f"Invalid PDF header at {url}")
                     snapshot = Snapshot(
@@ -163,6 +177,8 @@ class OfficialSource:
             except HTTPError as error:
                 if error.code == 304 and cached:
                     return cached
+                if error.code in ACCESS_CONTROL_STATUSES:
+                    raise SourceAccessError(f"HTTP {error.code} from {url}") from error
                 if error.code not in RETRYABLE_STATUSES or attempt == 2:
                     raise SourceError(f"HTTP {error.code} from {url}") from error
                 retry_after = error.headers.get("Retry-After")

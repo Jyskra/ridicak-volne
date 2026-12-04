@@ -1,0 +1,194 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  chooseAnswer, createSession, emptyProgress, expireSession, finishSession, progressSummary,
+  recordSession, remainingMs, sampleQuestions, scoreSession, validateDataset, validateProgress, validateSession,
+} from "../web/assets/model.mjs";
+
+const sourceUrl = "https://etesty.md.gov.cz/ro/DLArea/Index?id=3";
+
+function fixture() {
+  return {
+    schema: 1,
+    version: "fixture-v1",
+    officialRelease: "2026-10-08",
+    sourceUrl,
+    scope: "Synthetic practice fixture",
+    questions: ["q1", "q2", "q3"].map((id) => ({
+      id,
+      revision: "r1",
+      category: "safe-driving",
+      text: `Fixture ${id}`,
+      choices: [
+        { id: "A", text: "First option" },
+        { id: "B", text: "Second option" },
+        { id: "C", text: "Third option" },
+      ],
+      correctId: "B",
+      sourceUrl,
+    })),
+  };
+}
+
+function start(dataset, options = {}) {
+  return createSession(dataset, { id: "attempt-1", now: 1_000, random: () => 0, ...options });
+}
+
+function roundTrip(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+test("validates IDs, releases, official URLs, and the explicit correct choice", () => {
+  const dataset = fixture();
+  assert.equal(validateDataset(dataset), dataset);
+  for (const damaged of [
+    { ...dataset, officialRelease: "2026-02-31" },
+    { ...dataset, sourceUrl: "https://etesty.md.gov.cz.example.com/" },
+    { ...dataset, sourceUrl: "https://reviewer@etesty.md.gov.cz/" },
+    { ...dataset, status: "candidate-unapproved" },
+    { ...dataset, questions: [dataset.questions[0], dataset.questions[0]] },
+    { ...dataset, questions: [{ ...dataset.questions[0], correctId: "D" }] },
+    { ...dataset, questions: [{ ...dataset.questions[0], category: "other" }] },
+    { ...dataset, questions: [{ ...dataset.questions[0], choices: [{ id: "A", text: "x" }, { id: "A", text: "y" }] }] },
+  ]) {
+    assert.throws(() => validateDataset(damaged), TypeError);
+  }
+});
+
+test("accepts image-only options with local verified metadata and rejects external or changed media paths", () => {
+  const dataset = fixture();
+  const checksum = "a".repeat(64);
+  const image = { src: `./media/${checksum}.jpg`, sha256: checksum, width: 800, height: 600 };
+  dataset.questions[0].choices[0] = { id: "A", text: "", image };
+  assert.equal(validateDataset(dataset), dataset);
+  for (const src of ["https://etesty.md.gov.cz/image.jpg", `./media/${"b".repeat(64)}.jpg`]) {
+    dataset.questions[0].choices[0].image = { ...image, src };
+    assert.throws(() => validateDataset(dataset), TypeError);
+  }
+});
+
+test("restores a session from an explicitly compatible practice release", () => {
+  const dataset = fixture();
+  const session = start(dataset, { count: 2 });
+  const updated = { ...dataset, version: "fixture-v2", compatibleVersions: [dataset.version] };
+  assert.equal(validateSession(session, validateDataset(updated)), session);
+  assert.throws(() => validateSession(session, { ...updated, compatibleVersions: [] }), TypeError);
+});
+
+test("partial Fisher–Yates samples every ordered pair with equal probability", () => {
+  const questions = Object.freeze(["A", "B", "C"]);
+  const combinations = [];
+  for (let first = 0; first < 3; first += 1) {
+    for (let second = 0; second < 2; second += 1) {
+      const draws = [(first + 0.5) / 3, (second + 0.5) / 2];
+      const sample = sampleQuestions(questions, 2, () => draws.shift());
+      combinations.push(sample.join(""));
+    }
+  }
+  assert.deepEqual(combinations.sort(), ["AB", "AC", "BA", "BC", "CA", "CB"]);
+  assert.throws(() => sampleQuestions(questions, 2, () => 1), RangeError);
+  assert.throws(() => sampleQuestions(questions, 4), RangeError);
+});
+
+test("sessions preserve an injectable selection order without changing official choices", () => {
+  const dataset = fixture();
+  const selected = start(dataset, { count: 2, random: () => 0.9 });
+  assert.deepEqual(selected.questionIds, ["q3", "q1"]);
+  assert.deepEqual(start(dataset, { count: 2, random: () => 0.9 }), selected);
+  assert.deepEqual(dataset.questions[2].choices.map(({ id }) => id), ["A", "B", "C"]);
+  assert.deepEqual(start(dataset, { count: 50 }).questionIds, ["q1", "q2", "q3"]);
+});
+
+test("updates valid choices immutably and scores only the final selected answers", () => {
+  const dataset = fixture();
+  const active = start(dataset);
+  let answered = chooseAnswer(active, dataset, "q1", "A", 1_001);
+  assert.deepEqual(active.answers, {});
+  assert.equal(chooseAnswer(answered, dataset, "q1", "A", 1_002), answered);
+  answered = chooseAnswer(answered, dataset, "q1", "B", 1_003);
+  answered = chooseAnswer(answered, dataset, "q2", "C", 1_004);
+  const finished = finishSession(answered, dataset, 1_005);
+  assert.deepEqual(scoreSession(finished, dataset), { total: 3, correct: 1, incorrect: 1, unanswered: 1 });
+  assert.throws(() => chooseAnswer(finished, dataset, "q3", "A", 1_006), RangeError);
+});
+
+test("rejects question and choice IDs outside the active selection", () => {
+  const dataset = fixture();
+  const session = start(dataset, { count: 1 });
+  assert.throws(() => chooseAnswer(session, dataset, "q3", "B", 1_001), RangeError);
+  assert.throws(() => chooseAnswer(session, dataset, "q1", "D", 1_001), RangeError);
+  assert.throws(() => chooseAnswer(session, dataset, "q1", "B", 999), RangeError);
+});
+
+test("counts down from the saved deadline and blocks an answer at the exact boundary", () => {
+  const dataset = fixture();
+  const active = start(dataset, { mode: "timed", durationMs: 100 });
+  const restored = validateSession(roundTrip(active), dataset);
+  assert.equal(remainingMs(restored, 1_099), 1);
+  assert.equal(remainingMs(restored, 1_100), 0);
+  assert.equal(expireSession(restored, dataset, 1_099), restored);
+  const answered = chooseAnswer(restored, dataset, "q1", "B", 1_099);
+  assert.throws(() => scoreSession(answered, dataset), RangeError);
+  assert.throws(() => chooseAnswer(answered, dataset, "q2", "A", 1_100), RangeError);
+  const expired = finishSession(answered, dataset, 100_000);
+  assert.equal(expired.status, "expired");
+  assert.equal(expired.finishedAt, 1_100);
+  assert.equal(finishSession(expired, dataset, 101_000), expired);
+  assert.deepEqual(scoreSession(expired, dataset), { total: 3, correct: 1, incorrect: 0, unanswered: 2 });
+});
+
+test("checks serialized session versions, timestamps, selected types and saved answers", () => {
+  const dataset = fixture();
+  const session = start(dataset, { count: 2, mode: "timed", durationMs: 100 });
+  for (const damaged of [
+    { ...session, datasetVersion: "unknown" },
+    { ...session, deadline: 100 },
+    { ...session, questionIds: ["q1", "q1"] },
+    { ...session, answers: { q3: "A" } },
+    { ...session, answers: { q1: "D" } },
+    { ...session, status: "submitted", finishedAt: 1_100 },
+    { ...session, status: "expired", finishedAt: 1_101 },
+  ]) {
+    assert.throws(() => validateSession(roundTrip(damaged), dataset), TypeError);
+  }
+});
+
+test("records only finished attempts, deduplicates replayed writes and restores progress", () => {
+  const dataset = fixture();
+  const progress = emptyProgress();
+  const session = start(dataset);
+  const answered = chooseAnswer(session, dataset, "q1", "B", 1_001);
+  assert.throws(() => recordSession(progress, answered, dataset), RangeError);
+  const finished = finishSession(answered, dataset, 1_005);
+  const updated = recordSession(progress, finished, dataset);
+  assert.deepEqual(progress.history, []);
+  const restored = validateProgress(roundTrip(updated));
+  assert.equal(recordSession(restored, finished, dataset), restored);
+  assert.deepEqual(restored.history[0], {
+    id: "attempt-1", mode: "practice", status: "submitted", datasetVersion: "fixture-v1",
+    startedAt: 1_000, finishedAt: 1_005, total: 3, correct: 1, incorrect: 0, unanswered: 2,
+  });
+  assert.deepEqual(progressSummary(restored, dataset), { total: 3, seen: 1, correct: 1, mistakes: 0, weaknesses: 0 });
+  assert.throws(() => validateProgress({ ...restored, history: [restored.history[0], restored.history[0]] }), TypeError);
+});
+
+test("uses recent mistakes for review, detects repeated misses and resets revised questions", () => {
+  const dataset = fixture();
+  let progress = emptyProgress();
+  assert.throws(() => start(dataset, { mode: "mistakes", progress }), RangeError);
+  for (const id of ["miss-one", "miss-two"]) {
+    const active = start(dataset, { id });
+    const answered = chooseAnswer(active, dataset, "q1", "A", 1_001);
+    progress = recordSession(progress, finishSession(answered, dataset, 1_002), dataset);
+  }
+  assert.deepEqual(progressSummary(progress, dataset), { total: 3, seen: 1, correct: 0, mistakes: 1, weaknesses: 1 });
+  const review = start(dataset, { mode: "mistakes", progress, id: "review" });
+  assert.deepEqual(review.questionIds, ["q1"]);
+  const corrected = chooseAnswer(review, dataset, "q1", "B", 1_001);
+  const reviewed = recordSession(progress, finishSession(corrected, dataset, 1_002), dataset);
+  assert.deepEqual(progressSummary(reviewed, dataset), { total: 3, seen: 1, correct: 1, mistakes: 0, weaknesses: 0 });
+  const revised = { ...dataset, version: "fixture-v2", questions: [{ ...dataset.questions[0], revision: "r2" }, ...dataset.questions.slice(1)] };
+  assert.deepEqual(progressSummary(progress, revised), { total: 3, seen: 0, correct: 0, mistakes: 0, weaknesses: 0 });
+  assert.throws(() => start(revised, { mode: "mistakes", progress }), RangeError);
+  assert.equal(progress.history.length, 2);
+});
