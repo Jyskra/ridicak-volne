@@ -492,6 +492,46 @@ class BrowserSmokeTests(unittest.TestCase):
         expect(self.page.locator(".video-practice .choice.is-correct")).to_have_attribute(
             "data-value", practice["correctId"],
         )
+        entries = self.catalogue["questions"]
+        total = sum(q["status"] == "ready" or bool(q.get("videoPractice")) for q in entries)
+        total_label = f"{total:,}".replace(",", " ")
+
+        def stat(label):
+            return self.page.locator(".progress-row").filter(has_text=label).locator("dd")
+
+        self.page.get_by_role("link", name="Pokrok", exact=True).click()
+        self.page.reload()
+        expect(stat("Probrané otázky")).to_have_text(f"1 / {total_label}")
+        expect(stat("K zopakování")).to_have_text("1")
+        expect(stat("Denní cíl")).to_have_text("1 / 10")
+        self.page.get_by_role("link", name="Řidičák volně – domů").click()
+        expect(self.page.get_by_role("progressbar", name="Probrané otázky")).to_have_attribute("max", str(total))
+        expect(self.page.locator(".home-catalogue strong")).to_have_text(f"{len(entries):,}".replace(",", " "))
+        self.page.get_by_role("link", name="Procvičit chyby", exact=True).click()
+        expect(self.page.get_by_role("button", name="Začít opakování")).to_have_count(0)
+        self.page.get_by_role("link", name="Zopakovat videootázky").click()
+        expect(self.page.locator("#question-filter")).to_have_value("video-mistakes")
+        expect(self.page.locator("#catalogue-count")).to_have_text("1–1 z 1 otázek")
+        row = self.page.locator(".catalogue-item > summary")
+        expect(row).to_contain_text(video["id"])
+        row.click()
+        self.page.get_by_text("Odpovědět po přehrání videa", exact=True).click()
+        self.page.locator(f'[data-action="video-answer"][data-value="{practice["correctId"]}"]').click()
+        expect(self.page.locator(".video-practice [role=status]")).to_contain_text("Správná odpověď")
+        row.click()
+        expect(self.page.locator("#catalogue-count")).to_have_text("0 otázek")
+        self.page.get_by_role("link", name="Pokrok", exact=True).click()
+        expect(stat("Probrané otázky")).to_have_text(f"1 / {total_label}")
+        expect(stat("K zopakování")).to_have_text("0")
+        expect(stat("Naposledy správně")).to_have_text("1")
+
+        self.page.get_by_role("link", name="Řidičák volně – domů").click()
+        self.page.get_by_role("button", name="Pokračovat v procvičování").click()
+        self.answer()
+        self.page.once("dialog", lambda dialog: dialog.accept())
+        self.page.get_by_role("button", name="Ukončit a vyhodnotit").click()
+        self.page.get_by_role("link", name="Pokrok", exact=True).click()
+        expect(stat("Probrané otázky")).to_have_text(f"2 / {total_label}")
 
     def test_image_question_and_review_at_supported_widths(self):
         question = next((q for q in self.questions.values() if q.get("image")), None)

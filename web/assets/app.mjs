@@ -1,6 +1,7 @@
 import {
-  chooseAnswer, createSession, emptyProgress, expireSession, finishSession, progressSummary,
-  GROUPS, officialVideoUrl, prepareCatalogue, recordSession, remainingMs, reviewedExplanation, reviewSession,
+  chooseAnswer, createSession, currentProgress, emptyProgress, expireSession, finishSession, progressSummary,
+  GROUPS, isTrackableQuestion, officialVideoUrl, prepareCatalogue, recordSession, recordVideoAnswer, remainingMs,
+  reviewedExplanation, reviewSession,
   scoreSession, supportsSessionVersion, TOPICS, validateProgress, validateSession,
 } from "./model.mjs";
 import { approvedExplanations } from "./explanations.mjs";
@@ -34,6 +35,7 @@ let timerThreshold = null;
 let displayedPage = "domu";
 const dateFormat = new Intl.DateTimeFormat("cs-CZ", { dateStyle: "long" });
 const shortDateFormat = new Intl.DateTimeFormat("cs-CZ", { dateStyle: "medium" });
+const questionNumber = new Intl.NumberFormat("cs-CZ");
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -111,27 +113,41 @@ function activeNotice() {
   return `<p class="notice">Máš rozpracovanou sadu. <a href="#lekce">Vrátit se k otázkám</a></p>`;
 }
 
-function progressRows() {
-  const { seen, correct, total, mistakes } = progressSummary(state.progress, dataset);
+function practiceBreakdown() {
+  const { regular, video, sourceOnly } = dataset.questionCounts;
+  return [
+    `${questionNumber.format(regular)} k běžnému procvičování`,
+    ...(video ? [`${questionNumber.format(video)} s videem v katalogu`] : []),
+    ...(sourceOnly ? [`${questionNumber.format(sourceOnly)} pouze v eTestech`] : []),
+  ].join(" · ");
+}
+
+function groupBPracticeBreakdown() {
+  const { groupBRegular, groupBVideo } = dataset.questionCounts;
+  const regular = `${questionNumber.format(groupBRegular)} k běžnému procvičování`;
+  return groupBVideo ? `${regular} · ${questionNumber.format(groupBVideo)} s videem v katalogu` : regular;
+}
+
+function progressRows({ seen, correct, total, mistakes }) {
   const today = countToday();
   return `<dl class="progress-list">
-    <div class="progress-row"><dt>Denní cíl</dt><dd>${today} / ${DAY_GOAL}</dd></div>
-    <div class="progress-row"><dt>Probrané otázky</dt><dd>${seen} / ${total}</dd></div>
-    <div class="progress-row"><dt>Naposledy správně</dt><dd>${correct}</dd></div>
-    <div class="progress-row"><dt>K zopakování</dt><dd>${mistakes}</dd></div>
+    <div class="progress-row"><dt>Denní cíl</dt><dd>${questionNumber.format(today)} / ${DAY_GOAL}</dd></div>
+    <div class="progress-row"><dt>Probrané otázky z katalogu</dt><dd>${questionNumber.format(seen)} / ${questionNumber.format(total)}</dd></div>
+    <div class="progress-row"><dt>Naposledy správně</dt><dd>${questionNumber.format(correct)}</dd></div>
+    <div class="progress-row"><dt>K zopakování</dt><dd>${questionNumber.format(mistakes)}</dd></div>
   </dl>`;
 }
 
 function topicRows({ forB = false } = {}) {
   const counts = new Map();
-  for (const { category } of forB ? dataset.questions.filter(({ groups }) => groups.includes("B")) : dataset.entries) {
+  for (const { category } of forB ? dataset.groupBQuestions : dataset.entries) {
     counts.set(category, (counts.get(category) ?? 0) + 1);
   }
   return `<ul class="topic-list">${Object.entries(TOPICS).map(([id, label]) => {
-    const count = counts.get(id);
+    const count = counts.get(id) ?? 0;
     const row = `
         <span>${label}</span>
-        <span class="topic-end"><span class="topic-count">${count}</span><span aria-hidden="true">→</span></span>`;
+        <span class="topic-end"><span class="topic-count">${questionNumber.format(count)}</span><span aria-hidden="true">→</span></span>`;
     if (!count) return `<li class="topic-row"><div class="topic-unavailable"><span>${label}</span><small>Ověřuje se</small></div></li>`;
     if (forB) return `<li class="topic-row"><button type="button" class="topic-action" data-action="start"
       data-value="practice:10:${id}">${row}</button></li>`;
@@ -142,7 +158,7 @@ function topicRows({ forB = false } = {}) {
 function dashboard() {
   const active = state.session?.status === "active";
   const label = active || state.progress.history.length ? "Pokračovat v procvičování" : "Začít procvičovat";
-  const { seen, total } = progressSummary(state.progress, dataset);
+  const summary = progressSummary(state.progress, dataset);
   return `<section class="home-intro">
     <div class="home-copy">
       <p class="eyebrow">Autoškola · skupina B</p>
@@ -163,7 +179,7 @@ function dashboard() {
     <a class="home-catalogue" href="#otazky">
       <span class="home-catalogue-label">${dataset.fullCatalogue ? "Katalog všech otázek" : "Katalog otázek"}
         <span aria-hidden="true">↗</span></span>
-      <strong>${dataset.entries.length.toLocaleString("cs-CZ")}</strong>
+      <strong>${questionNumber.format(dataset.questionCounts.catalogue)}</strong>
       <span>${dataset.fullCatalogue ? "záznamů ve věstníku" : "otázek v dostupném výběru"}</span>
     </a>
   </section>
@@ -174,14 +190,14 @@ function dashboard() {
     </section>
     <section class="textbook-panel home-progress" aria-labelledby="prehled-pokroku">
       <header class="section-header"><h2 id="prehled-pokroku">Tvůj pokrok</h2><a href="#pokrok">Historie</a></header>
-      <progress class="progress-track" value="${seen}" max="${total}" aria-label="Probrané otázky"></progress>
-      ${progressRows()}
+      <progress class="progress-track" value="${summary.seen}" max="${summary.total}" aria-label="Probrané otázky"></progress>
+      ${progressRows(summary)}
     </section>
   </div>`;
 }
 
 function launcher() {
-  return `${heading("Procvičování skupiny B", "Správnou odpověď uvidíš hned po výběru.")}
+  return `${heading("Procvičování skupiny B", groupBPracticeBreakdown())}
     ${activeNotice()}
     ${hasReviewedExplanations ? `<label class="training-setting">
       <input id="show-explanations" type="checkbox"${state.showExplanations ? " checked" : ""}>
@@ -199,8 +215,7 @@ function launcher() {
 }
 
 function exam() {
-  const count = dataset.questions.filter((question) => question.category === "safe-driving" &&
-    question.groups.includes("B")).length;
+  const count = dataset.groupBQuestions.filter(({ category }) => category === "safe-driving").length;
   return `${heading("Trénink na čas", "Procvič si zásady bezpečné jízdy pro skupinu B s časovým limitem.")}
     ${activeNotice()}
     <section class="card stack">
@@ -212,13 +227,18 @@ function exam() {
 }
 
 function mistakesView() {
-  const mistakes = progressSummary(state.progress, dataset).mistakes;
-  return `${heading("Procvičit chyby", mistakes
+  const hasMistakes = (question) => currentProgress(state.progress, question)?.lastCorrect === false;
+  const regular = dataset.questions.some(hasMistakes);
+  const video = dataset.videoQuestions.some(hasMistakes);
+  return `${heading("Procvičit chyby", regular || video
     ? "Zopakuj si otázky, na které jsi naposledy odpověděl chybně."
     : "Po dokončeném tréninku se tu objeví otázky k zopakování.")}
     ${activeNotice()}
-    ${mistakes ? button("Začít opakování", "start", { value: "mistakes:20", primary: true })
-      : '<a class="button primary" href="#trenink">Přejít k procvičování</a>'}`;
+    <div class="button-row">
+      ${regular ? button("Začít opakování", "start", { value: "mistakes:20", primary: true }) : ""}
+      ${video ? `<a class="button ${regular ? "secondary" : "primary"}" href="#otazky?stav=video-mistakes">Zopakovat videootázky</a>` : ""}
+      ${regular || video ? "" : '<a class="button primary" href="#trenink">Přejít k procvičování</a>'}
+    </div>`;
 }
 
 function clockText(ms) {
@@ -368,8 +388,11 @@ function videoPracticeForm(question) {
 
 function answerVideoQuestion(button) {
   const group = button.closest("[data-video-question]");
-  const practice = catalogueEntries.get(group?.dataset.videoQuestion)?.videoPractice;
+  const questionId = group?.dataset.videoQuestion;
+  const practice = catalogueEntries.get(questionId)?.videoPractice;
   if (!practice || button.getAttribute("aria-disabled") === "true") return;
+  state.progress = recordVideoAnswer(state.progress, dataset, questionId, button.dataset.value);
+  saveState();
   const correct = button.dataset.value === practice.correctId;
   for (const choice of group.querySelectorAll("button")) {
     const matches = choice.dataset.value === practice.correctId;
@@ -385,6 +408,10 @@ function answerVideoQuestion(button) {
   const result = group.querySelector("[role=status]");
   result.className = `notice ${correct ? "is-correct" : "is-incorrect"}`;
   result.textContent = correct ? "Správná odpověď." : "Chybná odpověď. Správná možnost je označená výše.";
+  const filter = main.querySelector("#question-filter").value;
+  if (filter === "unseen" || (correct && ["mistakes", "video-mistakes"].includes(filter))) {
+    group.closest(".catalogue-item").addEventListener("toggle", () => updateCatalogue({ focusPagination: true }), { once: true });
+  }
 }
 
 function item(question) {
@@ -497,9 +524,11 @@ function results() {
 }
 
 function catalogue() {
-  const topic = new URLSearchParams(location.hash.split("?")[1]).get("tema");
+  const params = new URLSearchParams(location.hash.split("?")[1]);
+  const topic = params.get("tema");
+  const filter = params.get("stav");
   return `${heading("Katalog otázek", dataset.fullCatalogue
-    ? "Oficiální otázky napříč skupinami. Vyhledej kód nebo slovo ze zadání či odpovědi."
+    ? practiceBreakdown()
     : "Zatím je dostupný ověřený výběr pro skupinu B.")}
     <div class="catalogue-toolbar">
       <label>Najít otázku <input id="query" type="search" placeholder="Znění nebo kód otázky" autocomplete="off"></label>
@@ -519,6 +548,7 @@ function catalogue() {
         <option value="source">Pouze oficiální zdroj</option>
         <option value="unseen">Ještě neprocvičené</option>
         <option value="mistakes">Poslední odpověď chybná</option>
+        <option value="video-mistakes"${filter === "video-mistakes" ? " selected" : ""}>Chybné videootázky</option>
       </select></label>
     </div>
     <div class="catalogue-summary">
@@ -543,11 +573,11 @@ function catalogueMatches() {
     if (group === "unknown" ? question.groups.length : group !== "all" && !question.groups.includes(group)) return false;
     if (filter === "ready" && question.status !== "ready") return false;
     if (filter === "video" && !question.videoPractice) return false;
-    if (filter === "source" && (question.status === "ready" || question.videoPractice)) return false;
-    const entry = Object.hasOwn(state.progress.questions, question.id) ? state.progress.questions[question.id] : null;
-    const current = entry?.revision === question.revision ? entry : null;
-    if (filter === "unseen" && (current || question.status !== "ready")) return false;
+    if (filter === "source" && isTrackableQuestion(question)) return false;
+    const current = currentProgress(state.progress, question);
+    if (filter === "unseen" && (current || !isTrackableQuestion(question))) return false;
     if (filter === "mistakes" && current?.lastCorrect !== false) return false;
+    if (filter === "video-mistakes" && (!question.videoPractice || current?.lastCorrect !== false)) return false;
     if (!terms.length) return true;
     const searchable = fold([question.id, question.text, ...(question.choices ?? question.videoPractice?.choices ?? []).map(({ text }) => text)].join(" "));
     return terms.every((term) => searchable.includes(term));
@@ -565,7 +595,11 @@ function updateCatalogue({ focusPagination = false } = {}) {
     ? matches.slice(start, start + PAGE_SIZE).map(item).join("")
     : '<p class="empty">Pro tento výběr jsem nenašel žádnou otázku.</p>';
   const count = main.querySelector("#catalogue-count");
-  count.textContent = matches.length ? `${start + 1}–${Math.min(start + PAGE_SIZE, matches.length)} z ${matches.length} otázek` : "0 otázek";
+  const first = questionNumber.format(start + 1);
+  const last = questionNumber.format(Math.min(start + PAGE_SIZE, matches.length));
+  count.textContent = matches.length
+    ? `${first}–${last} z ${questionNumber.format(matches.length)} otázek`
+    : "0 otázek";
   count.tabIndex = -1;
   main.querySelector('[data-action="catalogue-start"]').disabled = !matches.some(({ status }) => status === "ready");
   main.querySelector("#catalogue-pages").innerHTML = pages > 1
@@ -577,8 +611,15 @@ function updateCatalogue({ focusPagination = false } = {}) {
 
 function progress() {
   const history = state.progress.history.slice().reverse();
-  return `${heading("Tvůj pokrok", "Výsledky zůstávají v prohlížeči na tomto zařízení.")}
-    ${progressRows()}
+  const { catalogue, trackable, video, sourceOnly } = dataset.questionCounts;
+  let description = "Výsledky zůstávají v prohlížeči na tomto zařízení.";
+  if (sourceOnly) {
+    description = `Do pokroku se počítá ${questionNumber.format(trackable)} z ${questionNumber.format(catalogue)} otázek s odpovědí v aplikaci.`;
+  } else if (video) {
+    description = "Pokrok napříč katalogem zahrnuje běžné procvičování i odpovědi na videootázky.";
+  }
+  return `${heading("Tvůj pokrok", description)}
+    ${progressRows(progressSummary(state.progress, dataset))}
     <section class="stack" aria-labelledby="historie">
       <h2 id="historie">Historie tréninků</h2>
       ${history.length ? `<ol class="history-list">${history.map((entry) => `<li>
@@ -595,9 +636,10 @@ function about() {
   return `${heading("Nápověda a zdroje", "Řidičák volně je nezávislý a bezplatný projekt pro přípravu do autoškoly.")}
     <section class="card stack">
       <h2>Ověřené otázky</h2>
-      <p>Katalog obsahuje ${dataset.entries.length} záznamů, z toho ${dataset.questions.length} k procvičování.
-        Pro skupinu B je doloženo ${groupBIds.length} použitelných otázek. Rozsah úplné zkoušky B se ještě ověřuje.</p>
+      <p>${practiceBreakdown()}. Rozsah úplné zkoušky pro skupinu B se ještě ověřuje.</p>
       <dl>
+        <dt>Otázky v katalogu</dt><dd>${questionNumber.format(dataset.questionCounts.catalogue)}</dd>
+        <dt>Ověřený výběr pro skupinu B</dt><dd>${groupBPracticeBreakdown()}</dd>
         <dt>Vydání věstníku</dt><dd>${dateFormat.format(new Date(dataset.officialRelease + "T12:00:00Z"))}</dd>
         <dt>Verze otázek</dt><dd>${escapeHtml(dataset.version)}</dd>
       </dl>
@@ -612,10 +654,7 @@ function changelog() {
   const entries = releases.map((release) => !dataset.fullCatalogue || !release.catalogue ? release : {
     ...release,
     app: [...release.app, "Přehled celého katalogu, hledání podle kódu či slov a filtr skupiny."],
-    questions: [...release.questions, `Katalog pokrývá ${dataset.entries.length} záznamů věstníku.
-      K běžnému procvičování je ${dataset.questions.length} otázek.`,
-      ...(dataset.entries.some(({ videoPractice }) => videoPractice)
-        ? ["U ověřených videootázek lze po přehrání klipu na eTestech odpovědět přímo v katalogu."] : [])],
+    questions: [...release.questions, "Katalog zpřístupnil otázky z celého věstníku napříč skupinami."],
   });
   return `${heading("Co se změnilo")}
     <div class="changelog">${entries.map(({ date, app, questions: changes }) => `<article class="release-entry">
@@ -815,7 +854,7 @@ async function init() {
     dataset = prepareCatalogue(practice, catalogue);
     questions = new Map(dataset.questions.map((question) => [question.id, question]));
     catalogueEntries = new Map(dataset.entries.map((question) => [question.id, question]));
-    groupBIds = dataset.questions.filter(({ groups }) => groups.includes("B")).map(({ id }) => id);
+    groupBIds = dataset.groupBQuestions.map(({ id }) => id);
     hasReviewedExplanations = dataset.questions.some((question) =>
       reviewedExplanation(question, undefined, approvedExplanations) ||
       question.choices.some(({ id }) => reviewedExplanation(question, id, approvedExplanations)));

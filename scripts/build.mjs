@@ -76,4 +76,5 @@ const worker = template
   .replace("__BUILD_FILES__", JSON.stringify(["./", ...cachedPaths]))
   .replace("__BUILD_MEDIA__", JSON.stringify(lazyMedia.map((path) => "./" + path)));
 await writeFile(join(output, "sw.js"), worker);
-console.log(`Built ${version} with ${dataset.entries.length} catalogue entries and ${dataset.questions.length} playable questions in dist`);
+const { catalogue, regular, video } = dataset.questionCounts;
+console.log(`Built ${version} with ${catalogue} catalogue entries (${regular} regular, ${video} video exercises) in dist`);

@@ -162,13 +162,43 @@ function validVideoPractice(question) {
     practice.choices.some(({ id }) => id === practice.correctId);
 }
 
+function videoRevision(question) {
+  const { text, media, videoPractice } = question;
+  const evidence = JSON.stringify([text, media, videoPractice.choices.map(({ id, text }) => [id, text]),
+    videoPractice.correctId]);
+  // Video entries have no source revision. Encode the exact evidence so unrelated catalogue changes preserve progress.
+  const bytes = new TextEncoder().encode(evidence);
+  const encoded = btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(""));
+  return "video-" + encoded.replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+}
+
+export function isTrackableQuestion(question) {
+  return question.status === "ready" || Boolean(question.videoPractice);
+}
+
+function catalogueDataset(dataset, entries, fullCatalogue) {
+  const groupBQuestions = dataset.questions.filter(({ groups }) => groups.includes("B"));
+  const videoQuestions = entries.filter(({ videoPractice }) => videoPractice);
+  const trackableQuestions = entries.filter(isTrackableQuestion);
+  const questionCounts = {
+    catalogue: entries.length,
+    regular: dataset.questions.length,
+    video: videoQuestions.length,
+    trackable: trackableQuestions.length,
+    groupBRegular: groupBQuestions.length,
+    groupBVideo: videoQuestions.filter(({ groups }) => groups.includes("B")).length,
+    sourceOnly: entries.length - trackableQuestions.length,
+  };
+  return { ...dataset, entries, fullCatalogue, groupBQuestions, videoQuestions, trackableQuestions, questionCounts };
+}
+
 export function prepareCatalogue(practice, catalogue) {
   validateDataset(practice);
   if (catalogue === null) {
     const entries = practice.questions.map((question) => ({
       ...question, points: topicPoints[question.category], groups: ["B"], status: "ready",
     }));
-    return { ...practice, entries, questions: entries, fullCatalogue: false };
+    return catalogueDataset({ ...practice, questions: entries }, entries, false);
   }
   if (!isRecord(catalogue) || catalogue.schema !== schema || !isId(catalogue.version) ||
       catalogue.officialRelease !== practice.officialRelease || !isOfficialUrl(catalogue.sourceUrl) ||
@@ -192,7 +222,7 @@ export function prepareCatalogue(practice, catalogue) {
     if (question.videoPractice !== undefined && !validVideoPractice(question)) {
       throw new TypeError(`Invalid external video practice for ${question.id}`);
     }
-    entries.set(question.id, question);
+    entries.set(question.id, question.videoPractice ? { ...question, revision: videoRevision(question) } : question);
   }
   for (const previous of practice.questions) {
     const current = entries.get(previous.id);
@@ -202,17 +232,15 @@ export function prepareCatalogue(practice, catalogue) {
       throw new TypeError(`Catalogue changes a previously approved revision: ${previous.id}`);
     }
   }
-  return {
-    ...validateDataset({
-      ...practice,
-      version: catalogue.version,
-      sourceUrl: catalogue.sourceUrl,
-      compatibleVersions: catalogue.compatibleVersions,
-      questions: catalogue.questions.filter((question) => question.status === "ready"),
-    }),
-    entries: catalogue.questions,
-    fullCatalogue: true,
-  };
+  const allQuestions = [...entries.values()];
+  const dataset = validateDataset({
+    ...practice,
+    version: catalogue.version,
+    sourceUrl: catalogue.sourceUrl,
+    compatibleVersions: catalogue.compatibleVersions,
+    questions: allQuestions.filter((question) => question.status === "ready"),
+  });
+  return catalogueDataset(dataset, allQuestions, true);
 }
 
 export function sampleQuestions(questions, count, random = Math.random) {
@@ -272,7 +300,7 @@ export function validateProgress(progress) {
   return progress;
 }
 
-function currentProgress(progress, question) {
+export function currentProgress(progress, question) {
   const entry = Object.hasOwn(progress.questions, question.id) ? progress.questions[question.id] : null;
   return entry?.revision === question.revision ? entry : null;
 }
@@ -282,7 +310,8 @@ export function progressSummary(progress, dataset) {
   let correct = 0;
   let mistakes = 0;
   let weaknesses = 0;
-  for (const question of dataset.questions) {
+  const trackableQuestions = dataset.trackableQuestions ?? dataset.questions;
+  for (const question of trackableQuestions) {
     const entry = currentProgress(progress, question);
     if (!entry) continue;
     seen += 1;
@@ -293,7 +322,7 @@ export function progressSummary(progress, dataset) {
       if (entry.incorrectCount >= 2) weaknesses += 1;
     }
   }
-  return { total: dataset.questions.length, seen, correct, mistakes, weaknesses };
+  return { total: trackableQuestions.length, seen, correct, mistakes, weaknesses };
 }
 
 function newId() {
@@ -439,7 +468,7 @@ export function scoreSession(session, dataset) {
   if (session.mode === "timed" && session.status === "active") {
     throw new RangeError("Active timed sessions cannot be scored");
   }
-  return scoreAnswers(session, questions);
+  return scoreAnswers(session.answers, questions);
 }
 
 export function reviewSession(session, dataset) {
@@ -453,10 +482,10 @@ export function reviewSession(session, dataset) {
   });
 }
 
-function scoreAnswers(session, questions) {
+function scoreAnswers(answers, questions) {
   let correct = 0;
   let incorrect = 0;
-  for (const [questionId, choiceId] of Object.entries(session.answers)) {
+  for (const [questionId, choiceId] of Object.entries(answers)) {
     if (questions.get(questionId).correctId === choiceId) correct += 1;
     else incorrect += 1;
   }
@@ -466,10 +495,25 @@ function scoreAnswers(session, questions) {
 export function recordSession(progress, session, dataset) {
   if (!completionStates.has(session.status)) throw new RangeError("Only finished sessions can update progress");
   const selected = checkedSessionQuestions(session, dataset);
-  if (progress.history.some(({ id }) => id === session.id)) return progress;
+  const { id, datasetVersion, mode, startedAt, finishedAt, status } = session;
+  return recordAttempt(progress, session.answers, selected, { id, datasetVersion, mode, startedAt, finishedAt, status });
+}
 
+export function recordVideoAnswer(progress, dataset, questionId, choiceId, now = Date.now(), id = newId()) {
+  const question = dataset.videoQuestions.find((entry) => entry.id === questionId);
+  if (!question || !hasChoice(question.videoPractice, choiceId) || !isUnsignedInteger(now) || !isId(id)) {
+    throw new TypeError("Invalid catalogue video answer");
+  }
+  const selected = new Map([[questionId, { ...question, correctId: question.videoPractice.correctId }]]);
+  return recordAttempt(progress, { [questionId]: choiceId }, selected, {
+    id, datasetVersion: dataset.version, mode: "practice", startedAt: now, finishedAt: now, status: "submitted",
+  });
+}
+
+function recordAttempt(progress, answers, selected, metadata) {
+  if (progress.history.some(({ id }) => id === metadata.id)) return progress;
   const questions = { ...progress.questions };
-  for (const [questionId, choiceId] of Object.entries(session.answers)) {
+  for (const [questionId, choiceId] of Object.entries(answers)) {
     const question = selected.get(questionId);
     const previous = currentProgress(progress, question);
     const lastCorrect = question.correctId === choiceId;
@@ -481,7 +525,6 @@ export function recordSession(progress, session, dataset) {
     };
   }
 
-  const { id, datasetVersion, mode, startedAt, finishedAt, status } = session;
-  const attempt = { id, datasetVersion, mode, startedAt, finishedAt, status, ...scoreAnswers(session, selected) };
+  const attempt = { ...metadata, ...scoreAnswers(answers, selected) };
   return { schema, questions, history: [...progress.history, attempt] };
 }

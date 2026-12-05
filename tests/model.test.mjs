@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   chooseAnswer, createSession, emptyProgress, expireSession, explanationEvidence, finishSession, prepareCatalogue,
-  progressSummary, recordSession, remainingMs, reviewedExplanation, reviewSession, sampleQuestions, scoreSession,
+  progressSummary, recordSession, recordVideoAnswer, remainingMs, reviewedExplanation, reviewSession, sampleQuestions, scoreSession,
   validateDataset, validateProgress, validateSession,
 } from "../web/assets/model.mjs";
 
@@ -151,6 +151,49 @@ test("keeps scoped sessions and previous revisions when adding the public catalo
   assert.throws(() => prepareCatalogue(practice, {
     ...catalogue, questions: [confirmed, other, { ...unavailable, correctId: "A" }],
   }), TypeError);
+});
+
+test("catalogue totals include video exercises, and their answers stay outside regular sessions", () => {
+  const practice = fixture();
+  practice.questions = [{ ...practice.questions[0], id: "RP0601234" }];
+  const regular = { ...practice.questions[0], points: 2, groups: ["B"], status: "ready" };
+  const video = {
+    id: "RP0601235", category: "safe-driving", points: 2, text: "Vidíš překážku?",
+    sourceUrl, groups: ["B"], status: "video",
+    media: [{ kind: "video", slot: "prompt", url: "https://etesty.md.gov.cz/binary_content_storage/Q_123.mp4" }],
+    videoPractice: { correctId: "v1", choices: [{ id: "v1", text: "Ano." }, { id: "v2", text: "Ne." }] },
+  };
+  const unavailable = { ...video, id: "RP0601236", videoPractice: undefined, groups: [] };
+  const source = {
+    schema: 1, version: "catalogue-v1", officialRelease: practice.officialRelease,
+    sourceUrl, examPoolComplete: false, compatibleVersions: [practice.version],
+    questions: [regular, video, unavailable],
+  };
+  const dataset = prepareCatalogue(practice, source);
+  assert.deepEqual(dataset.questionCounts, {
+    catalogue: 3, regular: 1, video: 1, trackable: 2, groupBRegular: 1, groupBVideo: 1, sourceOnly: 1,
+  });
+  assert.equal(prepareCatalogue(practice, null).questionCounts.trackable, 1);
+  const session = start(dataset, { mode: "timed", count: 25 });
+  assert.deepEqual(session.questionIds, [regular.id]);
+  assert.equal(progressSummary(emptyProgress(), dataset).total, 2);
+
+  const wrong = recordVideoAnswer(emptyProgress(), dataset, video.id, "v2", 1500, "video-attempt");
+  assert.equal(validateProgress(roundTrip(wrong)).questions[video.id].lastCorrect, false);
+  assert.deepEqual(progressSummary(wrong, dataset), { total: 2, seen: 1, correct: 0, mistakes: 1, weaknesses: 0 });
+  assert.equal(wrong.history[0].incorrect, 1);
+  assert.equal(recordVideoAnswer(wrong, dataset, video.id, "v2", 1500, "video-attempt"), wrong);
+  assert.throws(() => recordVideoAnswer(wrong, dataset, unavailable.id, "v2"), TypeError);
+  assert.throws(() => recordVideoAnswer(wrong, dataset, video.id, "unknown"), TypeError);
+  assert.throws(() => start(dataset, { mode: "mistakes", progress: wrong }), RangeError);
+
+  const corrected = recordVideoAnswer(wrong, dataset, video.id, "v1", 2000, "video-retry");
+  assert.deepEqual(progressSummary(corrected, dataset), { total: 2, seen: 1, correct: 1, mistakes: 0, weaknesses: 0 });
+  assert.equal(corrected.questions[video.id].incorrectCount, 1);
+  const updated = prepareCatalogue(practice, { ...source, version: "catalogue-v2" });
+  assert.equal(progressSummary(corrected, updated).seen, 1);
+  const changed = prepareCatalogue(practice, { ...source, questions: [regular, { ...video, text: "Nové zadání" }, unavailable] });
+  assert.equal(progressSummary(corrected, changed).seen, 0);
 });
 
 test("partial Fisher–Yates samples every ordered pair with equal probability", () => {
