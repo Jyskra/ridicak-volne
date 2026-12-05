@@ -97,21 +97,73 @@ class BrowserSmokeTests(unittest.TestCase):
 
     def test_practice_results_mistakes_and_restored_progress(self):
         self.page.get_by_role("link", name="Procvičování", exact=True).click()
-        self.page.get_by_role("button", name="5 otázek", exact=True).click()
-        for index in range(5):
-            self.answer(correctly=index != 0)
-            if index == 0:
+        self.page.get_by_role("button", name="10 otázek", exact=True).click()
+        for index in range(10):
+            self.answer(correctly=index not in (2, 4))
+            if index == 2:
                 expect(self.page.get_by_role("status")).to_contain_text("Chybná odpověď")
+                self.page.get_by_role("button", name="Označit otázku").click()
                 self.page.reload()
                 expect(self.page.get_by_role("status")).to_contain_text("Chybná odpověď")
-            action = "Odevzdat" if index == 4 else "Další otázka"
-            self.page.get_by_role("button", name=action, exact=True).click()
+            if index != 9:
+                self.page.get_by_role("button", name="Další otázka", exact=True).click()
+
+        third = self.page.get_by_role("button", name="Otázka 3, chybně, označená")
+        fifth = self.page.get_by_role("button", name="Otázka 5, chybně")
+        for mistake in (third, fifth):
+            expect(mistake).to_contain_text("×")
+            expect(mistake).to_have_css("background-color", "rgb(249, 234, 229)")
+            mistake.click()
+            expect(mistake).to_have_attribute("aria-current", "step")
+            expect(mistake).to_have_css("outline-color", "rgb(20, 85, 121)")
+            expect(mistake).to_have_css("background-color", "rgb(249, 234, 229)")
+            expect(self.page.get_by_role("status")).to_contain_text("Chybná odpověď")
+        expect(self.page.get_by_role("button", name="Otázka 1, správně", exact=True)).to_contain_text("✓")
+        ids = self.state()["session"]["questionIds"]
+        self.page.get_by_role("button", name="Ukončit a vyhodnotit").click()
         expect(self.page.get_by_role("heading", name="Výsledek tréninku")).to_be_visible()
-        self.assertEqual(self.state()["progress"]["history"][0]["correct"], 4)
-        self.page.get_by_role("button", name="Přejít k chybným otázkám").click()
-        expect(self.page.get_by_role("heading", name="Chybné otázky")).to_be_focused()
-        self.page.get_by_role("button", name="Procvičit chyby", exact=True).click()
-        self.assertEqual(len(self.state()["session"]["questionIds"]), 1)
+        expect(self.page.locator(".result-score")).to_have_text("8 z 10 správně")
+        expect(self.page.locator(".result-counts")).to_have_text("2 chybně · 0 bez odpovědi")
+        expect(self.page.get_by_role("heading", name="Chybné otázky (2)")).to_be_visible()
+        expect(self.page.locator(".result-errors summary .result-question-number")).to_have_text(["Otázka 3", "Otázka 5"])
+        expect(self.page.locator(".result-group")).to_have_count(1)
+        expect(self.page.locator(".result-group[open]")).to_have_count(0)
+
+        repeat = self.page.get_by_role("button", name="Zopakovat 2 chyby")
+        self.page.keyboard.press("Tab")
+        expect(repeat).to_be_focused()
+        self.page.keyboard.press("Tab")
+        expect(self.page.get_by_role("link", name="Další trénink")).to_be_focused()
+        self.page.keyboard.press("Tab")
+        detail = self.page.locator(".result-errors summary").first
+        expect(detail).to_be_focused()
+        expect(detail).to_have_css("outline-style", "solid")
+        self.page.keyboard.press("Enter")
+        expect(self.page.get_by_role("heading", name="Tvoje odpověď")).to_be_visible()
+        expect(self.page.get_by_role("heading", name="Správná odpověď")).to_be_visible()
+        self.page.keyboard.press("Space")
+        expect(self.page.locator(".result-question[open]")).to_have_count(0)
+
+        captures = os.environ.get("RESULT_SCREENSHOTS")
+        for width, name in ((1440, "desktop"), (360, "mobil")):
+            self.page.set_viewport_size({"width": width, "height": 900})
+            self.assert_fits(self.page)
+            actions = self.page.locator(".result-actions")
+            expect(actions).to_have_css("flex-direction", "column" if width == 360 else "row")
+            if captures:
+                directory = Path(captures)
+                directory.mkdir(parents=True, exist_ok=True)
+                self.page.locator("h1").focus()
+                self.page.evaluate("document.fonts.ready")
+                self.page.screenshot(path=directory / f"Ridicak-volne-vysledky-{name}.png", full_page=True)
+
+        history = self.state()["progress"]["history"]
+        self.assertEqual(history[0]["correct"], 8)
+        repeat.click()
+        self.assertCountEqual(self.state()["session"]["questionIds"], [ids[2], ids[4]])
+        self.assertEqual(self.state()["progress"]["history"], history)
+        self.answer()
+        self.page.get_by_role("button", name="Další otázka", exact=True).click()
         self.answer()
         self.page.get_by_role("button", name="Odevzdat", exact=True).click()
         self.page.get_by_role("link", name="Pokrok", exact=True).click()
@@ -119,6 +171,113 @@ class BrowserSmokeTests(unittest.TestCase):
         expect(self.page.get_by_role("heading", name="Historie tréninků")).to_be_visible()
         self.assertEqual(len(self.state()["progress"]["history"]), 2)
         self.assertFalse(self.errors)
+
+    def test_perfect_and_incomplete_practice_results(self):
+        self.page.get_by_role("button", name="Začít procvičovat").click()
+        for index in range(10):
+            self.answer()
+            self.page.get_by_role("button", name="Odevzdat" if index == 9 else "Další otázka", exact=True).click()
+        expect(self.page.locator(".result-score")).to_have_text("10 z 10 správně")
+        expect(self.page.locator(".result-actions .primary")).to_have_text("Další trénink")
+        expect(self.page.locator('.result-actions [data-action="repeat-mistakes"]')).to_have_count(0)
+        expect(self.page.locator(".result-group > summary")).to_have_text("Správné otázky (10)")
+        self.page.get_by_role("link", name="Další trénink").click()
+        self.page.get_by_role("button", name="5 otázek", exact=True).click()
+        self.answer(correctly=False)
+        mistake_id = self.state()["session"]["questionIds"][0]
+        expect(self.page.get_by_role("button", name="Otázka 2, nezodpovězená")).to_be_visible()
+        self.page.once("dialog", lambda dialog: dialog.accept())
+        self.page.get_by_role("button", name="Ukončit a vyhodnotit").click()
+        expect(self.page.locator(".result-counts")).to_have_text("1 chybně · 4 bez odpovědi")
+        expect(self.page.locator(".result-group > summary")).to_have_text("Nezodpovězené otázky (4)")
+        expect(self.page.locator(".result-group[open]")).to_have_count(0)
+        self.page.get_by_role("button", name="Zopakovat 1 chybu").click()
+        self.assertEqual(self.state()["session"]["questionIds"], [mistake_id])
+
+    def test_explanation_preference_and_timed_feedback(self):
+        image_question = next(q for q in self.questions.values() if q.get("image"))
+        text_question = next(q for q in self.questions.values() if not q.get("image"))
+        other_question = next(q for q in self.questions.values() if q not in (image_question, text_question))
+        wrong = next(choice for choice in image_question["choices"] if choice["id"] != image_question["correctId"])
+        approval_module = f"""
+            import {{ explanationEvidence }} from "./model.mjs";
+            const image = {json.dumps(image_question)};
+            const text = {json.dumps(text_question)};
+            const review = {{ verified: true, reviewedBy: "Browser test fixture", reviewedOn: "2026-12-05" }};
+            export const approvedExplanations = {{
+              [image.id]: {{ ...review, evidence: explanationEvidence(image), byChoice: {{
+                [{json.dumps(wrong["id"])}]: {{
+                    why: "Testovací rozbor této možnosti.", tip: "Testovací vodítko k obrázku.",
+                    sourceUrl: image.sourceUrl,
+                }},
+              }} }},
+              [text.id]: {{ ...review, evidence: explanationEvidence(text), general: {{
+                text: "Testovací obecné vysvětlení.", sourceUrl: text.sourceUrl,
+              }} }},
+            }};
+        """
+        with self.browser.new_context(service_workers="block") as context:
+            approvals_available = False
+            context.route("**/assets/explanations.mjs", lambda route: route.fulfill(
+                body=approval_module if approvals_available else "export const approvedExplanations = {};",
+                content_type="application/javascript",
+            ))
+            page = context.new_page()
+            page.goto(self.origin + "/#trenink")
+            setting = page.get_by_role("checkbox", name="Zobrazovat vysvětlení a tipy")
+            expect(page.get_by_role("heading", name="Procvičování skupiny B")).to_be_visible()
+            expect(setting).to_have_count(0)
+            approvals_available = True
+            page.reload()
+            expect(setting).to_be_checked()
+            setting.focus()
+            page.keyboard.press("Space")
+            page.reload()
+            expect(setting).not_to_be_checked()
+            page.get_by_role("link", name="Otázky", exact=True).click()
+            search = page.get_by_role("searchbox", name="Najít otázku")
+            search.fill(image_question["id"])
+            page.locator(".catalogue-item > summary").click()
+            page.get_by_role("button", name="Procvičit otázku").click()
+            answer = page.locator(f'[data-action="answer"][data-value="{wrong["id"]}"]')
+            answer.click()
+            expect(page.get_by_role("status")).to_contain_text("Chybná odpověď")
+            expect(page.locator(".explanation")).to_have_count(0)
+            page.get_by_role("button", name="Odevzdat", exact=True).click()
+            page.locator(".result-question > summary").click()
+            expect(page.locator(".explanation")).to_have_count(0)
+
+            page.get_by_role("link", name="Další trénink").click()
+            setting.check()
+            page.goto(self.origin + "/#vysledek")
+            page.get_by_role("button", name="Zopakovat 1 chybu").click()
+            answer.click()
+            expect(page.get_by_text("Proč tahle odpověď neplatí")).to_be_visible()
+            expect(page.get_by_text("Podle čeho to příště poznáš")).to_be_visible()
+            expect(page.get_by_role("link", name="Zdroj vysvětlení")).to_have_attribute("href", image_question["sourceUrl"])
+
+            page.evaluate("""(key) => {
+                const state = JSON.parse(localStorage.getItem(key));
+                state.session.mode = "timed";
+                state.session.deadline = Date.now() + 900000;
+                state.session.answers = {};
+                localStorage.setItem(key, JSON.stringify(state));
+            }""", STORAGE_KEY)
+            page.reload()
+            answer.click()
+            expect(page.locator(".explanation, .choice-state")).to_have_count(0)
+            page.get_by_role("button", name="Odevzdat", exact=True).click()
+            page.locator(".result-question > summary").click()
+            expect(page.get_by_role("heading", name="Proč", exact=True)).to_be_visible()
+            expect(page.get_by_text("Testovací rozbor této možnosti.")).to_be_visible()
+
+            page.get_by_role("link", name="Otázky", exact=True).click()
+            search.fill(text_question["id"])
+            page.locator(".catalogue-item > summary").click()
+            expect(page.get_by_text("Proč je správná odpověď tahle")).to_be_visible()
+            search.fill(other_question["id"])
+            page.locator(".catalogue-item > summary").click()
+            expect(page.locator(".explanation")).to_have_count(0)
 
     def test_mobile_catalogue_and_responsive_widths(self):
         item = next(iter(self.questions.values()))
@@ -142,8 +301,12 @@ class BrowserSmokeTests(unittest.TestCase):
             for code in self.state()["session"]["questionIds"]:
                 self.assertIn("B", self.questions[code]["groups"])
                 self.assertEqual(self.questions[code]["category"], "safe-driving")
-        self.answer()
+        self.answer(correctly=False)
         self.assertFalse(self.page.locator(".choice-state").count())
+        tile = self.page.get_by_role("button", name="Otázka 1, zodpovězená", exact=True)
+        expect(tile).to_have_text("1")
+        expect(tile).to_have_css("background-color", "rgb(223, 239, 243)")
+        expect(self.page.locator(".map-button.is-correct, .map-button.is-incorrect, .explanation")).to_have_count(0)
         self.page.get_by_role("button", name="Označit otázku").click()
         before = self.state()["session"]["deadline"]
         self.page.reload()
@@ -173,7 +336,7 @@ class BrowserSmokeTests(unittest.TestCase):
         latest = self.page.locator(".release-entry").first
         expect(latest.locator("time")).to_be_visible()
         expect(latest.get_by_role("heading", name="Aplikace")).to_be_visible()
-        expect(latest.get_by_role("heading", name="Sada otázek")).to_be_visible()
+        expect(self.page.locator(".release-entry").nth(1).get_by_role("heading", name="Sada otázek")).to_be_visible()
         self.page.get_by_role("link", name="Řidičák volně – domů").click()
         self.page.get_by_role("button", name="Začít procvičovat").click()
         self.answer()
@@ -329,6 +492,46 @@ class BrowserSmokeTests(unittest.TestCase):
         expect(self.page.locator(".video-practice .choice.is-correct")).to_have_attribute(
             "data-value", practice["correctId"],
         )
+        entries = self.catalogue["questions"]
+        total = sum(q["status"] == "ready" or bool(q.get("videoPractice")) for q in entries)
+        total_label = f"{total:,}".replace(",", " ")
+
+        def stat(label):
+            return self.page.locator(".progress-row").filter(has_text=label).locator("dd")
+
+        self.page.get_by_role("link", name="Pokrok", exact=True).click()
+        self.page.reload()
+        expect(stat("Probrané otázky")).to_have_text(f"1 / {total_label}")
+        expect(stat("K zopakování")).to_have_text("1")
+        expect(stat("Denní cíl")).to_have_text("1 / 10")
+        self.page.get_by_role("link", name="Řidičák volně – domů").click()
+        expect(self.page.get_by_role("progressbar", name="Probrané otázky")).to_have_attribute("max", str(total))
+        expect(self.page.locator(".home-catalogue strong")).to_have_text(f"{len(entries):,}".replace(",", " "))
+        self.page.get_by_role("link", name="Procvičit chyby", exact=True).click()
+        expect(self.page.get_by_role("button", name="Začít opakování")).to_have_count(0)
+        self.page.get_by_role("link", name="Zopakovat videootázky").click()
+        expect(self.page.locator("#question-filter")).to_have_value("video-mistakes")
+        expect(self.page.locator("#catalogue-count")).to_have_text("1–1 z 1 otázek")
+        row = self.page.locator(".catalogue-item > summary")
+        expect(row).to_contain_text(video["id"])
+        row.click()
+        self.page.get_by_text("Odpovědět po přehrání videa", exact=True).click()
+        self.page.locator(f'[data-action="video-answer"][data-value="{practice["correctId"]}"]').click()
+        expect(self.page.locator(".video-practice [role=status]")).to_contain_text("Správná odpověď")
+        row.click()
+        expect(self.page.locator("#catalogue-count")).to_have_text("0 otázek")
+        self.page.get_by_role("link", name="Pokrok", exact=True).click()
+        expect(stat("Probrané otázky")).to_have_text(f"1 / {total_label}")
+        expect(stat("K zopakování")).to_have_text("0")
+        expect(stat("Naposledy správně")).to_have_text("1")
+
+        self.page.get_by_role("link", name="Řidičák volně – domů").click()
+        self.page.get_by_role("button", name="Pokračovat v procvičování").click()
+        self.answer()
+        self.page.once("dialog", lambda dialog: dialog.accept())
+        self.page.get_by_role("button", name="Ukončit a vyhodnotit").click()
+        self.page.get_by_role("link", name="Pokrok", exact=True).click()
+        expect(stat("Probrané otázky")).to_have_text(f"2 / {total_label}")
 
     def test_image_question_and_review_at_supported_widths(self):
         question = next((q for q in self.questions.values() if q.get("image")), None)
@@ -368,8 +571,10 @@ class BrowserSmokeTests(unittest.TestCase):
                 self.assert_fits(page)
                 page.get_by_role("button", name="Odevzdat", exact=True).click()
                 expect(page.get_by_role("heading", name="Výsledek tréninku")).to_be_visible()
-                page.get_by_role("button", name="Přejít k chybným otázkám").click()
-                expect(page.get_by_role("heading", name="Chybné otázky")).to_be_focused()
+                expect(page.get_by_role("heading", name="Chybné otázky (1)")).to_be_visible()
+                page.locator(".result-question > summary").click()
+                expect(page.get_by_role("img", name="Obrázek k zadání")).to_be_visible()
+                expect(page.get_by_role("heading", name="Tvoje odpověď")).to_be_visible()
                 self.assert_fits(page)
                 self.assertFalse(errors)
 

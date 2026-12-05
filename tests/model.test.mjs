@@ -1,11 +1,59 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  chooseAnswer, createSession, emptyProgress, expireSession, finishSession, prepareCatalogue, progressSummary,
-  recordSession, remainingMs, sampleQuestions, scoreSession, validateDataset, validateProgress, validateSession,
+  chooseAnswer, createSession, emptyProgress, expireSession, explanationEvidence, finishSession, prepareCatalogue,
+  progressSummary, recordSession, recordVideoAnswer, remainingMs, reviewedExplanation, reviewSession, sampleQuestions, scoreSession,
+  validateDataset, validateProgress, validateSession,
 } from "../web/assets/model.mjs";
 
 const sourceUrl = "https://etesty.md.gov.cz/ro/DLArea/Index?id=3";
+
+test("reviewed feedback follows the question and choice IDs and expires when the evidence changes", () => {
+  const image = { src: "./media/fixture.png", sha256: "fixture", width: 20, height: 10 };
+  const [original, other] = fixture().questions;
+  const question = { ...original, image, choices: original.choices.map((choice) => ({ ...choice, image })) };
+  const wrong = question.choices.find(({ id }) => id !== question.correctId);
+  const response = { why: "Reason for this particular choice", tip: "Recognise the key detail", sourceUrl };
+  const general = { text: "Why the right answer works", sourceUrl };
+  const review = { verified: true, reviewedBy: "Fixture reviewer", reviewedOn: "2026-12-05",
+    evidence: explanationEvidence(question), general, byChoice: { [wrong.id]: response } };
+  const approvals = { [question.id]: review, [other.id]: review };
+
+  assert.deepEqual(reviewedExplanation(question, wrong.id, approvals), response);
+  assert.deepEqual(reviewedExplanation({ ...question, choices: [...question.choices].reverse() }, wrong.id, approvals), response);
+  assert.deepEqual(reviewedExplanation(question, question.correctId, approvals), general);
+  assert.deepEqual(reviewedExplanation(question, undefined, approvals), general);
+  assert.equal(reviewedExplanation({ ...question, id: other.id }, wrong.id, approvals), null);
+  const changes = [
+    { ...question, revision: "new-revision" },
+    { ...question, text: "New prompt" },
+    { ...question, correctId: wrong.id },
+    { ...question, image: { ...image, sha256: "new-digest" } },
+    { ...question, media: [{ kind: "video", url: sourceUrl }] },
+    { ...question, choices: question.choices.map((choice) => ({ ...choice, text: "Changed option" })) },
+    { ...question, choices: question.choices.map((choice) => ({ ...choice, image: undefined })) },
+  ];
+  for (const changed of changes) assert.equal(reviewedExplanation(changed, wrong.id, approvals), null);
+  assert.equal(reviewedExplanation(question, wrong.id, { [question.id]: { ...review, verified: false } }), null);
+  assert.equal(reviewedExplanation({ ...question, explanation: { ...general, verified: true } }, wrong.id, {}), null);
+  assert.deepEqual(reviewedExplanation({ ...question, explanation: { ...review, general: undefined, ...general } },
+    question.correctId, {}), general);
+});
+
+test("review reports original positions and keeps unanswered questions out of the mistake set", () => {
+  const dataset = fixture();
+  const session = createSession(dataset, { mode: "timed", count: 3, random: () => 0, now: 1000 });
+  const [right, wrong] = dataset.questions;
+  const answered = chooseAnswer(chooseAnswer(session, dataset, right.id, right.correctId, 1001),
+    dataset, wrong.id, wrong.choices.find(({ id }) => id !== wrong.correctId).id, 1002);
+  assert.throws(() => reviewSession(answered, dataset), RangeError);
+  const finished = finishSession(answered, dataset, 1003);
+  const rows = reviewSession(finished, dataset);
+  assert.deepEqual(rows.map(({ position, status }) => [position, status]), [
+    [1, "correct"], [2, "incorrect"], [3, "unanswered"],
+  ]);
+  assert.deepEqual(rows.filter(({ status }) => status === "incorrect").map(({ question }) => question.id), [wrong.id]);
+});
 
 function fixture() {
   return {
@@ -103,6 +151,49 @@ test("keeps scoped sessions and previous revisions when adding the public catalo
   assert.throws(() => prepareCatalogue(practice, {
     ...catalogue, questions: [confirmed, other, { ...unavailable, correctId: "A" }],
   }), TypeError);
+});
+
+test("catalogue totals include video exercises, and their answers stay outside regular sessions", () => {
+  const practice = fixture();
+  practice.questions = [{ ...practice.questions[0], id: "RP0601234" }];
+  const regular = { ...practice.questions[0], points: 2, groups: ["B"], status: "ready" };
+  const video = {
+    id: "RP0601235", category: "safe-driving", points: 2, text: "Vidíš překážku?",
+    sourceUrl, groups: ["B"], status: "video",
+    media: [{ kind: "video", slot: "prompt", url: "https://etesty.md.gov.cz/binary_content_storage/Q_123.mp4" }],
+    videoPractice: { correctId: "v1", choices: [{ id: "v1", text: "Ano." }, { id: "v2", text: "Ne." }] },
+  };
+  const unavailable = { ...video, id: "RP0601236", videoPractice: undefined, groups: [] };
+  const source = {
+    schema: 1, version: "catalogue-v1", officialRelease: practice.officialRelease,
+    sourceUrl, examPoolComplete: false, compatibleVersions: [practice.version],
+    questions: [regular, video, unavailable],
+  };
+  const dataset = prepareCatalogue(practice, source);
+  assert.deepEqual(dataset.questionCounts, {
+    catalogue: 3, regular: 1, video: 1, trackable: 2, groupBRegular: 1, groupBVideo: 1, sourceOnly: 1,
+  });
+  assert.equal(prepareCatalogue(practice, null).questionCounts.trackable, 1);
+  const session = start(dataset, { mode: "timed", count: 25 });
+  assert.deepEqual(session.questionIds, [regular.id]);
+  assert.equal(progressSummary(emptyProgress(), dataset).total, 2);
+
+  const wrong = recordVideoAnswer(emptyProgress(), dataset, video.id, "v2", 1500, "video-attempt");
+  assert.equal(validateProgress(roundTrip(wrong)).questions[video.id].lastCorrect, false);
+  assert.deepEqual(progressSummary(wrong, dataset), { total: 2, seen: 1, correct: 0, mistakes: 1, weaknesses: 0 });
+  assert.equal(wrong.history[0].incorrect, 1);
+  assert.equal(recordVideoAnswer(wrong, dataset, video.id, "v2", 1500, "video-attempt"), wrong);
+  assert.throws(() => recordVideoAnswer(wrong, dataset, unavailable.id, "v2"), TypeError);
+  assert.throws(() => recordVideoAnswer(wrong, dataset, video.id, "unknown"), TypeError);
+  assert.throws(() => start(dataset, { mode: "mistakes", progress: wrong }), RangeError);
+
+  const corrected = recordVideoAnswer(wrong, dataset, video.id, "v1", 2000, "video-retry");
+  assert.deepEqual(progressSummary(corrected, dataset), { total: 2, seen: 1, correct: 1, mistakes: 0, weaknesses: 0 });
+  assert.equal(corrected.questions[video.id].incorrectCount, 1);
+  const updated = prepareCatalogue(practice, { ...source, version: "catalogue-v2" });
+  assert.equal(progressSummary(corrected, updated).seen, 1);
+  const changed = prepareCatalogue(practice, { ...source, questions: [regular, { ...video, text: "Nové zadání" }, unavailable] });
+  assert.equal(progressSummary(corrected, changed).seen, 0);
 });
 
 test("partial Fisher–Yates samples every ordered pair with equal probability", () => {
