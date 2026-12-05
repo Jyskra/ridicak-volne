@@ -25,6 +25,7 @@ let dataset;
 let questions;
 let groupBIds;
 let catalogueEntries;
+let hasReviewedExplanations = false;
 let state = emptyState();
 let storageProblem = false;
 let notice = "";
@@ -182,10 +183,10 @@ function dashboard() {
 function launcher() {
   return `${heading("Procvičování skupiny B", "Správnou odpověď uvidíš hned po výběru.")}
     ${activeNotice()}
-    <label class="training-setting">
+    ${hasReviewedExplanations ? `<label class="training-setting">
       <input id="show-explanations" type="checkbox"${state.showExplanations ? " checked" : ""}>
       Zobrazovat vysvětlení a tipy
-    </label>
+    </label>` : ""}
     <div class="button-row" aria-label="Počet otázek">
       ${button("5 otázek", "start", { value: "practice:5" })}
       ${button("10 otázek", "start", { value: "practice:10", primary: true })}
@@ -815,6 +816,9 @@ async function init() {
     questions = new Map(dataset.questions.map((question) => [question.id, question]));
     catalogueEntries = new Map(dataset.entries.map((question) => [question.id, question]));
     groupBIds = dataset.questions.filter(({ groups }) => groups.includes("B")).map(({ id }) => id);
+    hasReviewedExplanations = dataset.questions.some((question) =>
+      reviewedExplanation(question, undefined, approvedExplanations) ||
+      question.choices.some(({ id }) => reviewedExplanation(question, id, approvedExplanations)));
     const date = footer.querySelector("time");
     date.dateTime = releases.find(({ questions: changes }) => changes.length).date;
     date.textContent = dateFormat.format(new Date(date.dateTime + "T12:00:00Z"));

@@ -217,12 +217,18 @@ class BrowserSmokeTests(unittest.TestCase):
             }};
         """
         with self.browser.new_context(service_workers="block") as context:
+            approvals_available = False
             context.route("**/assets/explanations.mjs", lambda route: route.fulfill(
-                body=approval_module, content_type="application/javascript",
+                body=approval_module if approvals_available else "export const approvedExplanations = {};",
+                content_type="application/javascript",
             ))
             page = context.new_page()
             page.goto(self.origin + "/#trenink")
             setting = page.get_by_role("checkbox", name="Zobrazovat vysvětlení a tipy")
+            expect(page.get_by_role("heading", name="Procvičování skupiny B")).to_be_visible()
+            expect(setting).to_have_count(0)
+            approvals_available = True
+            page.reload()
             expect(setting).to_be_checked()
             setting.focus()
             page.keyboard.press("Space")

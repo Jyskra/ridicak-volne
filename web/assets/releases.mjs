@@ -5,7 +5,6 @@ export const releases = [
       "V mapě tréninku je vidět, které odpovědi byly správně a které chybně.",
       "Zpětná vazba pod možnostmi má větší text a stejnou šířku jako odpovědi.",
       "Výsledek tréninku ukazuje chyby hned pod souhrnem a umožňuje zopakovat chyby z tohoto pokusu.",
-      "V nastavení tréninku lze vypnout vysvětlení a tipy.",
     ],
     questions: [],
   },
