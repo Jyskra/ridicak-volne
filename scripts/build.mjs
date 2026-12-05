@@ -13,6 +13,7 @@ const paths = [
   "assets/atkinson-hyperlegible-next.ttf",
   "assets/atkinson-OFL.txt",
   "assets/app.mjs",
+  "assets/explanations.mjs",
   "assets/model.mjs",
   "assets/releases.mjs",
   "data/practice.json",

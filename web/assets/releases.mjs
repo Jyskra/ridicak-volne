@@ -1,6 +1,16 @@
 export const releases = [
   {
+    date: "2026-12-05",
+    app: [
+      "V mapě tréninku je vidět, které odpovědi byly správně a které chybně.",
+      "Výsledek tréninku ukazuje chyby hned pod souhrnem a umožňuje zopakovat chyby z tohoto pokusu.",
+      "V nastavení tréninku lze vypnout vysvětlení a tipy.",
+    ],
+    questions: [],
+  },
+  {
     date: "2026-12-04",
+    catalogue: true,
     app: [
       "Modro-aqua vzhled a čitelnější písmo Atkinson Hyperlegible Next.",
       "Nový přehled pro skupinu B s tématy a pokrokem.",

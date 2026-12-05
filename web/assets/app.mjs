@@ -1,8 +1,9 @@
 import {
   chooseAnswer, createSession, emptyProgress, expireSession, finishSession, progressSummary,
-  GROUPS, officialVideoUrl, prepareCatalogue, recordSession, remainingMs, scoreSession, supportsSessionVersion, TOPICS,
-  validateProgress, validateSession,
+  GROUPS, officialVideoUrl, prepareCatalogue, recordSession, remainingMs, reviewedExplanation, reviewSession,
+  scoreSession, supportsSessionVersion, TOPICS, validateProgress, validateSession,
 } from "./model.mjs";
+import { approvedExplanations } from "./explanations.mjs";
 import { releases } from "./releases.mjs";
 
 const STORAGE_KEY = "ridicak-volne-preview-v1";
@@ -24,7 +25,7 @@ let dataset;
 let questions;
 let groupBIds;
 let catalogueEntries;
-let state = { progress: emptyProgress(), session: null, index: 0, marked: [] };
+let state = emptyState();
 let storageProblem = false;
 let notice = "";
 let cataloguePage = 0;
@@ -63,9 +64,13 @@ function button(label, action, options = {}) {
     data-action="${action}" data-value="${escapeHtml(value)}"${disabled ? " disabled" : ""}>${escapeHtml(label)}</button>`;
 }
 
+function emptyState() {
+  return { progress: emptyProgress(), session: null, index: 0, marked: [], showExplanations: true };
+}
+
 function readState() {
   const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
-  if (stored === null) return { progress: emptyProgress(), session: null, index: 0, marked: [] };
+  if (stored === null) return emptyState();
   const progress = validateProgress(stored.progress);
   const session = supportsSessionVersion(dataset, stored.session?.datasetVersion)
     ? validateSession(stored.session, dataset)
@@ -76,7 +81,7 @@ function readState() {
   const marked = Array.isArray(stored.marked) && session
     ? [...new Set(stored.marked.filter((id) => session.questionIds.includes(id)))]
     : [];
-  return { progress, session, index, marked };
+  return { progress, session, index, marked, showExplanations: stored.showExplanations !== false };
 }
 
 function saveState() {
@@ -177,6 +182,10 @@ function dashboard() {
 function launcher() {
   return `${heading("Procvičování skupiny B", "Správnou odpověď uvidíš hned po výběru.")}
     ${activeNotice()}
+    <label class="training-setting">
+      <input id="show-explanations" type="checkbox"${state.showExplanations ? " checked" : ""}>
+      Zobrazovat vysvětlení a tipy
+    </label>
     <div class="button-row" aria-label="Počet otázek">
       ${button("5 otázek", "start", { value: "practice:5" })}
       ${button("10 otázek", "start", { value: "practice:10", primary: true })}
@@ -238,12 +247,45 @@ zoomScale.addEventListener("click", () => {
   setZoomScale(zoomScale.getAttribute("aria-pressed") !== "true");
 });
 
-function explanation(question) {
-  return question.explanation ? `<aside class="notice">
-    <strong>Vysvětlení</strong>
-    <p>${escapeHtml(question.explanation.text)}</p>
-    <a href="${escapeHtml(question.explanation.sourceUrl)}" target="_blank" rel="noopener noreferrer">Zdroj vysvětlení</a>
-  </aside>` : "";
+function explanation(question, selected, { inResults = false } = {}) {
+  if (!state.showExplanations || (state.session?.mode === "timed" && state.session.status === "active")) return "";
+  const entry = reviewedExplanation(question, selected, approvedExplanations);
+  if (!entry) return "";
+  const content = "why" in entry
+    ? `<div><strong>Proč tahle odpověď neplatí</strong><p>${escapeHtml(entry.why)}</p></div>
+       <div><strong>Podle čeho to příště poznáš</strong><p>${escapeHtml(entry.tip)}</p></div>`
+    : `<div><strong>Proč je správná odpověď tahle</strong><p>${escapeHtml(entry.text)}</p></div>`;
+  return `<aside class="notice explanation">
+    ${inResults ? "<h3>Proč</h3>" : ""}
+    <p class="explanation-label">Vysvětlení Řidičáku volně</p>
+    ${content}
+    <a href="${escapeHtml(entry.sourceUrl)}" target="_blank" rel="noopener noreferrer">Zdroj vysvětlení</a>
+  </aside>`;
+}
+
+function mapButton(session, id, index) {
+  const answered = Object.hasOwn(session.answers, id);
+  const current = index === state.index;
+  const marked = state.marked.includes(id);
+  let style = "";
+  let status = "nezodpovězená";
+  let icon = "";
+  if (answered) {
+    if (session.mode === "timed") {
+      style = "is-answered";
+      status = "zodpovězená";
+    } else {
+      const correct = session.answers[id] === questions.get(id).correctId;
+      style = correct ? "is-correct" : "is-incorrect";
+      status = correct ? "správně" : "chybně";
+      icon = correct ? "✓" : "×";
+    }
+  }
+  return `<button type="button" class="map-button ${style}${marked ? " is-marked" : ""}"
+    data-action="jump" data-value="${index}"${current ? ' aria-current="step"' : ""}
+    aria-label="Otázka ${index + 1}, ${status}${marked ? ", označená" : ""}">
+    ${index + 1}${icon ? `<span aria-hidden="true">${icon}</span>` : ""}
+  </button>`;
 }
 
 function lesson() {
@@ -278,14 +320,7 @@ function lesson() {
     </div>`;
   }).join("");
 
-  const nav = session.questionIds.map((id, index) => {
-    const answered = Object.hasOwn(session.answers, id);
-    const current = index === state.index;
-    const marked = state.marked.includes(id);
-    return `<button type="button" class="map-button${answered ? " is-answered" : ""}${marked ? " is-marked" : ""}"
-      data-action="jump" data-value="${index}"${current ? ' aria-current="step"' : ""}
-      aria-label="Otázka ${index + 1}, ${answered ? "zodpovězená" : "nezodpovězená"}${marked ? ", označená" : ""}">${index + 1}${marked ? '<span aria-hidden="true"> •</span>' : ""}</button>`;
-  }).join("");
+  const nav = session.questionIds.map((id, index) => mapButton(session, id, index)).join("");
 
   return `<div class="lesson-layout"><section class="question-shell" aria-label="${titles[session.mode]}">
     <div class="question-meta">
@@ -298,7 +333,7 @@ function lesson() {
     ${question.image ? `<figure class="question-media">${zoomButton(question.image, "Obrázek k zadání", true)}</figure>` : ""}
     <div class="choice-list" role="group" aria-label="Možnosti odpovědi">${choices}</div>
     ${showFeedback ? `<p class="notice ${isCorrect ? "is-correct" : "is-incorrect"}" role="status">${isCorrect
-      ? "Správná odpověď." : "Chybná odpověď. Správná možnost je označená výše."}</p>${explanation(question)}` : ""}
+      ? "Správná odpověď." : "Chybná odpověď. Správná možnost je označená výše."}</p>${explanation(question, selected)}` : ""}
     <nav class="question-actions" aria-label="Navigace v otázkách">
       ${button("Předchozí", "previous", { disabled: state.index === 0 })}
       ${button(last ? "Odevzdat" : "Další otázka", last ? "finish" : "next",
@@ -349,8 +384,8 @@ function answerVideoQuestion(button) {
   result.textContent = correct ? "Správná odpověď." : "Chybná odpověď. Správná možnost je označená výše.";
 }
 
-function item(question, { selected, fromCatalogue = false } = {}) {
-  const videoUrl = fromCatalogue ? officialVideoUrl(question) : undefined;
+function item(question) {
+  const videoUrl = officialVideoUrl(question);
   const videoPractice = videoUrl && question.videoPractice;
   const status = {
     missing: "Druhý oficiální záznam nebyl dostupný.",
@@ -360,12 +395,12 @@ function item(question, { selected, fromCatalogue = false } = {}) {
     media: "Potřebné médium se nepodařilo ověřit nebo zpřístupnit.",
     layout: "Otázka potřebuje způsob zobrazení z oficiálních eTestů.",
   }[question.status];
-  const meta = fromCatalogue ? `<p class="catalogue-meta">
+  const meta = `<p class="catalogue-meta">
     <span>${TOPICS[question.category]}</span>
     <span>${question.points} ${question.points === 1 ? "bod" : "body"}</span>
-  </p>` : "";
-  const group = fromCatalogue ? `<span class="catalogue-group">${question.groups.length
-    ? `Ověřeno pro ${question.groups.join(", ")}` : "Skupina neověřená"}</span>` : "";
+  </p>`;
+  const group = `<span class="catalogue-group">${question.groups.length
+    ? `Ověřeno pro ${question.groups.join(", ")}` : "Skupina neověřená"}</span>`;
   return `<details class="catalogue-item">
     <summary><span class="question-code">${escapeHtml(question.id)}</span><strong>${escapeHtml(question.text) || "Otázka s médiem"}</strong>
       ${videoPractice ? '<span class="catalogue-source-label">Procvičování s videem</span>'
@@ -380,18 +415,50 @@ function item(question, { selected, fromCatalogue = false } = {}) {
         ${escapeHtml(choice.text)}
         ${choice.image ? zoomButton(choice.image, `Obrázek k možnosti ${String.fromCharCode(65 + index)}`, true) : ""}
         ${choice.id === question.correctId ? "<strong>Správná odpověď</strong>" : ""}
-        ${choice.id === selected ? "<span>Tvoje odpověď</span>" : ""}
       </li>`).join("")}
     </ol>
     ${explanation(question)}`}
     <div class="catalogue-actions button-row">
-      ${fromCatalogue && !status ? button("Procvičit otázku", "catalogue-one", { value: question.id, primary: true }) : ""}
+      ${!status ? button("Procvičit otázku", "catalogue-one", { value: question.id, primary: true }) : ""}
       ${videoUrl ? `<a class="button ${videoPractice ? "primary" : "secondary"}" href="${escapeHtml(videoUrl)}"
         target="_blank" rel="noopener noreferrer">Přehrát video na eTestech</a>` : ""}
-      <a href="${escapeHtml(status && fromCatalogue ? `${question.sourceUrl}#:~:text=${question.id}` : question.sourceUrl)}"
+      <a href="${escapeHtml(status ? `${question.sourceUrl}#:~:text=${question.id}` : question.sourceUrl)}"
         target="_blank" rel="noopener noreferrer">${status ? "Otevřít v oficiálních eTestech" : "Oficiální zdroj"}</a>
     </div>
     ${videoPractice ? videoPracticeForm(question) : ""}
+  </details>`;
+}
+
+function resultAnswer(question, choiceId, label, style) {
+  const choice = question.choices.find(({ id }) => id === choiceId);
+  return `<div class="result-answer ${style}">
+    <h3>${label}</h3>
+    ${choice.text ? `<p>${escapeHtml(choice.text)}</p>` : ""}
+    ${choice.image ? zoomButton(choice.image, `Obrázek – ${label.toLocaleLowerCase("cs")}`, true) : ""}
+  </div>`;
+}
+
+function resultQuestion({ question, selected, status, position }) {
+  return `<details class="result-question">
+    <summary><span class="result-question-number"><span class="sr-only">Otázka </span>${position}</span>
+      <strong>${escapeHtml(question.text) || "Otázka s obrázkem"}</strong></summary>
+    <div class="result-question-detail">
+      ${question.image ? `<figure class="question-media">${zoomButton(question.image, "Obrázek k zadání", true)}</figure>` : ""}
+      ${status === "incorrect" ? resultAnswer(question, selected, "Tvoje odpověď", "is-incorrect") : ""}
+      ${status === "unanswered" ? '<p class="result-unanswered">Tvoje odpověď: bez odpovědi</p>' : ""}
+      ${resultAnswer(question, question.correctId, "Správná odpověď", "is-correct")}
+      ${selected !== undefined ? explanation(question, selected, { inResults: true }) : ""}
+      <a class="result-source" href="${escapeHtml(question.sourceUrl)}" target="_blank" rel="noopener noreferrer">
+        Oficiální zdroj · ${escapeHtml(question.id)}</a>
+    </div>
+  </details>`;
+}
+
+function resultGroup(label, items) {
+  if (!items.length) return "";
+  return `<details class="result-group">
+    <summary>${label} (${items.length})</summary>
+    ${items.map(resultQuestion).join("")}
   </details>`;
 }
 
@@ -400,32 +467,30 @@ function results() {
   if (!session) return launcher();
   if (session.status === "active") return lesson();
   const { total, correct, incorrect, unanswered } = scoreSession(session, dataset);
-  const mistakes = progressSummary(state.progress, dataset).mistakes;
-  const reviewed = session.questionIds.map((id) => ({ question: questions.get(id), selected: session.answers[id] }));
-  const wrong = reviewed.filter(({ question, selected }) => selected !== undefined && selected !== question.correctId);
-  const rest = reviewed.filter(({ question, selected }) => selected === undefined || selected === question.correctId);
-  const description = session.status === "expired" ? "Čas vypršel. Odpovědi jsou vyhodnocené." : "";
-  return `${heading("Výsledek tréninku", description)}
-    <section class="result-score" aria-label="Skóre">
-      <p><strong class="stat-value">${correct}<small> / ${total}</small></strong> správně</p>
-      <dl class="result-details">
-        <div><dt>Chybně</dt><dd>${incorrect}</dd></div>
-        <div><dt>Bez odpovědi</dt><dd>${unanswered}</dd></div>
-      </dl>
-    </section>
-    <div class="button-row">
-      ${wrong.length ? button("Přejít k chybným otázkám", "review-errors", { primary: true }) : ""}
-      ${mistakes ? button("Procvičit chyby", "start", { value: "mistakes:20" }) : ""}
-      <a class="button${wrong.length ? "" : " primary"}" href="#trenink">Další trénink</a>
+  const reviewed = reviewSession(session, dataset);
+  const wrong = reviewed.filter(({ status }) => status === "incorrect");
+  const repeatLabel = incorrect === 1 ? "Zopakovat 1 chybu"
+    : incorrect <= 4 ? `Zopakovat ${incorrect} chyby` : `Zopakovat ${incorrect} chyb`;
+  return `<div class="results">
+    <header class="result-summary">
+      <h1 tabindex="-1">Výsledek tréninku</h1>
+      <p class="result-score"><strong>${correct}</strong> z ${total} správně</p>
+      <p class="result-counts">${incorrect} chybně · ${unanswered} bez odpovědi</p>
+      ${session.status === "expired" ? '<p class="result-expired">Čas vypršel. Odpovědi jsou vyhodnocené.</p>' : ""}
+      <div class="result-actions button-row">
+        ${wrong.length ? button(repeatLabel, "repeat-mistakes", { primary: true }) : ""}
+        <a class="button ${wrong.length ? "secondary" : "primary"}" href="#trenink">Další trénink</a>
+      </div>
+    </header>
+    <div class="result-review">
+      ${wrong.length ? `<section class="result-errors" aria-labelledby="chybne-otazky">
+        <h2 id="chybne-otazky">Chybné otázky (${wrong.length})</h2>
+        ${wrong.map(resultQuestion).join("")}
+      </section>` : ""}
+      ${resultGroup("Správné otázky", reviewed.filter(({ status }) => status === "correct"))}
+      ${resultGroup("Nezodpovězené otázky", reviewed.filter(({ status }) => status === "unanswered"))}
     </div>
-    ${wrong.length ? `<section class="stack" aria-labelledby="chybne-otazky">
-      <h2 tabindex="-1" id="chybne-otazky">Chybné otázky</h2>
-      <div class="catalogue">${wrong.map(({ question, selected }) => item(question, { selected })).join("")}</div>
-    </section>` : ""}
-    ${rest.length ? `<section class="stack" aria-label="Kontrola odpovědí">
-      <h2>${wrong.length ? "Ostatní otázky" : "Rozbor otázek"}</h2>
-      <div class="catalogue">${rest.map(({ question, selected }) => item(question, { selected })).join("")}</div>
-    </section>` : ""}`;
+  </div>`;
 }
 
 function catalogue() {
@@ -494,7 +559,7 @@ function updateCatalogue({ focusPagination = false } = {}) {
   const start = cataloguePage * PAGE_SIZE;
   const list = main.querySelector("#catalogue-list");
   list.innerHTML = matches.length
-    ? matches.slice(start, start + PAGE_SIZE).map((question) => item(question, { fromCatalogue: true })).join("")
+    ? matches.slice(start, start + PAGE_SIZE).map(item).join("")
     : '<p class="empty">Pro tento výběr jsem nenašel žádnou otázku.</p>';
   const count = main.querySelector("#catalogue-count");
   count.textContent = matches.length ? `${start + 1}–${Math.min(start + PAGE_SIZE, matches.length)} z ${matches.length} otázek` : "0 otázek";
@@ -541,20 +606,19 @@ function about() {
 }
 
 function changelog() {
-  const [current, ...previous] = releases;
-  const entries = dataset.fullCatalogue ? [{
-    ...current,
-    app: [...current.app, "Přehled celého katalogu, hledání podle kódu či slov a filtr skupiny."],
-    questions: [...current.questions, `Katalog pokrývá ${dataset.entries.length} záznamů věstníku.
+  const entries = releases.map((release) => !dataset.fullCatalogue || !release.catalogue ? release : {
+    ...release,
+    app: [...release.app, "Přehled celého katalogu, hledání podle kódu či slov a filtr skupiny."],
+    questions: [...release.questions, `Katalog pokrývá ${dataset.entries.length} záznamů věstníku.
       K běžnému procvičování je ${dataset.questions.length} otázek.`,
       ...(dataset.entries.some(({ videoPractice }) => videoPractice)
         ? ["U ověřených videootázek lze po přehrání klipu na eTestech odpovědět přímo v katalogu."] : [])],
-  }, ...previous] : releases;
+  });
   return `${heading("Co se změnilo")}
     <div class="changelog">${entries.map(({ date, app, questions: changes }) => `<article class="release-entry">
       <h2><time datetime="${date}">${dateFormat.format(new Date(date + "T12:00:00Z"))}</time></h2>
       <section><h3>Aplikace</h3><ul>${app.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("")}</ul></section>
-      <section><h3>Sada otázek</h3><ul>${changes.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("")}</ul></section>
+      ${changes.length ? `<section><h3>Sada otázek</h3><ul>${changes.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("")}</ul></section>` : ""}
     </article>`).join("")}</div>`;
 }
 
@@ -648,10 +712,11 @@ main.addEventListener("click", (event) => {
       setZoomScale(false);
       return;
     }
-    if (action === "review-errors") {
-      const heading = main.querySelector("#chybne-otazky");
-      heading?.focus();
-      heading?.scrollIntoView({ block: "start" });
+    if (action === "repeat-mistakes") {
+      if (!element.isConnected || !state.session || state.session.status === "active") return;
+      const ids = reviewSession(state.session, dataset).filter(({ status }) => status === "incorrect")
+        .map(({ question }) => question.id);
+      if (ids.length) start(`practice:${ids.length}`, ids);
       return;
     }
     if (action === "catalogue-next" || action === "catalogue-prev") {
@@ -701,6 +766,11 @@ main.addEventListener("click", (event) => {
 });
 
 main.addEventListener("input", (event) => {
+  if (event.target.id === "show-explanations") {
+    state.showExplanations = event.target.checked;
+    saveState();
+    return;
+  }
   if (!["query", "question-filter", "topic-filter", "group-filter"].includes(event.target.id)) return;
   cataloguePage = 0;
   updateCatalogue();
@@ -744,7 +814,7 @@ async function init() {
     catalogueEntries = new Map(dataset.entries.map((question) => [question.id, question]));
     groupBIds = dataset.questions.filter(({ groups }) => groups.includes("B")).map(({ id }) => id);
     const date = footer.querySelector("time");
-    date.dateTime = releases[0].date;
+    date.dateTime = releases.find(({ questions: changes }) => changes.length).date;
     date.textContent = dateFormat.format(new Date(date.dateTime + "T12:00:00Z"));
   } catch {
     main.innerHTML = `${heading("Otázky se nepodařilo načíst", "Zkontroluj připojení a zkus stránku načíst znovu.")}

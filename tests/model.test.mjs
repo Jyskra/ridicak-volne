@@ -1,11 +1,59 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  chooseAnswer, createSession, emptyProgress, expireSession, finishSession, prepareCatalogue, progressSummary,
-  recordSession, remainingMs, sampleQuestions, scoreSession, validateDataset, validateProgress, validateSession,
+  chooseAnswer, createSession, emptyProgress, expireSession, explanationEvidence, finishSession, prepareCatalogue,
+  progressSummary, recordSession, remainingMs, reviewedExplanation, reviewSession, sampleQuestions, scoreSession,
+  validateDataset, validateProgress, validateSession,
 } from "../web/assets/model.mjs";
 
 const sourceUrl = "https://etesty.md.gov.cz/ro/DLArea/Index?id=3";
+
+test("reviewed feedback follows the question and choice IDs and expires when the evidence changes", () => {
+  const image = { src: "./media/fixture.png", sha256: "fixture", width: 20, height: 10 };
+  const [original, other] = fixture().questions;
+  const question = { ...original, image, choices: original.choices.map((choice) => ({ ...choice, image })) };
+  const wrong = question.choices.find(({ id }) => id !== question.correctId);
+  const response = { why: "Reason for this particular choice", tip: "Recognise the key detail", sourceUrl };
+  const general = { text: "Why the right answer works", sourceUrl };
+  const review = { verified: true, reviewedBy: "Fixture reviewer", reviewedOn: "2026-12-05",
+    evidence: explanationEvidence(question), general, byChoice: { [wrong.id]: response } };
+  const approvals = { [question.id]: review, [other.id]: review };
+
+  assert.deepEqual(reviewedExplanation(question, wrong.id, approvals), response);
+  assert.deepEqual(reviewedExplanation({ ...question, choices: [...question.choices].reverse() }, wrong.id, approvals), response);
+  assert.deepEqual(reviewedExplanation(question, question.correctId, approvals), general);
+  assert.deepEqual(reviewedExplanation(question, undefined, approvals), general);
+  assert.equal(reviewedExplanation({ ...question, id: other.id }, wrong.id, approvals), null);
+  const changes = [
+    { ...question, revision: "new-revision" },
+    { ...question, text: "New prompt" },
+    { ...question, correctId: wrong.id },
+    { ...question, image: { ...image, sha256: "new-digest" } },
+    { ...question, media: [{ kind: "video", url: sourceUrl }] },
+    { ...question, choices: question.choices.map((choice) => ({ ...choice, text: "Changed option" })) },
+    { ...question, choices: question.choices.map((choice) => ({ ...choice, image: undefined })) },
+  ];
+  for (const changed of changes) assert.equal(reviewedExplanation(changed, wrong.id, approvals), null);
+  assert.equal(reviewedExplanation(question, wrong.id, { [question.id]: { ...review, verified: false } }), null);
+  assert.equal(reviewedExplanation({ ...question, explanation: { ...general, verified: true } }, wrong.id, {}), null);
+  assert.deepEqual(reviewedExplanation({ ...question, explanation: { ...review, general: undefined, ...general } },
+    question.correctId, {}), general);
+});
+
+test("review reports original positions and keeps unanswered questions out of the mistake set", () => {
+  const dataset = fixture();
+  const session = createSession(dataset, { mode: "timed", count: 3, random: () => 0, now: 1000 });
+  const [right, wrong] = dataset.questions;
+  const answered = chooseAnswer(chooseAnswer(session, dataset, right.id, right.correctId, 1001),
+    dataset, wrong.id, wrong.choices.find(({ id }) => id !== wrong.correctId).id, 1002);
+  assert.throws(() => reviewSession(answered, dataset), RangeError);
+  const finished = finishSession(answered, dataset, 1003);
+  const rows = reviewSession(finished, dataset);
+  assert.deepEqual(rows.map(({ position, status }) => [position, status]), [
+    [1, "correct"], [2, "incorrect"], [3, "unanswered"],
+  ]);
+  assert.deepEqual(rows.filter(({ status }) => status === "incorrect").map(({ question }) => question.id), [wrong.id]);
+});
 
 function fixture() {
   return {

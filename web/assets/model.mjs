@@ -117,6 +117,42 @@ export function officialVideoUrl(question) {
   )?.url;
 }
 
+export function explanationEvidence(question) {
+  const image = (asset) => asset && [asset.src, asset.sha256, asset.width, asset.height];
+  const choices = question.choices.map((choice) => [choice.id, choice.text, image(choice.image)]);
+  choices.sort(([left], [right]) => left < right ? -1 : Number(left > right));
+  return JSON.stringify([
+    question.id, question.revision, question.text, question.correctId, image(question.image), question.media, choices,
+  ]);
+}
+
+function isExplanationSource(value) {
+  if (!isText(value)) return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+
+export function reviewedExplanation(question, selected, approvals) {
+  const entry = Object.hasOwn(approvals, question.id) ? approvals[question.id] : question.explanation;
+  if (!isRecord(entry) || entry.verified !== true || !isText(entry.reviewedBy) || !isReleaseDate(entry.reviewedOn) ||
+      entry.evidence !== explanationEvidence(question)) return null;
+
+  const responses = entry.byChoice;
+  const response = selected !== question.correctId && isRecord(responses) && Object.hasOwn(responses, selected) &&
+    question.choices.some(({ id }) => id === selected) ? responses[selected] : null;
+  if (isRecord(response) && isText(response.why) && isText(response.tip) && isExplanationSource(response.sourceUrl)) {
+    return response;
+  }
+
+  const general = entry.general ?? entry;
+  return isRecord(general) && isText(general.text) && isExplanationSource(general.sourceUrl)
+    ? { text: general.text, sourceUrl: general.sourceUrl } : null;
+}
+
 function validVideoPractice(question) {
   const practice = question.videoPractice;
   return question.status === "video" && Boolean(officialVideoUrl(question)) && isRecord(practice) &&
@@ -404,6 +440,17 @@ export function scoreSession(session, dataset) {
     throw new RangeError("Active timed sessions cannot be scored");
   }
   return scoreAnswers(session, questions);
+}
+
+export function reviewSession(session, dataset) {
+  if (!completionStates.has(session.status)) throw new RangeError("Only finished sessions can be reviewed");
+  const questions = checkedSessionQuestions(session, dataset);
+  return session.questionIds.map((id, index) => {
+    const question = questions.get(id);
+    const selected = Object.hasOwn(session.answers, id) ? session.answers[id] : undefined;
+    const status = selected === undefined ? "unanswered" : selected === question.correctId ? "correct" : "incorrect";
+    return { question, selected, status, position: index + 1 };
+  });
 }
 
 function scoreAnswers(session, questions) {
