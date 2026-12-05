@@ -457,6 +457,12 @@ progress::-moz-progress-bar { border-radius: var(--tile-radius); background: var
 .notice a { font-weight: 700; }
 .empty { border-inline-start-color: var(--outline); color: var(--muted); }
 
+.answer-feedback, .question-shell .explanation {
+  max-width: none;
+  padding: .85rem 1rem;
+  font-size: 1rem;
+}
+
 .training-setting {
   display: flex;
   align-items: center;

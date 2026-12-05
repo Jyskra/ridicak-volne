@@ -332,8 +332,10 @@ function lesson() {
     <h1 class="question-title" tabindex="-1">${escapeHtml(question.text) || "Otázka s obrázkem"}</h1>
     ${question.image ? `<figure class="question-media">${zoomButton(question.image, "Obrázek k zadání", true)}</figure>` : ""}
     <div class="choice-list" role="group" aria-label="Možnosti odpovědi">${choices}</div>
-    ${showFeedback ? `<p class="notice ${isCorrect ? "is-correct" : "is-incorrect"}" role="status">${isCorrect
-      ? "Správná odpověď." : "Chybná odpověď. Správná možnost je označená výše."}</p>${explanation(question, selected)}` : ""}
+    ${showFeedback ? `<p class="notice answer-feedback ${isCorrect ? "is-correct" : "is-incorrect"}" role="status">
+      ${isCorrect ? "<strong>Správná odpověď.</strong>"
+        : "<strong>Chybná odpověď.</strong> Správná možnost je označená výše."}
+    </p>${explanation(question, selected)}` : ""}
     <nav class="question-actions" aria-label="Navigace v otázkách">
       ${button("Předchozí", "previous", { disabled: state.index === 0 })}
       ${button(last ? "Odevzdat" : "Další otázka", last ? "finish" : "next",
