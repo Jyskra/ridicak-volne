@@ -11,15 +11,7 @@ import {
   currentProgress,
 } from "../web/assets/model.mjs";
 import { studyDataset, complete, activity, adaptive, stats, isMastered } from "../web/assets/study.mjs";
-import {
-  createClock,
-  drawExam,
-  examPools,
-  pointsFor,
-  createExam,
-  examScore,
-  assertExam,
-} from "../web/assets/exam.mjs";
+import { createClock, drawExam, examPools, pointsFor, createExam, examScore, assertExam } from "../web/assets/exam.mjs";
 import { emptyState, restore, backup, importBackup } from "../web/assets/storage.mjs";
 
 const data = (name) => JSON.parse(readFileSync(new URL("../web/data/" + name + ".json", import.meta.url)));
@@ -158,4 +150,43 @@ test("bad catalogue metadata, points and changed approved images fail closed", (
   const bad = structuredClone(catalogue);
   delete bad.questions.find((i) => i.id === practice.questions.find((j) => j.image).id).image;
   assert.throws(() => prepareCatalogue(practice, bad));
+});
+
+import { compileRules } from "../web/assets/explanations.mjs";
+import { explanationEvidence, reviewedExplanation } from "../web/assets/model.mjs";
+import { available, expired } from "../web/assets/availability.mjs";
+test("reviewed templates require an exact binding for each wrong answer and pictured evidence", () => {
+  const question = ds.questions.find((q) => q.image);
+  const choice = question.choices.find((c) => c.id !== question.correctId).id;
+  const binding = { id: question.id, choice, evidence: explanationEvidence(question) };
+  const rule = {
+    id: "test",
+    reviewedBy: "Test",
+    verified: true,
+    reviewedOn: "2026-12-12",
+    sourceUrl: question.sourceUrl,
+    why: "reason",
+    tip: "tip",
+    bindings: [binding],
+  };
+  assert.deepEqual(Object.keys(compileRules([rule], ds.byId)), []);
+  binding.visualEvidence = "Fixture only";
+  const approvals = compileRules([rule], ds.byId);
+  assert.equal(reviewedExplanation(question, choice, approvals).why, "reason");
+  assert.equal(reviewedExplanation({ ...question, text: "other" }, choice, approvals), null);
+  assert.throws(() => compileRules([rule, rule], ds.byId));
+});
+test("all active views use the same denominator and inactive codes remain recoverable", () => {
+  const live = available(ds);
+  assert.equal(live.counts.total, live.counts.regular + live.counts.videos);
+  assert.equal(live.counts.total + live.counts.inactive, model.entries.length);
+  assert.equal(
+    stats(live, emptyProgress()).topics.reduce((n, t) => n + t.total, 0),
+    live.counts.total,
+  );
+  assert.equal(live.counts.b, live.questions.filter((q) => q.groups.includes("B")).length);
+  for (const code of expired.keys()) {
+    assert.ok(ds.byId.has(code));
+    assert.ok(!live.questions.some((q) => q.id === code));
+  }
 });

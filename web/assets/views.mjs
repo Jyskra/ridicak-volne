@@ -11,7 +11,6 @@ import {
 import { isB, isImage, hasVideo, percent, due, stats } from "./study.mjs";
 import { expired } from "./availability.mjs";
 import { MAX, PASS, SIZE, QUOTAS, examScore } from "./exam.mjs";
-import { approvedExplanations } from "./explanations.mjs";
 import { releases } from "./releases.mjs";
 
 export const escape = (value) =>
@@ -24,7 +23,12 @@ export const num = (n) => n.toLocaleString("cs-CZ");
 const date = (v, options = { dateStyle: "medium" }) => new Date(v).toLocaleDateString("cs-CZ", options);
 export const clock = (ms) =>
   [Math.floor(Math.ceil(ms / 1000) / 60), Math.ceil(ms / 1000) % 60].map((n) => String(n).padStart(2, "0")).join(":");
-const pct = (n, total) => (total ? percent(n, total) + " %" : "—");
+function pct(n, total) {
+  if (!total) return "—";
+  if (n > 0 && n < total && percent(n, total) === 0) return "&lt; 1 %";
+  if (n < total && percent(n, total) === 100) return "&gt; 99 %";
+  return percent(n, total) + " %";
+}
 const external = (url, label) =>
   `<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${label} ${i("external-link", 15)}</a>`;
 const official = external("https://etesty.md.gov.cz/et/etest/b", "Oficiální test B");
@@ -121,7 +125,7 @@ export function views(ctx) {
   function goals() {
     return `<section class="panel goals">${section("Denní cíl", link("nastaveni", i("pencil", 17) + '<span class="sr">Upravit cíl</span>', "icon"))}
       <div class="goal-main">${ring(a.todayCount, s.daily, i("target", 29))}<div><strong>${num(a.todayCount)} <small>/ ${num(s.daily)}</small></strong><p>${a.todayCount >= s.daily ? "Cíl splněn" : "otázek dnes"}</p></div></div>
-      <div class="week">${a.week.map((n, j) => `<div class="${a.today === a.monday + j ? "today" : ""}"><small>${days[j]}</small><span class="${n ? "filled" : ""}" aria-label="${n} odpovědí">${n ? i("check", 15) : ""}</span></div>`).join("")}</div></section>`;
+      <div class="week">${a.week.map((n, j) => `<div class="${a.today === a.monday + j ? "today" : ""}"><small>${days[j]}</small><span class="${n ? "filled" : ""}" role="img" aria-label="Počet odpovědí ${n}">${n ? i("check", 15) : ""}</span></div>`).join("")}</div></section>`;
   }
   function topics(full = false) {
     return `<div class="panel lined topics">${a.topics.map((t) => btn(`${badge(...styles[t.id])}<span class="grow"><b>${t.name}</b>${full ? `<small>${t.mastered} zvládnuto · úspěšnost ${t.accuracy === null ? "—" : t.accuracy + " %"}</small>` : ""}</span><span class="topic-count ${styles[t.id][1]}">${t.seen} / ${t.total}${meter(t.seen, t.total)}</span>${i("chevron-right", 17)}`, "topic", t.id, "tile")).join("")}</div>`;
@@ -148,7 +152,7 @@ export function views(ctx) {
     const hint = resume
       ? `Otázka ${s.index + 1} z ${session.questionIds.length}`
       : a.reviews
-        ? `K opakování máš ${a.reviews} otázek.`
+        ? `K opakování · ${num(a.reviews)}.`
         : remaining
           ? "Nové otázky napříč tématy."
           : "Můžeš si dát ještě jednu sadu.";
@@ -187,7 +191,7 @@ export function views(ctx) {
       ["video", "teal", "Videootázky", "Přehrávání na eTestech", "video"],
       ["car-front", "green", "Doložené pro B", "Dílčí výběr z lekce a testu", "b"],
     ];
-    return `${head("Procvičování", "Vyber si sadu z celého věstníku nebo jen otázky doložené pro B.")}
+    return `${head("Procvičování", "Rychlé sady čerpají z běžných otázek všech skupin. Výběr pro B najdeš níže.")}
       <section class="panel fast">${section(i("zap") + " Rychlý trénink")}<div class="actions">${[5, 10, 20].map((n) => btn(n + " otázek", "start", "random:" + n, n === 10 ? "button primary" : "button")).join("")}${link("temata", "Vlastní sada " + i("chevron-right", 17), "text")}</div></section>
       <div class="modes">${modes
         .map(([icon, tone, label, hint, key]) => {
@@ -354,7 +358,7 @@ export function views(ctx) {
         : "";
   function explanation(q, selected) {
     if (!s.showExplanations || !selected) return "";
-    const x = reviewedExplanation(q, selected, approvedExplanations);
+    const x = reviewedExplanation(q, selected, ctx.approvals);
     if (!x || (!x.why && selected !== q.correctId)) return "";
     return `<div class="explanation">${x.why ? `<h3>Proč tahle odpověď neplatí</h3><p>${e(x.why)}</p><h3>Podle čeho to příště poznáš</h3><p>${e(x.tip)}</p>` : `<p>${e(x.text)}</p>`}${external(x.sourceUrl, "Zdroj vysvětlení")}</div>`;
   }
@@ -379,7 +383,7 @@ export function views(ctx) {
               ? "right"
               : "wrong";
         return btn(
-          `${j + 1}${status === "right" ? i("check", 13) : status === "wrong" ? i("x", 13) : ""}${marked.includes(id) ? i("flag", 12) : ""}`,
+          `${j + 1}${status === "selected" ? i("circle-dot", 13) : status === "right" ? i("check", 13) : status === "wrong" ? i("x", 13) : ""}${marked.includes(id) ? i("flag", 12) : ""}`,
           "jump",
           j,
           "spot " + status,
@@ -411,7 +415,7 @@ export function views(ctx) {
               : "";
           const letter = "ABC"[j],
             label = "Obrázek k možnosti " + letter;
-          return `<div class="choice">${btn(`<span class="letter">${letter}</span><span class="grow">${e(choice.text)}${choice.image ? image(choice.image, label) : ""}</span>${mark ? `<span class="choice-state">${i(mark === "wrong" ? "circle-x" : "circle-check", 22)}<span class="sr">${mark === "right" ? "Správná odpověď" : mark === "wrong" ? "Chybná odpověď" : "Vybráno"}</span></span>` : ""}`, "answer", choice.id, "answer " + mark, `aria-pressed="${chosen}" ${reveal ? 'aria-disabled="true"' : ""}`)}
+          return `<div class="choice">${btn(`<span class="letter">${letter}</span><span class="grow">${e(choice.text)}${choice.image ? image(choice.image, label) : ""}</span>${mark ? `<span class="choice-state">${i(mark === "selected" ? "circle-dot" : mark === "wrong" ? "circle-x" : "circle-check", 22)}<span class="sr">${mark === "right" ? "Správná odpověď" : mark === "wrong" ? "Chybná odpověď" : "Vybráno"}</span></span>` : ""}`, "answer", choice.id, "answer " + mark, `aria-pressed="${chosen}" ${reveal ? 'aria-disabled="true"' : ""}`)}
         ${choice.image ? zoom(choice.image, label, false) : ""}</div>`;
         })
         .join("")}</div>

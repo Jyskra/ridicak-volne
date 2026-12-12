@@ -1765,3 +1765,28 @@ details p {
     max-width: 13ch;
   }
 }
+@media (max-width: 600px) {
+  #custom .inputs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #custom .inputs label {
+    flex: auto;
+  }
+  .filters label:first-child,
+  .filters label:nth-child(2) {
+    grid-column: span 2;
+  }
+  .result-row b {
+    font-size: 1.04rem;
+  }
+  .question-actions {
+    margin-bottom: 14px;
+  }
+  .learning {
+    scroll-padding: 0;
+  }
+}
+html:has(body.learning) {
+  scroll-padding-bottom: 12px;
+}

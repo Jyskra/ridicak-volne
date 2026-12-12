@@ -12,7 +12,7 @@ import { complete, studyDataset, adaptive, hasVideo, isB } from "./study.mjs";
 import { available, expired } from "./availability.mjs";
 import { emptyState, readState, saveState, STORAGE_KEY, backup, importBackup, serialize } from "./storage.mjs";
 import { views, escape as e, btn, active, mediaPaths, clock } from "./views.mjs";
-import { approvedExplanations } from "./explanations.mjs";
+import * as explanations from "./explanations.mjs";
 
 const $ = (sel) => document.querySelector(sel);
 const main = $("main"),
@@ -329,11 +329,11 @@ async function act(button) {
     );
   }
   if (action === "replace") {
-    dialog.close();
     if (!pending) return;
     const { before, next } = pending;
     pending = null;
     return change((s) => {
+      dialog.close();
       if (active(s) || backup(s) !== before) {
         toast("Pokrok se mezitím změnil. Zkus to znovu.");
         return false;
@@ -372,6 +372,10 @@ async function act(button) {
       s.session = chooseAnswer(s.session, archive, qid, value, t);
     });
     $(`[data-action="answer"][data-value="${value}"]`)?.focus({ preventScroll: true });
+    const feedback = $(".feedback");
+    if (feedback && feedback.getBoundingClientRect().bottom > innerHeight) {
+      feedback.scrollIntoView({ block: "nearest" });
+    }
     return;
   }
   if (["jump", "forward", "previous"].includes(action))
@@ -598,6 +602,8 @@ async function init() {
     const catalogue = prepareCatalogue(...(await Promise.all([load("practice"), load("catalogue")])));
     archive = ctx.archive = studyDataset(catalogue);
     ds = ctx.ds = available(archive);
+    const rules = explanations.compileRules?.(explanations.approvedRules, ds.byId) ?? {};
+    const approvedExplanations = (ctx.approvals = { ...rules, ...explanations.approvedExplanations });
     ctx.hasExplanations = ds.questions.some((q) =>
       q.choices.some((c) => reviewedExplanation(q, c.id, approvedExplanations)),
     );
