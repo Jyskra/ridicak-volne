@@ -19,6 +19,8 @@ const main = $("main"),
   nav = $("#navigation"),
   dialog = $("dialog");
 const scheme = matchMedia("(prefers-color-scheme: dark)");
+// Keep loading and recovery screens legible before the catalogue is ready.
+document.documentElement.dataset.theme = scheme.matches ? "dark" : "light";
 const now = createClock();
 const filters = () => ({ query: "", topic: "", type: "all", group: "" });
 const ctx = {

@@ -605,7 +605,7 @@ class BrowserSmokeTests(unittest.TestCase):
         expect(self.page.locator(".result-row")).to_have_count(1)
 
     def test_failed_data_download_keeps_progress(self):
-        with self.browser.new_context(service_workers="block") as context:
+        with self.browser.new_context(service_workers="block", color_scheme="dark") as context:
             page = context.new_page()
             page.goto(self.origin)
             self.click("start", page=page)
@@ -614,6 +614,7 @@ class BrowserSmokeTests(unittest.TestCase):
             context.route("**/data/catalogue.json", lambda route: route.fulfill(json={"questions": []}))
             page.reload()
             expect(page.locator("h1")).to_contain_text("nepodařilo načíst")
+            expect(page.locator("html")).to_have_attribute("data-theme", "dark")
             self.assertEqual(old, page.evaluate("k=>localStorage.getItem(k)", STORAGE_KEY))
 
     def test_optional_media_and_offline_exam(self):
