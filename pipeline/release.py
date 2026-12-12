@@ -37,8 +37,11 @@ def compare(previous, candidate):
         fields = sorted(key for key in before.keys() | after.keys() if before.get(key) != after.get(key))
         if fields:
             changed[code] = fields
-        if before.get("revision") and before.get("revision") == after.get("revision") and (
-                {"text", "correctId", "choices", "image", "category"} & set(fields)):
+        if (
+            before.get("revision")
+            and before.get("revision") == after.get("revision")
+            and ({"text", "correctId", "choices", "image", "category"} & set(fields))
+        ):
             raise SourceError(f"Unchanged revision for modified content {code}")
     return {**changes, "changed": changed}
 
@@ -46,8 +49,10 @@ def compare(previous, candidate):
 def verify(previous, candidate, stats, text):
     changes = compare(previous, candidate)
     rows = index(candidate)
-    if stats["issues"] or len(rows) != stats["officialFound"] or any(
-        q["status"] != "ready" and not q.get("videoPractice") for q in rows.values()
+    if (
+        stats["issues"]
+        or len(rows) != stats["officialFound"]
+        or any(q["status"] != "ready" and not q.get("videoPractice") for q in rows.values())
     ):
         raise SourceError("Unresolved records or missing media")
     if len({q["category"] for q in rows.values()}) != 7:
@@ -55,8 +60,14 @@ def verify(previous, candidate, stats, text):
     expected = f"catalogue-{candidate['officialRelease']}-{content_hash(candidate['questions'])[:16]}"
     if candidate["version"] != expected:
         raise SourceError("Inconsistent revision digest")
-    report = audit_candidate({"release": candidate["officialRelease"], "release_pdf": stats["releasePdf"],
-                              "questions": candidate["questions"]}, text)
+    report = audit_candidate(
+        {
+            "release": candidate["officialRelease"],
+            "release_pdf": stats["releasePdf"],
+            "questions": candidate["questions"],
+        },
+        text,
+    )
     if not report["identities_match"] or report["checked_keys"] != len(rows):
         raise SourceError("PDF identity, key or point mismatch")
     return changes
@@ -75,24 +86,41 @@ def prepare(work, offline=False):
         return
     new = index(candidate)
     # Carry an attempt across versions only if all prior revisions are available unchanged.
-    if not changes["removed"] and all(set(fields) <= {"sourceUrl", "groups"} for fields in changes["changed"].values()):
-        candidate["compatibleVersions"] = list(dict.fromkeys(
-            [previous["version"], *previous["compatibleVersions"], *candidate["compatibleVersions"]]))
+    if not changes["removed"] and all(
+        set(fields) <= {"sourceUrl", "groups"} for fields in changes["changed"].values()
+    ):
+        candidate["compatibleVersions"] = list(
+            dict.fromkeys(
+                [previous["version"], *previous["compatibleVersions"], *candidate["compatibleVersions"]]
+            )
+        )
     subset = {q["id"] for q in prior["questions"]}
-    needs_review = (previous["officialRelease"] != candidate["officialRelease"] or
-                    any("B" not in new[code]["groups"] for code in subset))
+    needs_review = previous["officialRelease"] != candidate["officialRelease"] or any(
+        "B" not in new[code]["groups"] for code in subset
+    )
     media = {"questions": [q for q in new.values() if q["status"] == "ready"]}
     stage_images(OfficialSource(source.cache, offline=True), media, proofs, work / "media")
     save_json(work / "catalogue.json", candidate)
     manifest = {
-        "base": previous["version"], "version": candidate["version"], "sha256": content_hash(candidate),
-        "pdfSha256": pdf.sha256, "counts": dict(sorted(Counter(q["category"] for q in new.values()).items())),
-        "changes": changes, "renewPracticeEvidence": needs_review,
+        "base": previous["version"],
+        "version": candidate["version"],
+        "sha256": content_hash(candidate),
+        "pdfSha256": pdf.sha256,
+        "counts": dict(sorted(Counter(q["category"] for q in new.values()).items())),
+        "changes": changes,
+        "renewPracticeEvidence": needs_review,
     }
     save_json(work / "manifest.json", manifest)
-    lines = ["# Kandidát ke kontrole", "", f"Výchozí verze `{previous['version']}`",
-             f"Navržená verze `{candidate['version']}`", f"SHA-256 `{manifest['sha256']}`", "",
-             "Tento návrh nemění veřejná data. Postup kontroly je v docs/DATA_PIPELINE.md.", ""]
+    lines = [
+        "# Kandidát ke kontrole",
+        "",
+        f"Výchozí verze `{previous['version']}`",
+        f"Navržená verze `{candidate['version']}`",
+        f"SHA-256 `{manifest['sha256']}`",
+        "",
+        "Tento návrh nemění veřejná data. Postup kontroly je v docs/DATA_PIPELINE.md.",
+        "",
+    ]
     if needs_review:
         lines.extend(["Před převzetím je nutná nová kontrola důkazů pro výběr B a jeho migraci.", ""])
     for key, title in [("added", "Přidané"), ("removed", "Odebrané"), ("changed", "Změněné")]:
@@ -101,7 +129,7 @@ def prepare(work, offline=False):
             fields = ", ".join(changes["changed"].get(code, []))
             lines.append(f"- `{code}` {fields}".rstrip())
         lines.append("")
-    write_atomic(work / "changes.md", ("\n".join(lines).strip()+"\n").encode())
+    write_atomic(work / "changes.md", ("\n".join(lines).strip() + "\n").encode())
 
 
 def stage(work, approval):
@@ -109,7 +137,9 @@ def stage(work, approval):
     manifest = json.loads((work / "manifest.json").read_text())
     candidate = json.loads((work / "catalogue.json").read_text())
     current = json.loads((DATA / "catalogue.json").read_text())
-    if not (manifest["base"] == current["version"] and approval == manifest["sha256"] == content_hash(candidate)):
+    if not (
+        manifest["base"] == current["version"] and approval == manifest["sha256"] == content_hash(candidate)
+    ):
         raise SourceError("Approval or base version does not match")
     if manifest["renewPracticeEvidence"] or candidate["officialRelease"] != current["officialRelease"]:
         raise SourceError("Renew practice evidence before staging a new edition")
@@ -121,9 +151,12 @@ def stage(work, approval):
             image = item["image"]
             name = Path(image["src"]).name
             path = work / "media" / name
-            if (not re.fullmatch(r"[a-f0-9]{64}\.(?:png|jpe?g|gif|webp)", name) or
-                    image["src"] != f"./media/{name}" or path.stem != image["sha256"] or
-                    hashlib.sha256(path.read_bytes()).hexdigest() != path.stem):
+            if (
+                not re.fullmatch(r"[a-f0-9]{64}\.(?:png|jpe?g|gif|webp)", name)
+                or image["src"] != f"./media/{name}"
+                or path.stem != image["sha256"]
+                or hashlib.sha256(path.read_bytes()).hexdigest() != path.stem
+            ):
                 raise SourceError("Missing or changed image")
             images.append(path)
     for path in images:

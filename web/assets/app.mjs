@@ -89,6 +89,8 @@ function render(focus = false) {
       .map((m) => `<p class="notice">${m}</p>`)
       .join("") + view.screen();
   document.title = main.querySelector("h1")?.textContent.slice(0, 55) + " · Řidičák volně";
+  if (next === "nastaveni" && ctx.ready && !ctx.downloading)
+    checkOffline().catch(() => status("Uložené obrázky nelze ověřit."));
   if (focus) {
     window.scrollTo(0, 0);
     main.querySelector("h1")?.focus({ preventScroll: true });
@@ -521,11 +523,15 @@ async function download() {
       );
     }
     await checkOffline();
+    if ((await cachedImages()).size !== allImages.length) throw new Error("Incomplete cache");
   } catch {
     status("Stahování se přerušilo. Už uložené obrázky zůstávají dostupné.");
   } finally {
     ctx.downloading = false;
-    if (ctx.route === "nastaveni") render();
+    if (ctx.route === "nastaveni") {
+      const button = $('[data-action="download"]');
+      if (button) button.disabled = ctx.offline;
+    }
   }
 }
 async function offlineSetup() {
@@ -547,6 +553,7 @@ async function offlineSetup() {
           status("Offline instalace selhala. Obnov stránku s připojením.");
       });
     await navigator.serviceWorker.ready;
+    ctx.ready = true;
     await checkOffline();
   } catch {
     status("Offline režim není v tomto prohlížeči dostupný.");

@@ -33,8 +33,11 @@ export function drawExam(pools, random = Math.random) {
 export function createExam(dataset, pool, minutes, now = Date.now(), random = Math.random) {
   if (![30, 60].includes(minutes)) throw new RangeError("Invalid exam time");
   const drawn = drawExam(examPools(pool), random);
-  const base = createSession(dataset, { mode: "timed", count: SIZE, now, durationMs: minutes * 60000, random });
-  return { ...base, exam: true, questionIds: drawn.map((q) => q.id) };
+  const base = createSession(
+    { ...dataset, questions: drawn },
+    { mode: "timed", count: SIZE, now, durationMs: minutes * 60000, random: () => 0 },
+  );
+  return { ...base, exam: true };
 }
 
 export function assertExam(session, questions) {
@@ -46,8 +49,7 @@ export function assertExam(session, questions) {
   )
     throw new Error("Invalid exam");
   const pools = examPools(session.questionIds.map((id) => questions.get(id)));
-  if (Object.entries(QUOTAS).some(([topic, n]) => pools[topic].length !== n))
-    throw new Error("Invalid exam quotas");
+  if (Object.entries(QUOTAS).some(([topic, n]) => pools[topic].length !== n)) throw new Error("Invalid exam quotas");
 }
 
 export function pointsFor(review) {

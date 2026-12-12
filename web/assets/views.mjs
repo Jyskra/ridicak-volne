@@ -149,12 +149,13 @@ export function views(ctx) {
     const count = Math.min(remaining || 10, 10);
     const resume = active(s);
     const heading = resume ? "Pokračuj v tréninku" : remaining ? "Denní trénink" : "Cíl splněn";
+    const pending = pool("due").filter((q) => !hasVideo(q)).length;
     const hint = resume
       ? `Otázka ${s.index + 1} z ${session.questionIds.length}`
-      : a.reviews
-        ? `K opakování · ${num(a.reviews)}.`
+      : pending
+        ? `Otázky k opakování · ${num(pending)}`
         : remaining
-          ? "Nové otázky napříč tématy."
+          ? "Otázky napříč tématy."
           : "Můžeš si dát ještě jednu sadu.";
     return `${head("Přehled", "", `<div class="tools">${i("calendar-days", 18)} ${date(now, { weekday: "long", day: "numeric", month: "long" })}<span></span>${theme}</div>`)}
     <div class="dashboard"><div class="left">
@@ -586,5 +587,5 @@ export function views(ctx) {
     projekt: helpView,
     zmeny: changes,
   };
-  return { navigation, pool, matches, listing, screen: screens[route] ?? home };
+  return { navigation, pool, matches, listing, screen: Object.hasOwn(screens, route) ? screens[route] : home };
 }
