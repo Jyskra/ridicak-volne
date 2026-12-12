@@ -38,3 +38,7 @@ AXE_PATH=.work/qa/node_modules/axe-core/axe.min.js python tests/visual_review.py
 - Režim bez sítě v Chromiu a Firefoxu. WebKit při simulaci offline přeruší reload dřív, než jej dostane worker. V jeho scénáři proto místní server na všechny požadavky vrací 503. Otestované jsou také obrázky na vyžádání, hromadné stažení a přechod do offline testu.
 - Zobrazení videootázky, adresa klipu a odpovědi se testují bez stahování celého MP4. Vysvětlení v testovacích scénářích jsou výhradně zkušební data.
 - Automatické kontroly WCAG 2 A/AA, 2.1 A/AA a 2.2 AA nenahrazují vyzkoušení VoiceOver, TalkBack a instalace na skutečném zařízení. Pokrytí větví nebylo měřeno. Výsledky [živého auditu](CATALOGUE_AUDIT.md) jsou vedeny odděleně.
+
+## Závislosti
+
+Klient nemá běhové závislosti z npm. Kontrola verzí balíčků pipeline proti PyPI vedla k aktualizaci Soup Sieve na [4.1.4](https://pypi.org/project/soupsieve/4.1.4/) kvůli hlášením u předchozí verze včetně [GHSA-mmhr-3c5m-f64f](https://github.com/advisories/GHSA-mmhr-3c5m-f64f). Po aktualizaci prošlo všech 76 testů s Pillow, kontrola závislostí i opakované porovnání uložených podkladů s totožným výsledkem. Na preview byly ověřeny hlavičky CSP, Referrer-Policy, Permissions-Policy a X-Content-Type-Options.
