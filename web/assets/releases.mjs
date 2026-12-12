@@ -1,5 +1,14 @@
 export const releases = [
   {
+    date: "2026-12-12",
+    app: [
+      "Nové rozhraní s tmavým režimem, denními cíli a opakováním podle výsledků.",
+      "Orientační zkouška podle pravidel bodování, zálohy a výběr offline obrázků.",
+      "Při sestavení nových sad se vynechávají otázky s doloženým koncem platnosti.",
+    ],
+    questions: [],
+  },
+  {
     date: "2026-12-05",
     app: [
       "V mapě tréninku je vidět, které odpovědi byly správně a které chybně.",
@@ -18,7 +27,10 @@ export const releases = [
       "Přepracované otázky, označování k návratu a přímý přehled chyb po tréninku.",
       "Zvětšování obrázků u ověřených obrazových otázek.",
     ],
-    questions: ["Přibyly ověřené obrazové otázky ze zásad bezpečné jízdy. Počet dostupných otázek v této lekci vzrostl z 65 na 98.", "Přibyly také ověřené otázky z oficiálního vzorového testu pro skupinu B."],
+    questions: [
+      "Přibyly ověřené obrazové otázky ze zásad bezpečné jízdy. Počet dostupných otázek v této lekci vzrostl z 65 na 98.",
+      "Přibyly také ověřené otázky z oficiálního vzorového testu pro skupinu B.",
+    ],
   },
   {
     date: "2026-12-03",

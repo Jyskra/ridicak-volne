@@ -2,49 +2,24 @@
 <html lang="cs">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F1F7FA">
-  <meta name="description" content="Katalog oficiálních otázek z eTestů a ověřené procvičování pro autoškolu.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#007f88">
+  <meta name="description" content="Procvičuj otázky z autoškoly, opakuj chyby a vyzkoušej si časovaný test. Zdarma i bez účtu.">
   <title>Řidičák volně</title>
-  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="./icons/logo.svg">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./assets/app.css">
   <script type="module" src="./assets/app.mjs"></script>
 </head>
 <body>
-  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="brand" href="#domu" aria-label="Řidičák volně – domů">
-        <span class="brand-icon" aria-hidden="true"></span>
-        <span class="brand-name">Řidičák volně</span>
-      </a>
-      <nav class="site-nav" aria-label="Hlavní navigace">
-        <a class="nav-link" href="#trenink">Procvičování</a>
-        <a class="nav-link" href="#otazky">Otázky</a>
-        <a class="nav-link" href="#pokrok">Pokrok</a>
-      </nav>
-    </div>
-  </header>
-  <main class="content" id="obsah" tabindex="-1">
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
+  <header id="navigation"></header>
+  <main id="obsah" tabindex="-1">
     <p role="status">Načítám otázky…</p>
-    <noscript><p>Pro fungování procvičování zapni JavaScript.</p></noscript>
+    <noscript>Pro fungování procvičování zapni JavaScript.</noscript>
   </main>
-  <footer class="site-footer">
-    <div class="site-footer-inner">
-      <a href="#projekt">Nápověda a zdroje</a>
-      <a href="#zmeny">Co se změnilo</a>
-      <span class="footer-source"><a href="https://etesty.md.gov.cz/ro/Bulletin" target="_blank" rel="noopener noreferrer">Věstník eTesty</a> · aktualizace sady <time></time></span>
-    </div>
-  </footer>
-  <dialog class="zoom-dialog" id="image-zoom" aria-labelledby="zoom-title">
-    <h2 id="zoom-title">Zvětšený obrázek</h2>
-    <form method="dialog" class="button-row">
-      <button class="button" autofocus>Zavřít</button>
-      <button class="button" id="zoom-scale" type="button" aria-pressed="false">Zvětšení 200 %</button>
-    </form>
-    <div class="zoom-frame" role="region" aria-label="Detail obrázku" tabindex="0"><img alt=""></div>
-  </dialog>
+  <dialog aria-labelledby="modal-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
