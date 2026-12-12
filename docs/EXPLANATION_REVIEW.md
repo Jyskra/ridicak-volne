@@ -8,3 +8,11 @@ Až vysvětlení nezávisle zkontroluje a schválí správce, přidej záznam do
 - `general` je nepovinné vysvětlení správné odpovědi s poli `text` a `sourceUrl`. Starší pole `question.explanation` s těmito údaji funguje po doplnění stejného záznamu o ruční kontrole a hodnoty `evidence`.
 
 Hodnota `evidence` váže vysvětlení na kód, revizi, zadání, správné ID, znění všech možností a média. Při rozporu se vysvětlení skryje. Pro novou verzi otázky nejdřív zopakuj kontrolu a pak ulož novou hodnotu.
+
+## Pravidla pro opakované použití
+
+`compileRules(approvedRules, ds.byId)` přijímá zkontrolované pravidlo s poli `id`, `verified`, `reviewedBy`, `reviewedOn`, `why`, `tip`, `sourceUrl` a `bindings`. Jedno pravidlo se hodí pro více otázek jen při shodě konkrétního omylu i rozhodujícího vodítka. Každá vazba obsahuje přesný kód `id`, ID nesprávné možnosti `choice` a otisk `evidence`. U obrázků a videí připoj `visualEvidence` se záznamem ověření konkrétního detailu. Neshoda otisku nebo absence vizuálního dokladu zabrání zařazení vazby. Konfliktní schválení se odmítají.
+
+Automatizovat lze vyhledávání návrhů, tvorbu otisků a kontrolu změn. Správce kontroluje pravidlo a seznam vazeb společně. Shodné klíčové slovo ani název tématu nejsou dostatečným podkladem. Při změně právního podkladu znovu projdi všechny vazby daného pravidla.
+
+Verze 2.0 nepřidává žádný schválený výklad. Nastavení se zobrazí po přidání prvního použitelného záznamu. Zkouška před odevzdáním vysvětlení nikdy nezobrazuje.

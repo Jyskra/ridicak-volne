@@ -1,15 +1,40 @@
-# Verification commands
+# Ověření verze 2.0
 
-Run `python -m unittest discover -s pipeline/tests -v` from the repository root. Tests use synthetic HTML saved in the test suite. Live official source checks are read-only and separate from fixture tests.
+Lokálně 12. 12. 2026 na sestavení `917d61fee3950af2`. Testovací pokusy vznikaly v oddělených profilech.
 
-For the app, run `node --test tests/model.test.mjs` and `node scripts/build.mjs`. With Playwright 1.60.0 and Chromium installed, run `python tests/browser_smoke.py`. Use `CHROMIUM_PATH` to select an installed Chrome for local testing.
+| Kontrola | Výsledek |
+| --- | --- |
+| JavaScript | 26 z 26 včetně kontroly revizí, chybných dat, importu, opakování a bodových hranic 42/43 |
+| Python s Pillow | 76 ze 76 včetně odmítnutí kandidáta a změny podkladů platnosti |
+| Chromium 158, Firefox 153, WebKit 26.5 | 23 z 23 v každém enginu |
+| Deterministické losování | 10 000 nad archivem a dalších 10 000 nad aktivním výběrem, z toho 5 000 s možností videa a 5 000 bez videa |
+| Vizuální kontrola | 25 stavů ve dvou velikostech a dvou tématech, 100 PNG. V testovaných stavech žádný horizontální přesah a žádné automaticky zachycené porušení kontrolovaných pravidel axe-core 4.14.1 |
 
-The browser checks use the bundled practice dataset. They cover saved immediate feedback, results, mistake review, history, catalogue search and widths from 320 to 1440 pixels, deadline restoration and expiry on reload, and practice with the network disabled after initial loading.
+## Opakování
 
-Set `RESULT_SCREENSHOTS` to an output directory to capture the 8/10 results at 360 and 1440 pixels. The browser suite also verifies a perfect score, an incomplete attempt, keyboard focus, and explanation visibility in practice and timed sessions. The explanation texts in this test are fixtures.
+Z kořene repozitáře spusť v izolovaném prostředí s Node.js a Pythonem následující příkazy.
 
-Later milestones add unit, integration and browser verification, physical-device and screen-reader checks, and release evidence. No fixture result approves a candidate dataset.
+```sh
+python -m pip install -r requirements-pipeline.txt Pillow==13.0.0
+python -m pip check
+python -m unittest discover -s pipeline/tests -v
+node --test tests/*.test.mjs
+node scripts/build.mjs
+python -m pip install playwright==1.62.0
+python -m playwright install --with-deps chromium firefox webkit
+for browser in chromium firefox webkit; do
+  BROWSER="$browser" python tests/browser_smoke.py || exit 1
+done
+npm install --prefix .work/qa --ignore-scripts axe-core@4.14.1
+AXE_PATH=.work/qa/node_modules/axe-core/axe.min.js python tests/visual_review.py
+```
 
-The full catalogue check exercises group filtering and source-only entries. It opens a verified image question, magnifies the image, submits an answer and reviews the error at widths of 360, 390, 768 and 1440 pixels. Set `CATALOGUE_SCREENSHOTS` to an output directory to capture the homepage at 390 and 1440 pixels during that check.
+`CHROMIUM_PATH` umožňuje použít vlastní Chromium. Bez `AXE_PATH` proběhne jen pořízení snímků a kontrola šířky. Výstup je v `.work/screens`. CI kontroluje Python, build a scénáře v Chrome. Další dva enginy a vizuální kontrola byly spuštěny místně. Text „Preview generation failed: mismatch“ patří k negativnímu testu importu. Rozhodující je návratový kód celé sady.
 
-Video practice checks verify the official playback link and answer feedback without consuming video bandwidth. The regular training pool is checked separately. For a first-visit transfer estimate, separate the compressed application and catalogue files from the images preloaded for offline practice. Content-addressed images already stored by the service worker are reused on release updates.
+## Rozsah
+
+- Rozlišení 320 × 568, 390 × 844, 430 × 932, 768 × 1 024 a 1 440 × 900. Kontrola při dvojnásobné základní velikosti textu, focus, klávesové zkratky, mapa, výsledky, chybové stavy a validace zápisu.
+- Obnova časovače, dvě karty, migrace původního formátu, první instalace bez výzvy k aktualizaci, nový worker čekající při testu a následná obnova odpovědí i původního limitu.
+- Režim bez sítě v Chromiu a Firefoxu. WebKit při simulaci offline přeruší reload dřív, než jej dostane worker. V jeho scénáři proto místní server na všechny požadavky vrací 503. Otestované jsou také obrázky na vyžádání, hromadné stažení a přechod do offline testu.
+- Zobrazení videootázky, adresa klipu a odpovědi se testují bez stahování celého MP4. Vysvětlení v testovacích scénářích jsou výhradně zkušební data.
+- Automatické kontroly WCAG 2 A/AA, 2.1 A/AA a 2.2 AA nenahrazují vyzkoušení VoiceOver, TalkBack a instalace na skutečném zařízení. Pokrytí větví nebylo měřeno. Výsledky [živého auditu](CATALOGUE_AUDIT.md) jsou vedeny odděleně.

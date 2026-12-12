@@ -19,3 +19,12 @@ The law sets a 30-minute test. The examiner doubles the time for applicants who 
 | Zdravotnická příprava | 1 | 1 |
 
 Question types include three text choices, yes/no, and three image choices. Dynamic tasks may use a video or animation as the stimulus. See the [official introduction of 24 dynamic questions in 2025](https://md.gov.cz/getattachment/Dokumenty/Ministerstvo/Vestniky-dopravy/Vestniky-dopravy-2025/Vestnik-dopravy-9-2025/VD9-22-08-2025.pdf.aspx#page=4). The new [official practice test](https://etesty.md.gov.cz/et/etest/b) was observed with at least two video modes. One sample clip had automatic looping. A second clip required Play and permitted answer selection before playback. Confirm settings and controls for each dynamic type before implementing them.
+
+
+## Practice engine in 2.0
+
+See the [consolidated decree](https://www.zakonyprolidi.cz/cs/2002-167#p17) and [time limit](https://www.zakonyprolidi.cz/cs/2000-247#p40). The local engine applies the quotas above, including the 42/43 boundary. It rejects insufficient pools. It selects safe-driving questions from documented B entries and uses the active cross-group catalogue for the other topics. The currently substantiated B subset alone cannot fill the sign and traffic-situation quotas.
+
+The user may opt into online dynamic items. They open on the official host. The local app controls answer selection and the timer. No exact video quota, native playback or equivalence to the official test is claimed. The UI labels every such attempt as orientation practice and links to the [official B test](https://etesty.md.gov.cz/et/etest/b).
+
+A fixed deadline survives reloads. A monotonic reference, persisted time checkpoints and checks on visibility changes limit clock rollback. A detected backward jump over the tolerance expires the attempt. A device without a trusted clock cannot establish elapsed time while all tabs were closed if its clock was manipulated. Web Locks and state checks prevent duplicate completion on supported browsers. There is no certified anti-cheat protection. See [testing](TESTING.md).

@@ -1,19 +1,25 @@
 # Řidičák volně
 
-Bezplatné procvičování na teoretickou zkoušku v autoškole pro skupinu B. Funguje v prohlížeči, bez reklam a bez účtu.
+Bezplatné procvičování teorie do autoškoly. Bez reklam, přihlášení a sledování.
 
-[Otevřít Řidičák volně](https://ridicakvolne.jirkos.dev/)
+[Otevřít aplikaci](https://ridicakvolne.jirkos.dev/) · [Vyzkoušet verzi 2.0](https://develop-ridicak-volne-2.ridicak-volne.pages.dev/) · [Oficiální test B](https://etesty.md.gov.cz/et/etest/b)
 
-## Jak procvičovat
+## Jak začít ve verzi 2.0
 
-- Klikni na **Začít procvičovat**. Správnou odpověď uvidíš hned po své volbě.
-- **Procvičit chyby** ti nabídne otázky, na které jsi naposledy odpověděl špatně.
-- V **Tréninku na čas** najdeš časované procvičování bezpečné jízdy a odkaz na oficiální cvičný test.
+- **Přehled** nabídne pokračování v rozdělané sadě nebo denní trénink.
+- **Trénink** umožňuje zvolit délku, témata a typ otázek. Adaptivní výběr střídá opakování s novými otázkami. Chyby z poslední sady si můžeš hned zopakovat.
+- **Zkouška** má 25 otázek, 30 nebo 60 minut a hranici 43 z 50 bodů. Čas běží i po zavření stránky. Správné odpovědi uvidíš až po odevzdání.
+- **Katalog** umožňuje hledat podle slov i kódu. Obrázky se dají zvětšit. Videa otevíráš u ministerstva a odpovídáš po návratu.
+- **Statistiky** ukazují, co už jsi prošel, kde chybuješ a co už zvládáš s odstupem.
 
-## Pokrok a procvičování offline
+## Co patří do skupiny B
 
-Pokrok se ukládá v prohlížeči, ve kterém procvičuješ. Po prvním úplném načtení můžeš pokračovat v tréninku B offline. Obrázky ostatních otázek se ukládají při prvním zobrazení.
+Katalog obsahuje otázky všech skupin z [Elektronického věstníku](https://etesty.md.gov.cz/ro/Bulletin). Filtr B nabízí jen otázky s doloženou příslušností. Úplný seznam pro B se z dostupných podkladů nepodařilo sestavit. Časovaná zkouška je proto **orientační** a může zahrnout otázky jiných skupin. Před zkouškou si vyzkoušej také [oficiální eTesty](https://etesty.md.gov.cz/et/etest/b).
 
-## Odkud jsou otázky
+## Jak si zachovat pokrok
 
-V [katalogu](https://ridicakvolne.jirkos.dev/#otazky) najdeš otázky z oficiálního věstníku. Otázky lze hledat podle kódu nebo slov a filtrovat podle tématu či doložené skupiny. Rozsah sady a její zdroje najdeš v [Nápovědě a zdrojích](https://ridicakvolne.jirkos.dev/#projekt), novinky v [Co se změnilo](https://ridicakvolne.jirkos.dev/#zmeny).
+Pokrok patří konkrétnímu prohlížeči a adrese webu. Preview a hlavní web mají vlastní úložiště. Před vymazáním dat nebo změnou telefonu dokonči sadu a v **Nastavení** si stáhni zálohu. Obsahuje výsledky, cíle, uložené otázky a předvolby. Rozpracovaný test zůstává na původním zařízení.
+
+Pro učení bez připojení počkej v nastavení na potvrzení dostupnosti offline. Další obrázky si můžeš stáhnout předem. Videa vyžadují internet. Na iPhonu otevři v Safari **Sdílet → Přidat na plochu**.
+
+[Nahlásit problém](https://github.com/Jyskra/ridicak-volne/issues) · [Původ otázek](docs/CATALOGUE_AUDIT.md) · [Podmínky použití dat](DATA_LICENSE.md) · [Licence kódu](LICENSE)
