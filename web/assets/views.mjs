@@ -8,7 +8,7 @@ import {
   GROUPS,
   scoreSession,
 } from "./model.mjs";
-import { isB, isImage, hasVideo, percent, due, stats } from "./study.mjs";
+import { isB, isImage, hasVideo, percent, due, stats, activity } from "./study.mjs";
 import { expired } from "./availability.mjs";
 import { MAX, PASS, SIZE, QUOTAS, examScore } from "./exam.mjs";
 import { releases } from "./releases.mjs";
@@ -36,6 +36,7 @@ const nav = [
   ["domu", "house", "Přehled"],
   ["trenink", "book-open", "Trénink"],
   ["zkouska", "clipboard-check", "Zkouška"],
+  ["znacky", "signpost", "Dopravní značky"],
   ["otazky", "library", "Katalog"],
   ["pokrok", "chart-no-axes-column", "Statistiky"],
 ];
@@ -92,6 +93,7 @@ export function views(ctx) {
   const { session, progress } = s;
   const now = Date.now(),
     a = stats(ds, progress, now);
+  if (s.signs?.days.length) Object.assign(a, activity([...progress.history, ...s.signs.days], now));
   const c = ds.counts;
   const entry = (q) => currentProgress(progress, q);
   const incorrect = (q) => entry(q)?.lastCorrect === false;
@@ -111,7 +113,7 @@ export function views(ctx) {
   const self = route === "chyby" ? "mistakes" : route === "ulozene" ? "saved" : "all";
   const navRoute = ["temata", "lekce", "vysledek"].includes(route) ? "trenink" : route;
   const navLink = ([id, icon, label]) =>
-    `<a href="#${id}" ${navRoute === id ? 'aria-current="page"' : ""}>${i(icon, 21)}<span>${label}</span>${id === "chyby" && a.mistakes ? `<small>${a.mistakes}</small>` : ""}</a>`;
+    `<a href="#${id}" ${navRoute === id ? 'aria-current="page"' : ""}>${i(icon, 21)}<span>${id === "znacky" ? '<span class="sg-long">Dopravní značky</span><span class="sg-mobile">Značky</span>' : label}</span>${id === "chyby" && a.mistakes ? `<small>${a.mistakes}</small>` : ""}</a>`;
   const brand = `<a class="brand" href="#domu"><img src="./icons/logo.svg" alt="" width="37" height="37"><span>Řidičák <em>volně</em></span></a>`;
   const theme = iconBtn(ctx.dark ? "sun" : "moon", ctx.dark ? "Světlý režim" : "Tmavý režim", "theme");
   function navigation() {
@@ -124,7 +126,7 @@ export function views(ctx) {
   }
   function goals() {
     return `<section class="panel goals">${section("Denní cíl", link("nastaveni", i("pencil", 17) + '<span class="sr">Upravit cíl</span>', "icon"))}
-      <div class="goal-main">${ring(a.todayCount, s.daily, i("target", 29))}<div><strong>${num(a.todayCount)} <small>/ ${num(s.daily)}</small></strong><p>${a.todayCount >= s.daily ? "Cíl splněn" : "otázek dnes"}</p></div></div>
+      <div class="goal-main">${ring(a.todayCount, s.daily, i("target", 29))}<div><strong>${num(a.todayCount)} <small>/ ${num(s.daily)}</small></strong><p>${a.todayCount >= s.daily ? "Cíl splněn" : "odpovědí dnes"}</p></div></div>
       <div class="week">${a.week.map((n, j) => `<div class="${a.today === a.monday + j ? "today" : ""}"><small>${days[j]}</small><span class="${n ? "filled" : ""}" role="img" aria-label="Počet odpovědí ${n}">${n ? i("check", 15) : ""}</span></div>`).join("")}</div></section>`;
   }
   function topics(full = false) {
@@ -173,6 +175,7 @@ export function views(ctx) {
           link(id, `${badge(icon, color)}<span><b>${label}</b><small>${hint}</small></span>`, "panel option"),
         )
         .join("")}</div></section>
+      ${ctx.signs?.shortcut() ?? ""}
       <section class="topic-list">${section("Témata", link("temata", "Vybrat témata " + i("chevron-right", 16), "text"))}${topics()}</section>
     </div><aside>${goals()}
       <div class="panel streak">${badge("flame", "orange")}<div><b>${a.streak === 1 ? "1 den" : a.streak + " " + (a.streak > 1 && a.streak < 5 ? "dny" : "dní")} v řadě</b><small>${a.streak ? "Nejdelší série · " + a.longest : "Začni svou první sérii"}</small></div></div>
@@ -497,7 +500,7 @@ export function views(ctx) {
         return { start, n: week.reduce((s, d) => s + d.n, 0), correct: week.reduce((s, d) => s + d.correct, 0) };
       });
     const label = (n) => date(n * 86400000, { timeZone: "UTC", day: "numeric", month: "numeric" });
-    return `${head("Statistiky", "Souhrn dokončených sad na tomto zařízení.", link("nastaveni", "Upravit cíle", "text"))}
+    return `${head("Statistiky", "Do aktivity a cílů se počítají i značky. Pokrok v otázkách se měří zvlášť.", link("nastaveni", "Upravit cíle", "text"))}
     <div class="split"><div class="stack"><section class="panel">${section("Aktivita za 28 dní")}
       <div class="calendar">${series.map((n) => `<span class="${a.days.has(n) ? "studied" : ""}" title="${label(n)} · ${a.days.get(n)?.n ?? 0} odpovědí">${new Date(n * 86400000).getUTCDate()}<span class="sr">. den, odpovědi ${a.days.get(n)?.n ?? 0}</span></span>`).join("")}</div>
       <p>Aktuální série <b>${a.streak}</b> · nejdelší <b>${a.longest}</b> (ve dnech)</p>
@@ -507,7 +510,7 @@ export function views(ctx) {
       <section class="panel">${section("Připravenost")}<div class="row">${a.readiness !== null ? ring(a.readiness, 100, a.readiness + " %", "purple") : ""}<p>${a.readiness === null ? "Pro výpočet dokonči orientační zkoušku a zodpověz alespoň jednu otázku." : "Studijní ukazatel, nikoli pravděpodobnost úspěchu."}</p></div>
         <details><summary>Jak se počítá</summary><p>Čtyři části mají stejnou váhu. Počítáme podíl probraných otázek, podíl správných před termínem opakování, průměr podílů zvládnutých otázek v sedmi tématech a průměrné procento bodů z posledních pěti dostupných zkoušek. Základem je celý aktivní katalog, včetně videí.</p></details>
         ${a.weak.length ? tile("target", "orange", "Zaměř se na téma", a.weak[0].name, "topic", a.weak[0].id) : link("zkouska", "Zkusit orientační zkoušku", "text")}</section></div>
-      <aside>${goals()}${summary()}<section class="panel">${section("Orientační zkoušky")}
+      <aside>${goals()}${ctx.signs?.shortcut() ?? ""}${summary()}<section class="panel">${section("Orientační zkoušky")}
       ${exams.length ? `<p>Průměr <b>${(exams.reduce((x, y) => x + y, 0) / exams.length).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })} / ${MAX}</b></p><p>Nejlepší <b>${Math.max(...exams)} / ${MAX}</b></p>` : "<p>Zatím žádná dokončená zkouška.</p>"}</section></aside></div>
       <section>${section("Pokrok podle témat")}${topics(true)}</section>
       <section>${section("Historie", btn(ctx.onlyExams ? "Všechny pokusy" : "Jen zkoušky", "history", "", "text"))}
@@ -532,9 +535,9 @@ export function views(ctx) {
         .map(([key, l]) => opt(key, l, s.theme))
         .join("")}</select></label>
       ${hasExplanations ? `<label class="check"><input type="checkbox" id="show-explanations" ${s.showExplanations ? "checked" : ""}>Zobrazovat vysvětlení a tipy</label>` : ""}
-      <form id="goals"><div class="inputs"><label>Otázek denně<input type="number" name="daily" min="1" max="1000" required value="${s.daily}"></label>
-      <label>Otázek týdně<input type="number" name="weekly" min="1" max="7000" required value="${s.weekly}"></label></div><button class="button primary">Uložit cíle</button></form></section>
-      <section class="panel">${section("Záloha pokroku")}<p>Pokrok zůstává v tomto prohlížeči. Záloha obsahuje historii, uložené otázky a nastavení. Rozpracovanou sadu nejdřív dokonči.</p>
+      <form id="goals"><div class="inputs"><label>Odpovědí denně<input type="number" name="daily" min="1" max="1000" required value="${s.daily}"></label>
+      <label>Odpovědí týdně<input type="number" name="weekly" min="1" max="7000" required value="${s.weekly}"></label></div><button class="button primary">Uložit cíle</button></form></section>
+      <section class="panel">${section("Záloha pokroku")}<p>Pokrok zůstává v tomto prohlížeči. Záloha obsahuje historii, uložené otázky, pokrok ve značkách a nastavení. Rozpracovanou sadu nejdřív dokonči.</p>
       <div class="actions">${btn(i("download") + " Exportovat", "export")}${btn(i("upload") + " Importovat", "import")}<input type="file" id="file" hidden accept=".json,application/json"></div>
       ${btn("Smazat pokrok", "reset", "", "text red")}</section></div>
       <aside><section class="panel">${section("Offline režim")}<p id="cache-status" aria-live="polite">${ctx.cacheStatus}</p>
@@ -574,6 +577,8 @@ export function views(ctx) {
   }
   const screens = {
     domu: home,
+    znacky: () =>
+      ctx.signs?.screen(a) ?? head("Dopravní značky", "Načtení značek se nezdařilo. Zkus obnovit stránku."),
     trenink: training,
     temata: custom,
     zkouska: exam,

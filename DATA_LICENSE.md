@@ -15,3 +15,11 @@ The practice build bundles a curated set from the Ministry's public group B safe
 The public catalogue uses the same published question database and still-image basis across the bulletin’s categories. The catalogue keeps source links for records that require media or display controls beyond supported practice. Official video clips may be checked locally during the audit. They are linked through eTesty and omitted from the distributed assets.
 
 The catalogue offers answer practice for decoded videos using the Ministry’s public playback links. The browser requests the selected clip directly from eTesty when the learner opens it. Answer keys in the catalogue are reconciled with the bulletin and the structured practice records.
+
+## Czech road signs
+
+The legal descriptions and illustrations in `web/data/signs.json` and `web/data/signs/` come directly from the annexes to [Decree 294/2015 Sb.](https://e-sbirka.gov.cz/sb/2015/294/2025-07-01), distributed through [e-Sbírka open data](https://opendata.eselpoint.cz/datove-sady-esbirka/). The basis for reuse of the enacted text and its annexes is the official-work exclusion in [section 3(a) of Act 121/2000 Sb.](https://e-sbirka.gov.cz/sb/2000/121#par_3). Each illustration retains the original download URL and SHA-256. The build removes blank margins, separates combined examples and stores lossless WebP. This basis does not extend to independently drawn artwork on third-party websites.
+
+[City of Plzeň, SVSMP, Svislé DZ](https://opendata.plzen.eu/public/opendata/detail/6) supplies a local signal for ordering lessons. The public dataset page lists no explicit reuse licence. The repository contains only coarse derived count bands. No geometry, location records or source archive are redistributed. No OpenStreetMap data is bundled.
+
+The lesson cues, examples and quiz logic are original project material under MIT. The optional links to existing official questions use IDs and revision hashes. No Ministry asset is copied into the sign catalogue. See [the review procedure](docs/SIGNS.md) for boundaries and reproducibility.

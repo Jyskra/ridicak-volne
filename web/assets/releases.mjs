@@ -2,6 +2,7 @@ export const releases = [
   {
     date: "2026-12-12",
     app: [
+      "Dopravní značky mají vlastní katalog, krátké lekce, praktické situace a opakování podle chyb. Jejich pokrok je oddělený od věstníku.",
       "Nové rozhraní s tmavým režimem, denními cíli a opakováním podle výsledků.",
       "Orientační zkouška podle pravidel bodování, zálohy a výběr offline obrázků.",
       "Při sestavení nových sad se vynechávají otázky s doloženým koncem platnosti.",

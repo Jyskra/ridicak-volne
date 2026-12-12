@@ -1,0 +1,454 @@
+{
+  "RP0605072": [
+    "C5a",
+    "07b6b916ca35e2479dcc399e28ac8eb538375337a44c01e9c69d8733b43857e3"
+  ],
+  "RP0606209": [
+    "B11",
+    "49f74e5744895314ae3849d6aaa7fb4877342e8db6f2fd370042b13eed7d1202"
+  ],
+  "RP0606211": [
+    "B3",
+    "ab889f4501347d07442ab6f716094bde9b2e931e0437f8b51f0129143fc6de09"
+  ],
+  "RP0606221": [
+    "B33",
+    "9daa62ea2e82c42244322cf744351ff45f6e2d1721105212efe5a673d7f95176"
+  ],
+  "RP1104007": [
+    "A4",
+    "2cf084655d04483e225e67b82e0a8c739c382c0e48de252e7ac3d1993752e113"
+  ],
+  "RP1401021": [
+    "B5",
+    "3cd014b17a16d4e387db1952a3c3a0101737cf7c05194cca2376f8d9cf179360"
+  ],
+  "RP1401022": [
+    "A7b",
+    "ea8206099e28cc335f6dcb94ffa29482c509f42dcd14f7c7c0764579a738ca01"
+  ],
+  "RP1401024": [
+    "B18",
+    "900d7dd7a2fa4140f269975881024390b559162192c24634c4627dc66b05dae9"
+  ],
+  "RP1401025": [
+    "A7a",
+    "e90f28473bfe9b51e13f651620df8458c86b39ad819c3d30b82b7b81bfd27f20"
+  ],
+  "RP1401026": [
+    "A5b",
+    "9a397465ebd78d7d533842da46c3d45f50f96e2238b769897d9e531e1f77ecef"
+  ],
+  "RP1401027": [
+    "A1a",
+    "4da53583b709f80573f0e4f827d5f8cd0fb5bea78810dd102e125e9b88be94fb"
+  ],
+  "RP1401028": [
+    "A4",
+    "112836629c196ba7fb0036e5563d1a3c69d35c867de7e9cc5b560825fb8a2acf"
+  ],
+  "RP1401029": [
+    "A6b",
+    "9507a7b9b61e68e644fa6701553a69d9a2a52194eac5680c1b8b146c5c6ced8c"
+  ],
+  "RP1401033": [
+    "A1a",
+    "eb0eb61d84036a3b94b2bbdc9a33d54d36ef07fb2ae4ff08bff0b1335b548e44"
+  ],
+  "RP1401035": [
+    "A2a",
+    "e62286a192f0de227ad49b22755a65a3048e7f069b0f16a47bc93c9cfb64f12f"
+  ],
+  "RP1401036": [
+    "A2b",
+    "884dc7369ad0cf2d6c467908f72a4d5777938d091ed576ad87ba4892a3b4d8b1"
+  ],
+  "RP1401037": [
+    "A3",
+    "39fe2f8ea0a136e2f04096cf4ae295fa4153bc76b90f789c71c8ee137daef62b"
+  ],
+  "RP1401038": [
+    "A19",
+    "2e466ac1be9fdb88593d777f71706678d5adc684a9d7911c75f2ef231d80af93"
+  ],
+  "RP1401039": [
+    "A20",
+    "217cb11c07029bfad4cc852419cea94f46586dcb164baa0875c0666fe5ce8f8d"
+  ],
+  "RP1401040": [
+    "A22",
+    "34a20858f883df49db667d56062e31622153d5815f36a46f29f4fe7e14103ebe"
+  ],
+  "RP1401041": [
+    "A23",
+    "8bd145d20529af28b944e14749fad23084cbc06f8537fee76ff8beea6caf38bd"
+  ],
+  "RP1401042": [
+    "A24",
+    "bf03e80dc6c835ff1f8f3df0eff2694dcd5e598d324418177716878af4f3869c"
+  ],
+  "RP1401043": [
+    "A25",
+    "a23c71b6dd0d792f18b9ba88cff22a6c74eb490c89bb189d5bcca5e044bbc652"
+  ],
+  "RP1401044": [
+    "A26",
+    "3a9bf37606a8fcd6045d49d26fa306ee32cbcff62fc5fa2208b2c4bf6670897c"
+  ],
+  "RP1401045": [
+    "A1a",
+    "25b97e2062d21064e2d9ee1840755cf3e21d08b92f737160b820009403ba53e0"
+  ],
+  "RP1401046": [
+    "A19",
+    "89bb844a6cf8d64852f0c8878a313de0d8f9dfe59f3fa4bf0d82bc1d8ab774d1"
+  ],
+  "RP1401047": [
+    "A7b",
+    "f412681f64195d6920efbb9bf620794dcdc5e194820544ec7841986dc0adfa94"
+  ],
+  "RP1401048": [
+    "A8",
+    "d25b60683715ce8ccf849e9869bc9a58282db989eafabb73cccc210629dfcece"
+  ],
+  "RP1401049": [
+    "A9",
+    "d45dc9590ae1f4d76d4d73da69d9309454c6691862ffadecf70221078321a764"
+  ],
+  "RP1401050": [
+    "A10",
+    "09ef22b83a2032214225cf52acf00f978dc0791848f6df438e0a7b2d2fe97c20"
+  ],
+  "RP1401051": [
+    "A11",
+    "98b488b91ea766f2cfdcfc389db3f9597310f99e7421dde0e384048d2e06ece0"
+  ],
+  "RP1401052": [
+    "A12b",
+    "99bb61474e66f515eaece6af1a3ba1e068dd8a3e29384241ec3beef540b2bd24"
+  ],
+  "RP1401053": [
+    "A13",
+    "8705b165f91b5fe471e358e3596516e66b38cc10539b9f6e72036671ea60dc90"
+  ],
+  "RP1401054": [
+    "A14",
+    "761ed7162dec71eee21111f2e19c8bda3f276052f21fe66de8e82cf0990519ee"
+  ],
+  "RP1401055": [
+    "A15",
+    "ea361ee6a5f3003f770d1087a47b4d80f6843da6c5235a57a1bee68d2b9022de"
+  ],
+  "RP1401056": [
+    "A16",
+    "5c69b568f27f469537c3ab5a6fa655206af499c14033f7bcf44e3b9a7718ffe5"
+  ],
+  "RP1401057": [
+    "A17",
+    "45d70e4add3558eeaaed21edbd9ae52e10c96c53bff1b4e772aeaf41cc0819ef"
+  ],
+  "RP1401061": [
+    "B28",
+    "1decda95621e9f5cdd40a74e8f16b886ffb4ba8239cc29e74782919e299d62cf"
+  ],
+  "RP1401062": [
+    "B28",
+    "ed22cba204f9046ff2246bb75e3fe5694cb78a4b4498518844c2a05fcc30afed"
+  ],
+  "RP1401063": [
+    "B29",
+    "14a42fb24dba911e07f16c9c241a2edb24c76f1ffba489267db58d30c281fe35"
+  ],
+  "RP1401064": [
+    "B30",
+    "d01adc9469ebc55ef1543e1e6cc4407e0f8f9f3c1326e95d05ce3eb211eb005f"
+  ],
+  "RP1401065": [
+    "B31",
+    "cf7d9d8b8ba8f2b48fd80cafba0264cb6b20d710dab02c3993c6c15aa691aa28"
+  ],
+  "RP1401066": [
+    "B32",
+    "03655bbc598b75deac06b6ca465c26fa1e2c356ee1a9f35f67052a62e97c97ea"
+  ],
+  "RP1401067": [
+    "B24a",
+    "f5c44279b5c7d3fdd23eacac97f0451d02fd52bd4ba7fabf5c575d62fce9ed62"
+  ],
+  "RP1401068": [
+    "B24b",
+    "82bd088a65e3beccb8fa78e2deeb8fb74d767a3e04e0bdabbd1b4b381724828c"
+  ],
+  "RP1401069": [
+    "B25",
+    "eda74aabc42d6e764a624e0ee697f7b285d6bc7a607eec7f6a0e4028872bcc49"
+  ],
+  "RP1401070": [
+    "B22b",
+    "1b7329ef66f54608de49e07bc0a9caa9c4cbe938eb4e72b88a6acc99b09a99b1"
+  ],
+  "RP1401071": [
+    "B23a",
+    "25d21693050dd5513102ce81e61711688d411619d9fdec33e6bc763af1b09c78"
+  ],
+  "RP1401072": [
+    "B15",
+    "9af9c28b9719cceb942ad4c01777e75772161bb59c7ff4e8eb15cd9a7ceddb88"
+  ],
+  "RP1401073": [
+    "B16",
+    "c295b675e683c1fe73ecdd42859912242cb8f376f1b76c5711932e4ea2001487"
+  ],
+  "RP1401074": [
+    "B12",
+    "1d915cef2cc0678143e95470f2d731f7b61ee5fd64180b771a310af74dcdcd9d"
+  ],
+  "RP1401075": [
+    "B13",
+    "476aba62197dd39a54244fa284ca4f054a31715fd1027d6f0ead6f1c27a9c452"
+  ],
+  "RP1401076": [
+    "B11",
+    "2f70ae0c70b255acd505f98750bc46c70681b7cdd12a7af2927e9656f1cf8d52"
+  ],
+  "RP1401077": [
+    "B5",
+    "19c09c45e2d7899f90a4651d33722862ad333b59431d6d4bc5688003a89bbac9"
+  ],
+  "RP1401078": [
+    "B7",
+    "cef94841fdefd03b3cd4ec8df924c1fa4e245984d571be763881a41d6ad4e7ee"
+  ],
+  "RP1401079": [
+    "B8",
+    "2608fc623b026e21da961ca41b2a638406aa2b00e1b056d0bef7cab10cf5e75e"
+  ],
+  "RP1401080": [
+    "B9",
+    "cc1db1747721aefae2815f6a3d29c1a4ba36c6b225935ed67bf636b4cc9c5d9a"
+  ],
+  "RP1401082": [
+    "A6a",
+    "7f5a8f27e4d50e8f6c4ffd328a6d0cf16a18737a90b3bf24b2a8c38852be2100"
+  ],
+  "RP1401083": [
+    "A5a",
+    "cb4688d6b101803748f6a2ae6ac5d61a6850bf80f2ddfa371a223c7d19e28267"
+  ],
+  "RP1401085": [
+    "A4",
+    "482a42d4bb33e07eb0b461e1fb74d13b205673a35de7abf7b6341c8306a03694"
+  ],
+  "RP1401086": [
+    "B1",
+    "c8432b1c2c0294a7cad598618d36459deacb552b1931a57b306d66838e04e173"
+  ],
+  "RP1401087": [
+    "A8",
+    "d6a13bfe9ddb904d6f3642d6abbd9b077a8f498bf4f5b230154300b6eac5333a"
+  ],
+  "RP1401088": [
+    "B18",
+    "3983e2df3295e231c7e6dcafd899a2887f3b5c6e44846b5839162ebbcc017b12"
+  ],
+  "RP1401089": [
+    "A1a",
+    "568a60c869d45174f15425b2e3ff46fddc1887e5deea3554fcd71b727ecbaca4"
+  ],
+  "RP1401091": [
+    "C2b",
+    "08edb52f451f22f512a96df2651ef90cf06ad7ffbecb840dcc4a96b460b3372e"
+  ],
+  "RP1401092": [
+    "A7b",
+    "0c350420f918df928478cae7d35bf666e0481bb7ee274ea4c126a37f1ebb8f05"
+  ],
+  "RP1401093": [
+    "A1b",
+    "46b0219067fad044c7adaaa791c2eeeecd725631a770f41218b853a36cfc2746"
+  ],
+  "RP1401100": [
+    "A2a",
+    "4c55f757f3f33bdf6df08d13f628bfee60b157ff0f05843ff16bf5bf747aaf0f"
+  ],
+  "RP1401101": [
+    "A7b",
+    "914a89bb0cf2e82cedf6ba807066ca77dd22a6822cd933459103128fccca5c3b"
+  ],
+  "RP1401102": [
+    "B10",
+    "1cb1a2f4652a7918c1c633de88434d55cd7d0ed2e0a2bc60ac8b385702335b18"
+  ],
+  "RP1401115": [
+    "A2b",
+    "71c3fd37b11b43210f6f879a0800bd04388aac14338456f762bf773d58027918"
+  ],
+  "RP1401117": [
+    "A25",
+    "f7ecd442a5b4df7e7c376769efedcb12f5da83e711199e9be9d4360922d58cc7"
+  ],
+  "RP1401118": [
+    "A28",
+    "e0bd041751e66310354fc9862245dac895f9217f36294dc34dd082bbb706ff44"
+  ],
+  "RP1401119": [
+    "A30",
+    "d374eb11662942a94212c44c7e00a9f74256c83bb98a2e5e179e8d2a84d4e005"
+  ],
+  "RP1401120": [
+    "A31b",
+    "2fc7e7b565e8f426348fa675f0bcea744689d9884a3e02e38711c06f942fa7d5"
+  ],
+  "RP1401121": [
+    "A32a",
+    "1ae0a8dcc9d19078471255c3f27ad5148b4e9c8e088f33c2a15fa726f5936468"
+  ],
+  "RP1401123": [
+    "P2",
+    "69b8f9d320926749314fe0fc02a35d335d9009326a9a971e759633bc2ed19341"
+  ],
+  "RP1401125": [
+    "B14",
+    "098ebec437b13c9ab76f5ba2fd3448bdd3153f184924dcfefb62482a411a5986"
+  ],
+  "RP1401126": [
+    "A27",
+    "a5baa56b20d67760e13acfd712c2bbb83d9228dcaa8d731fad096dd65e88a2c9"
+  ],
+  "RP1401127": [
+    "B10",
+    "e4a073ea64a1e55791c72d1ef02a20510500c506db3dac8ac372cf40f758e4fe"
+  ],
+  "RP1401137": [
+    "B17",
+    "42e007c6a51d634743c75255bf10bfbc598133a5763a82c1ae3cc9e74eed2368"
+  ],
+  "RP1401148": [
+    "A27",
+    "50a6b7684aa547b38c6ff5a673cb4bd42f0a7ece64c5c2753b6dcd5eeba5547c"
+  ],
+  "RP1401149": [
+    "B21a",
+    "111643b93e6df4dcebd3f3164b16001c474ca97bb04021368d5d4dc087c42213"
+  ],
+  "RP1401150": [
+    "B17",
+    "18ba282df7ddaab8f4a3941358da8834eeac3b3a408838ab476c98c5ac406e0b"
+  ],
+  "RP1401157": [
+    "B27",
+    "cab76a7b7144cfc8e0092164eff6eac3bf9941673216d492e39307f525392286"
+  ],
+  "RP1401160": [
+    "A18",
+    "7d91018a47b9f0b8f4a361de38994e3d25af91fc19bf6c754d805082232ab5bf"
+  ],
+  "RP1401161": [
+    "B18",
+    "aa8de5645093292020d4cc00045259ee292867d79eccba2e47abd3fc67b2aefc"
+  ],
+  "RP1401162": [
+    "B26",
+    "13a0c21cfe8325fbd8ba69ddc6e375a06ac7c48913d51c161812e19a4624eb74"
+  ],
+  "RP1401163": [
+    "B2",
+    "aab742d18cd592547d743b1d01c15f9dd0de3c38dfc73092dd61d7caaccb33e4"
+  ],
+  "RP1401166": [
+    "B23b",
+    "819d390dfabd5c87f0cc15a376070fb738a3c00aa727c0ff50a47ee0b14d363f"
+  ],
+  "RP1512004": [
+    "A1a",
+    "99fb9cb7f3918d7c07a6633f624c44394618f3dd354ef340e8028a32456e4edd"
+  ],
+  "RP1601004": [
+    "A19",
+    "88268301e9fda722eb8c46a616b1ee5d4b1666f2eb8d701e3aadbaedb3848e74"
+  ],
+  "RP1601005": [
+    "A1a",
+    "ffbc2b184019cf1d27b8b5a52244c425468c9f5e3527a715719cb01122b354e7"
+  ],
+  "RP1601006": [
+    "A1b",
+    "c14ee530e0cc03c347cfb5b2f5446c19a00906edb8f27d2e98910182bef4837e"
+  ],
+  "RP1601012": [
+    "P6",
+    "b26cf718edaadb6ddd8b3e2122bbef789b0e6e2efc527aa109ebecf289fcec54"
+  ],
+  "RP1601015": [
+    "P7",
+    "aa183973b33baba85b747a5a56a3347861e83429670c8b07e494acca71995774"
+  ],
+  "RP2110006": [
+    "IP13b",
+    "40d1fcc3303a54f940fe075eb0a7db3ffbf53dfd344c1cf795232f6f62eca5f2"
+  ],
+  "RP2110019": [
+    "V19",
+    "a1b6ded5aa67b77d1977a20b1a895b2c1c748c122e9e1602ead07e5c2598b008"
+  ],
+  "RP2110032": [
+    "V20",
+    "d92192936523acc9b5ab1d77c3ab7d13eb333d2763d720e0fb2f55dd6901304b"
+  ],
+  "RP2110034": [
+    "C15a",
+    "7c370431b61c50a498801887765ddd38e2245729b7a3d4c6f81e790233eeb990"
+  ],
+  "RP2202014": [
+    "B20a",
+    "4ab0899348bb656b6f1a9679ac4f14c40e5f0b0c4c9d00ea33813b2ac2a62535"
+  ],
+  "RP2205028": [
+    "A34",
+    "92499489f89fa0f5e22b3ae0e1f0b6b318f22dc03c6f750a679bcd6401cad345"
+  ],
+  "RP2205029": [
+    "A33",
+    "56ef81f935986215728b4123d7c22e4adc4b2f65df4825c6ac7157274c26bed6"
+  ],
+  "RP2403008": [
+    "B1",
+    "c43d11848d040062a40b051df31153871797ad3522e5bd5ff7fa06dbdb98ba86"
+  ],
+  "RP2403022": [
+    "IZ10a",
+    "c1c99944cb52b27c004114d42347699ac73419937d7780284ef1dbe0cf9f33a5"
+  ],
+  "RP2403023": [
+    "IZ10a",
+    "1daa74b6563e133afc4b63874db173951554bcdadac6955827fee84527a378be"
+  ],
+  "RP2403024": [
+    "IZ10b",
+    "f5147a81987e7261cff2d3171f968a0c5956ce58e57b1395515667ae148e6650"
+  ],
+  "RP2403025": [
+    "IZ10b",
+    "28e16a381810bd4a99195cb3ca6e32624ec210675781d6b7f02b3e4269a01ebb"
+  ],
+  "RP2403026": [
+    "IP13f",
+    "feca44405c06067539ae2a87754c000ec8be38c4a9a10b5ff8591b5c26dd118b"
+  ],
+  "RP2403027": [
+    "IP32",
+    "c43887f3f60759e9fe760c36e02563f39bdeefd69d6449ad759a0bb867b8f255"
+  ],
+  "RP2403028": [
+    "IJ15",
+    "64d8e555ab7011e2deb54b9de37468fdca7b9a3a6e7a9d825a5fadf527ea020d"
+  ],
+  "RP2407031": [
+    "P8",
+    "256f8424fc8b5c058677cfee1935ac4b0513fb33c263e90986a70502100756ff"
+  ],
+  "RP2407035": [
+    "B3",
+    "28dd4f15eb506891f42321f4dc26a9d0692589e0be6bb149935cf84ca5fe5a96"
+  ]
+}

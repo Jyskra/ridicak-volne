@@ -693,6 +693,176 @@ class BrowserSmokeTests(unittest.TestCase):
         expect(self.page.get_by_role("heading", name="Výsledek tréninku")).to_be_visible()
         self.assertEqual(self.state()["progress"]["questions"][code]["correctCount"], 2)
 
+    def test_sign_catalogue_filter_favourite_and_official_link(self):
+        page = self.page
+        self.screen("znacky/katalog")
+        page.locator("#sg-query").fill("p 6")
+        expect(page.locator(".sg-card")).to_have_count(1)
+        page.locator(".sg-card").click()
+        self.click("sign", "save:P6")
+        expect(page.locator('[data-value="save:P6"]')).to_have_attribute("aria-pressed", "true")
+        page.reload()
+        expect(page.locator('[data-value="save:P6"]')).to_have_attribute("aria-pressed", "true")
+        self.screen("znacky/katalog")
+        self.click("sign", "saved")
+        expect(page.locator(".sg-card")).to_have_count(1)
+        self.click("sign", "clear")
+        page.locator("#sg-category").select_option("V")
+        expect(page.locator(".sg-card").first).to_contain_text("V ")
+        self.click("sign", "filtered")
+        expect(page.locator(".sg-choices")).to_be_visible()
+        self.screen("znacky/detail/P6")
+        self.click("sign", "official:P6")
+        expect(page.locator(".answers")).to_be_visible()
+        self.assertEqual(self.state()["session"]["questionIds"], ["RP1601012"])
+        self.assertEqual(self.errors, [])
+
+    def test_sign_lessons_and_quiz_modes(self):
+        page = self.page
+        page.locator("main .sg-shortcut").click()
+        self.click("sign", "continue")
+        expect(page.locator(".sg-copy")).to_contain_text("Stůj")
+        page.keyboard.press("ArrowRight")
+        expect(page.locator(".sg-copy")).to_contain_text("P 4")
+        self.click("sign", "quiz")
+        expect(page.locator(".sg-choices")).to_be_visible()
+        page.keyboard.press("1")
+        expect(page.locator(".sg-feedback")).to_be_visible()
+        page.keyboard.press("ArrowRight")
+        expect(page.locator('[data-value="answer:1:0"]')).to_be_visible()
+        for mode in ("name", "picture", "pair", "scene", "review", "mixed"):
+            self.screen("znacky/trenink")
+            self.click("sign", "run:" + mode)
+            expect(page.locator(".sg-choice")).to_have_count(2 if mode == "pair" else 3)
+            if mode in ("picture", "pair"):
+                expect(page.locator(".sg-pictures")).to_be_visible()
+            page.locator(".sg-choice").first.click()
+            expect(page.locator(".sg-feedback")).to_be_visible()
+            if mode == "pair":
+                expect(page.locator(".sg-feedback img")).to_have_count(2)
+        self.assertEqual(len(self.state()["signs"]["days"]), 1)
+        self.assertEqual(page.locator("main > .notice").count(), 0)
+        page.reload()
+        expect(page.locator(".sg-daily")).to_contain_text("7 / 10")
+        self.assertFalse(self.state()["progress"]["questions"])
+        self.assertEqual(self.errors, [])
+
+    def test_sign_full_test_placement_feedback_and_sprint(self):
+        page = self.page
+        self.screen("znacky/uroven/1")
+        self.click("sign", "check:1:0")
+        expect(page.locator(".sg-choices")).to_be_visible()
+        self.screen("znacky/detail/B29")
+        self.click("sign", "one:B29")
+        page.locator(".sg-choice").first.click()
+        expect(page.locator(".sg-feedback")).to_be_visible()
+        self.click("sign", "forward")
+        expect(page.locator(".sg-result")).to_be_visible()
+        self.screen("znacky/test")
+        self.click("sign", "exam:all")
+        size = len(json.loads((ROOT / "web/data/signs.json").read_text())["cards"])
+        expect(page.locator(".sg-lesson")).to_contain_text(f"1 / {size}")
+        self.screen("znacky/test")
+        self.click("sign", "exam:seen")
+        page.locator(".sg-choice").first.click()
+        expect(page.locator(".sg-result")).to_be_visible()
+        self.screen("znacky/trenink")
+        self.click("sign", "run:sprint")
+        page.locator(".sg-choice").first.click()
+        expect(page.locator('[data-value="answer:1:0"]')).to_be_visible()
+        page.evaluate("()=>{const t=Date.now();Date.now=()=>t+61000}")
+        expect(page.locator(".sg-result")).to_be_visible()
+        self.assertIn(self.state()["signs"]["best"], [0, 1])
+        self.assertEqual(self.errors, [])
+
+    def test_sign_complete_catalogue_on_mobile(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 844})
+        self.screen("znacky/test")
+        self.click("sign", "exam:all")
+        expect(page.locator(".sg-choice").first).to_be_visible()
+        size = len(json.loads((ROOT / "web/data/signs.json").read_text())["cards"])
+        # Exercise the actual button handlers, including the storage lock on every answer.
+        answered = page.evaluate(
+            """async size => {
+                for (let i=0; i<size; i++) {
+                    const button=document.querySelector(".sg-choice");
+                    if (!button || document.documentElement.scrollWidth>innerWidth) {
+                        throw Error("Missing or overflowing choices at " + i);
+                    }
+                    button.click();
+                    const start=performance.now();
+                    while(button.isConnected){
+                        if(performance.now()-start>5000) throw Error("Stuck at " + i);
+                        await new Promise(resolve=>setTimeout(resolve,5));
+                    }
+                }
+                return document.querySelector(".sg-result strong").textContent;
+            }""",
+            size,
+        )
+        self.assertTrue(answered.endswith(f"/ {size}"))
+        self.assertEqual(len(self.state()["signs"]["cards"]), size)
+        self.assertFalse(self.state()["progress"]["questions"])
+        self.assert_fits(page)
+        self.click("sign", "retry")
+        expect(page.locator(".sg-choices")).to_be_visible()
+        page.reload()
+        expect(page.locator(".sg-daily")).to_contain_text(f"{size} / 10")
+        self.assertEqual(self.errors, [])
+
+    def test_sign_offline_catalogue_and_images(self):
+        self.ready()
+        self.disconnect()
+        self.screen("znacky/katalog")
+        self.page.reload()
+        expect(self.page.locator(".sg-grid")).to_be_visible()
+        count = self.page.evaluate("""async()=>{
+          const base=new URL("../data/",document.querySelector("script[type=module]").src);
+          const data=await (await fetch(new URL("signs.json",base))).json();
+          const images=data.cards.flatMap(c=>c.art);
+          for(let offset=0;offset<images.length;offset+=25){
+            await Promise.all(images.slice(offset,offset+25).map(async a=>{
+              const img=new Image();img.src=new URL(a.path,base);
+              await img.decode();
+              if(!img.naturalWidth)throw Error(a.path);
+            }));
+          }
+          return images.length;
+        }""")
+        self.assertEqual(count, len(list((ROOT / "web/data/signs").glob("*.webp"))))
+        self.click("sign", "filtered")
+        self.page.locator(".sg-choice").first.click()
+        expect(self.page.locator(".sg-feedback")).to_be_visible()
+        self.assertEqual(self.errors, [])
+
+    def test_sign_layouts_and_accessibility_controls(self):
+        page = self.page
+        for width, theme in [(320, "light"), (390, "dark"), (768, "light"), (1024, "dark"), (1440, "light")]:
+            page.set_viewport_size({"width": width, "height": 850})
+            page.emulate_media(color_scheme=theme, reduced_motion="reduce")
+            for route, selector in [
+                ("znacky", ".sg-board"),
+                ("znacky/katalog", ".sg-grid"),
+                ("znacky/detail/B3", ".sg-study"),
+                ("znacky/trenink", ".sg-modes"),
+            ]:
+                self.screen(route)
+                expect(page.locator(selector)).to_be_visible()
+                expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                self.assert_fits(page)
+            self.click("sign", "run:picture")
+            expect(page.locator(".sg-pictures")).to_be_visible()
+            self.assert_fits(page)
+        self.screen("znacky")
+        page.locator("#sign-explanations").uncheck()
+        self.click("sign", "run:name")
+        expect(page.locator(".sg-choice")).to_have_count(3)
+        page.keyboard.press("1")
+        expect(page.locator(".sg-feedback")).to_be_visible()
+        expect(page.locator(".sg-feedback")).not_to_contain_text("Podle čeho")
+        self.assertEqual(self.errors, [])
+
     def assert_fits(self, page):
         self.assertTrue(
             page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
