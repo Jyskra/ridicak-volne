@@ -1,5 +1,6 @@
 import { emptyProgress, supportsSessionVersion, validateProgress, validateSession } from "./model.mjs";
 import { assertExam, MAX, PASS, SIZE } from "./exam.mjs";
+import { emptySigns, restoreSigns } from "./sign-study.mjs";
 import { intervals } from "./study.mjs";
 
 export const STORAGE_KEY = "ridicak-volne-preview-v1";
@@ -7,6 +8,7 @@ export const BACKUP = "ridicak-volne/2";
 export function emptyState() {
   return {
     progress: emptyProgress(),
+    signs: emptySigns(),
     session: null,
     index: 0,
     marked: [],
@@ -69,7 +71,16 @@ export function restore(raw, dataset) {
       saved.every(code) &&
       typeof showExplanations === "boolean",
   );
-  const state = { ...emptyState(), progress, daily, weekly, theme, saved: [...new Set(saved)], showExplanations };
+  const state = {
+    ...emptyState(),
+    progress,
+    daily,
+    weekly,
+    theme,
+    saved: [...new Set(saved)],
+    showExplanations,
+  };
+  state.signs = restoreSigns(raw.signs);
   if (raw.session && supportsSessionVersion(dataset, raw.session.datasetVersion)) {
     const session = validateSession(raw.session, dataset);
     assertExam(session, dataset.byId);
@@ -88,8 +99,8 @@ export function restore(raw, dataset) {
 
 // Backups intentionally cannot inject a timer, or resurrect an active exam.
 export function backup(state) {
-  const { progress, daily, weekly, theme, saved, showExplanations } = state;
-  return JSON.stringify({ format: BACKUP, progress, daily, weekly, theme, saved, showExplanations });
+  const { progress, signs, daily, weekly, theme, saved, showExplanations } = state;
+  return JSON.stringify({ format: BACKUP, progress, signs, daily, weekly, theme, saved, showExplanations });
 }
 export function importBackup(text, dataset) {
   const payload = JSON.parse(text);

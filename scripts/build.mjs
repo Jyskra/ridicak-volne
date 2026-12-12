@@ -10,12 +10,19 @@ const output = join(root, "dist");
 const paths = [
   "index.html",
   "assets/app.css",
+  "assets/signs.css",
+  "assets/signs.mjs",
+  "assets/sign-study.mjs",
+  "assets/sign-quiz.mjs",
+  "assets/sign-scenes.mjs",
+  "data/signs.json",
   "assets/atkinson-hyperlegible-next.ttf",
   "assets/atkinson-OFL.txt",
   "assets/app.mjs",
   "assets/availability.mjs",
   "assets/icons.mjs",
   "assets/drive.svg",
+  "assets/sign-road.svg",
   "icons/logo.svg",
   "assets/exam.mjs",
   "assets/storage.mjs",
@@ -75,6 +82,17 @@ for (const [path, expectedHash] of images) {
   }
   paths.push(path);
   files.push(file);
+}
+const signs = JSON.parse(files[paths.indexOf("data/signs.json")]);
+for (const sign of signs.cards) {
+  for (const art of sign.art) {
+    if (!/^signs\/[A-Z]+\d+[a-z]?(?:-\d+)?\.webp$/.test(art.path)) throw new Error("Invalid sign asset");
+    const path = "data/" + art.path;
+    const file = await readFile(join(input, path));
+    if (createHash("sha256").update(file).digest("hex") !== art.sha256) throw new Error(path);
+    paths.push(path);
+    files.push(file);
+  }
 }
 const template = await readFile(join(input, "sw.template.js"), "utf8");
 const hash = createHash("sha256");

@@ -1,0 +1,369 @@
+P6|Červený osmiúhelník s nápisem STOP.|I když je křižovatka prázdná, úplně zastav tam, odkud máš rozhled. Pak dej přednost.|stopka,stop
+P4|Trojúhelník stojí na špičce.|Na vedlejší dej přednost. Pokud máš rozhled a hlavní je volná, samotná značka zastavení nevyžaduje.|dej přednost,trojúhelník
+P2|Žlutý čtverec postavený na roh.|Na nejbližší křižovatce jedeš po hlavní. Zkontroluj, kudy vede, může zatáčet.|hlavní,diamant
+P3|Přes žlutý střed vedou černé pruhy.|Končí hlavní silnice. Před další křižovatkou znovu zjisti, kdo má přednost.
+P1|Silná čára představuje hlavní, tenká připojení vedlejší.|Mimo obec počítej s připojením dalších aut. Sleduj stranu, ze které mohou přijet.
+P5|Pod obráceným trojúhelníkem je tramvaj.|Než zkřížíš její dráhu, dej tramvaji přednost.
+P7|Červený kruh, tvoje šipka je červená.|Pokud se na úzkém mostě bezpečně nevyhnete, nech protijedoucí vozidlo projet první.
+P8|Modrý čtverec, tvoje šipka je bílá.|V úzkém místě máš přednost. Pokud už někdo vjel proti tobě, vyhni se střetu a počkej.
+B1|Bílý střed bez symbolů v červeném kruhu.|Do ulice se nesmí vjet z žádné strany, ani na kole. Podívej se, zda tabulka nepovoluje výjimku.|zákaz vjezdu
+B2|Bílá vodorovná příčka v červeném poli.|Tudy bys vjel do protisměru jednosměrky. Najdi jiný vjezd.|zákaz vjezdu,protisměr,cukr
+B3|Uvnitř je jen osobní auto.|Zákaz se týká i dalších motorových vozidel. Výjimku mají motocykly bez postranního vozíku.
+B4|Černé nákladní auto v červeném kruhu.|U nákladního auta zkontroluj i hmotnostní údaj. Obytných automobilů se tento zákaz netýká.
+B5|Dlouhá silueta autobusu s okny.|Řídíš-li autobus, zvol jiný vjezd.
+B6|Velké zadní kolo traktoru.|S traktorem tudy nevjížděj.
+B7|Motocykl s jezdcem.|Na motorce musíš hledat jiný vjezd.
+B8|Jízdní kolo v červeném kruhu.|Na kole sem nevjížděj. Kolo můžeš vést, pokud je tu dovolená chůze.
+B9|Kůň táhne vůz.|S potahovým vozidlem zvol jinou cestu.
+B10|Postava tlačí vozík.|Před vjezdem porovnej okamžitou šířku ručního vozíku s hranicí 600 mm.
+B11|Auto i motorka v jednom kruhu.|Motorová vozidla sem nesmějí. Na běžném jízdním kole ti tato značka sama vjezd nezakazuje.
+B12|Několik výsečí s různými vozidly.|Projdi všechny symboly. Zákaz se týká každého z vyznačených druhů.
+B13|Hodnota v tunách bez obrázku nápravy.|Na mostě rozhoduje okamžitá hmotnost včetně nákladu. U soupravy bez další tabulky posuzuj každé vozidlo zvlášť.|tonáž,nosnost
+B14|Pod údajem v tunách je náprava.|Ověř zatížení každé nápravy. I při nízké celkové hmotnosti může jedna překročit mez.
+B15|Protilehlé klíny míří ze stran.|Před zúžením započítej do šířky i zrcátka a náklad.
+B16|Klíny míří shora a zdola.|Před podjezdem přičti k výšce auta i kola na střeše.
+B17|Pod vozidlem jsou vodorovné šipky a metry.|Před vjezdem zkontroluj délku celého vozidla nebo soupravy včetně nákladu.
+B18|Oranžová plocha na zádi vozidla.|Při přepravě nebezpečného nákladu ověř, zda pro tebe platí zákaz vjezdu.
+B19|Cisterna nad vlnami.|V chráněném úseku zkontroluj, zda náklad nemůže ohrozit životní prostředí.
+B20a|Číslo v červeném kruhu je horní mez.|Zpomal už před značkou. Číslo udává maximum v km/h, za špatné viditelnosti můžeš potřebovat jet pomaleji.|rychlost,osmdesátka,třicítka,padesátka
+B20b|Šedou číslici protínají šikmé pruhy.|Končí tento místní limit. Znovu zohledni obecná pravidla a případnou zónu.
+B21a|Červené a černé auto vedle sebe.|Nepředjížděj motorové vozidlo vlevo. Výjimkou je motocykl bez postranního vozíku.
+B21b|Dvojice aut je šedá a přeškrtnutá.|I po skončení tohoto zákazu se před předjetím přesvědč, že máš rozhled a manévr je dovolený.
+B22a|Červené je nákladní auto vlevo.|Pokud řídíš nákladní vozidlo, zkontroluj jeho kategorii a největší povolenou hmotnost.
+B22b|Šedé nákladní auto s pruhy.|Končí vyznačené omezení předjíždění pro nákladní auta.
+B23a|Přeškrtnutá houkačka.|V označeném úseku nepoužívej klakson k běžnému upozornění.|troubení
+B23b|Šedá houkačka s černými pruhy.|Po konci zákazu se řiď obecnými pravidly pro výstražná znamení.
+B24a|Přeškrtnutá šipka zahýbá doprava.|Na nejbližší křižovatce nebo vyústění neodbočuj vpravo.
+B24b|Přeškrtnutá šipka zahýbá doleva.|Na nejbližší křižovatce nebo vyústění neodbočuj vlevo.
+B25|Přeškrtnutá šipka se vrací zpět.|Neotáčej se do opačného směru. Pro změnu trasy najdi bezpečné a povolené místo.
+B26|Prázdný bílý kruh s černými pruhy.|Končí zákazy stanovené pro jedoucí vozidla. Značka ti sama nepovoluje zaparkovat.
+B27|Kruhová značka s příčkou a textem STOP.|V prostoru značky zastav, třeba kvůli kontrole. Nápis může určit její účel.
+B28|Dvě červené čáry tvoří kříž.|Ani na okamžité vysazení tu dobrovolně nezastavuj. Zastavení v koloně je vynucené provozem.|zákaz zastavení,kříž
+B29|Jedna červená úhlopříčka přes modrý kruh.|Smíš zastavit jen na nezbytnou dobu k okamžitému nástupu, výstupu, naložení či vyložení, pokud tomu nic dalšího nebrání. Čekání už je stání.|zákaz parkování
+B30|Postava chodce v červeném kruhu.|Pěšky tudy nepokračuj. Hledej dovolenou trasu.
+B30a|Postava na osobním přepravníku.|Na osobním přepravníku sem nevjížděj.
+B31|Jezdec na koni v červeném kruhu.|Na koni zvol jinou trasu.
+B32|Zákaz je napsaný nebo vyjádřený symbolem uvnitř kruhu.|Přečti přesné znění. Při zákazu průjezdu nepoužívej ulici jen jako zkratku.
+B33|Samostatný přívěs v červeném kruhu.|Při tažení přívěsu zkontroluj, jestli do úseku vůbec smíš.
+B34|Mezi vozidly je vzdálenost v metrech.|Za vozidlem před sebou nech alespoň uvedenou mezeru. Podmínky mohou vyžadovat větší.
+A1a|Oblouk se stáčí doprava.|Zpomal před zatáčkou a počítej s omezeným výhledem za pravý okraj.
+A1b|Oblouk se stáčí doleva.|Ještě na rovném úseku sniž rychlost pro levý oblouk.
+A2a|Zvlněná čára začíná dole obloukem doprava.|Po pravé zatáčce ještě nezrychluj, další oblouk už může být blízko.
+A2b|Odspodu míří první oblouk vlevo.|Po první levé počítej hned s další změnou směru.
+A3|Černý kříž se stejně silnými rameny.|Na běžné neřízené křižovatce bez úpravy přednosti zkontroluj hlavně příjezd zprava.
+A4|Šipky v trojúhelníku varují před kruhovým objezdem.|Při příjezdu zpomal a u vjezdu hledej úpravu přednosti.|kruháč
+A5a|Svah klesá zleva doprava.|Před klesáním zvol rychlost, kterou bezpečně udržíš i ve svahu.
+A5b|Svah stoupá zleva doprava.|V kopci počítej s pomalejšími vozidly a omezeným výhledem přes vrchol.
+A6a|Obě černé hrany se přibližují.|Před úzkým místem zkontroluj prostor z obou stran a protijedoucí auta.
+A6b|Jedna čára zůstává rovná.|Na vyznačené straně ubývá místa. Než změníš jízdní stopu, zkontroluj okolí.
+A7a|Dva hrboly vedle sebe.|Zpomal, abys zvládl výtluky i nerovné místo v zatáčce.
+A7b|Jeden oblý hrbol s rovnými okraji.|Před umělým prahem zpomal, ať tě nadzvednutí auta nepřekvapí.|retardér
+A8|Za autem jsou vlnité stopy.|Přidej odstup a vyhni se prudkému řízení i brzdění.
+A9|Šipky míří proti sobě.|Za jednosměrným úsekem můžeš znovu potkat provoz proti sobě.
+A10|Tři světla nad sebou.|Sleduj semafor a počítej s frontou před ním.|semafor
+A11|Chodec na zebře v červeném trojúhelníku.|Přechod teprve přijde a nemusí být dobře vidět. Zpomal a sleduj oba okraje silnice.|zebra
+A12a|Samotný chodec bez zebry.|Nech prostor lidem, kteří mohou jít i po vozovce.
+A12b|Dvě běžící děti.|U školy počítej s dítětem, které vyběhne mezi auty.
+A12c|Stojící postava na osobním přepravníku.|Počítej s pohybem osob na přepravnících a nech jim prostor.
+A13|Silueta krávy.|U pastvin počítej s domácími zvířaty na silnici.
+A14|Skákající jelen.|U lesa sleduj krajnice. Po prvním zvířeti mohou přijít další.|srnky
+A15|Postava s lopatou.|V opravovaném úseku sleduj pracovníky i přechodné značení.|silničáři
+A16|Pruhovaný větrný rukáv.|Na mostě počítej s náhlým poryvem z boku.
+A17|Kamínky za autem.|Zvětši mezeru za autem, od jeho kol může odlétat štěrk.
+A18|Kameny padají ze svahu.|Za zatáčkou může ležet kámen. Nech si prostor k zastavení.
+A19|Kolo v červeném trojúhelníku.|Sleduj místa, kde cyklista může křížit tvoji dráhu.
+A20|Silueta letadla.|U letiště tě může překvapit hluk nízko letícího letadla.
+A21|Portál tunelu v trojúhelníku.|Připrav se na změnu světla při vjezdu do tunelu.
+A22|Velký vykřičník.|Přečti i tabulku pod značkou. Může upřesnit, jaké nebezpečí tě čeká.
+A23|Řada aut za sebou.|Za horizontem může kolona stát. Zvětši odstup a kontroluj i zrcátka.
+A24|Sněhová vločka.|Na mostě může namrzat dřív než na zbytku silnice. Zpomal plynule.
+A25|Čelo tramvaje v trojúhelníku.|Sleduj koleje, tramvaj může křížit tvůj směr jízdy.
+A26|Auto mizí ve vodorovných pruzích.|V mlze nebo kouři přizpůsob rychlost tomu, kam vidíš.
+A27|Převrácené auto.|Zpomal, za překážkou se mohou pohybovat lidé.
+A28|Auto sjíždí z okraje.|Nezajížděj bez potřeby na nezpevněnou nebo poškozenou krajnici.
+A29|Symbol plotu připomíná závory.|Sleduj výstrahu u kolejí. Ani zvednuté závory samy nezaručí volný přejezd.
+A30|V trojúhelníku je lokomotiva.|Neočekávej závoru, která by tě zastavila. Zkontroluj signalizaci i trať v obou směrech.
+A31a|Tři červené pruhy.|K přejezdu zbývá podle desky 240 metrů. Začni sledovat trať a značení.
+A31b|Dva červené pruhy.|Deska označuje 160 metrů k přejezdu. Připrav se na možné zastavení.
+A31c|Jediný červený pruh.|Přejezd je podle desky už za 80 metrů. Sleduj signalizaci.
+A32a|Jednoduchý červenobílý kříž.|Křížíš jednu kolej. Jestli máš povinnost zastavit, zastav před křížem.
+A32b|Kříž má dole ještě dvě ramena.|Po prvním vlaku může po další koleji jet druhý. Při povinném zastavení zůstaň před křížem.
+A33|Zvednutá část mostu.|Před pohyblivým mostem buď připraven zastavit.
+A34|Auto míří k vlnám.|Silnice vede k vodě. Zpomal a ověř, kudy cesta pokračuje.
+C1|Tři bílé šipky na modrém kruhu.|Jeď ve směru šipek. Je-li u vjezdu i STOP nebo Dej přednost, dej přednost vozidlům na objezdu.|kruháč,kruhový objezd
+C2a|Svislá šipka v kruhu.|Pokračuj rovně. Na křižovatce si nevybíráš odbočení.
+C2b|Šipka v kruhu se stáčí doprava.|Zařaď se pro odbočení vpravo a odboč tímto směrem.
+C2c|Šipka v kruhu se stáčí doleva.|Připrav se odbočit vlevo a zkontroluj protisměr.
+C2d|Dvě větve vedou rovně a vpravo.|Vyber si přímý směr nebo pravou odbočku.
+C2e|Dvě větve vedou rovně a vlevo.|Pokračuj přímo nebo odboč vlevo.
+C2f|Šipky se rozdvojují do stran.|Odboč vpravo nebo vlevo. Rovně pokračovat nemůžeš.
+C3a|Vodorovná šipka v kruhu míří doprava.|Zahni doprava už těsně před značkou.
+C3b|Vodorovná šipka v kruhu míří doleva.|Zahni doleva těsně před značkou.
+C4a|Šipka míří šikmo dolů doprava.|Ostrůvek nebo překážku objeď zprava.
+C4b|Šipka míří šikmo dolů doleva.|Překážku objeď zleva a sleduj protijedoucí auta.
+C4c|Dvě šipky míří šikmo dolů.|Ostrůvek můžeš objet zprava i zleva. Vyber bezpečnou stranu.
+C5a|Pneumatika omotaná řetězem.|U běžného auta před pokračováním nasaď řetězy alespoň na dvě hnací kola.
+C5b|Přeškrtnutá pneumatika s řetězy.|Končí příkaz použít řetězy. Při dalším rozhodování zohledni povrch silnice.
+C6a|Číslo v modrém kruhu je dolní mez.|Jeď alespoň uvedenou rychlostí, pokud to podmínky umožňují. V koloně ji nevynucuj.
+C6b|Přeškrtnuté číslo na modrém kruhu.|Předchozí přikázané minimum tady končí.
+C7a|Postavy chodců v modrém kruhu.|Při odbočování přes stezku počítej s chodci.
+C7b|Přeškrtnuté postavy chodců.|Stezka končí, sleduj, kudy budou lidé pokračovat.
+C8a|Samotné kolo v modrém kruhu.|Před křížením stezky se rozhlédni po cyklistech.|cyklostezka
+C8b|Přeškrtnuté jízdní kolo na modré.|Na konci stezky počítej s návratem cyklistů na vozovku.
+C9a|Chodci a kolo nad sebou.|Na společné stezce chybí oddělené části, počítej s oběma skupinami v celé šířce.
+C9b|Přeškrtnuté symboly nad sebou.|Zde končí společná stezka. Sleduj chodce i cyklisty.
+C10a|Kolo a chodce dělí svislá čára.|Symboly ukazují, na které straně se pohybují chodci a na které cyklisté.
+C10b|Přeškrtnuté symboly vedle sebe.|Dělená stezka končí, zkontroluj místa napojení obou částí.
+C11a|Jezdec na koni na modré.|Při křížení stezky dej koním prostor a nevyplaš je.
+C11b|Přeškrtnutý jezdec na koni.|V místě ukončení stezky mohou jezdci pokračovat jinudy.
+C12a|Druh vozidla v modrém kruhu.|Patříš-li k vyznačenému druhu vozidel, použij označený pruh.
+C12b|Symbol vozidla v kruhu je přeškrtnutý.|Končí povinnost použít určený pruh. Při přejíždění zkontroluj okolí.
+C13a|Světlomet s paprsky.|Rozsviť světla určená pro jízdu za snížené viditelnosti.
+C13b|Přeškrtnutý světlomet.|Končí konkrétní příkaz, obecná povinnost svítit trvá.
+C14a|Slovní pokyn na modrém kruhu.|Řiď se přesným nápisem pro daného účastníka provozu.
+C14b|Červená čára přes slovní pokyn.|Povinnost popsaná na předchozí značce končí.
+C15a|Auto nad vločkou.|U osobního auta splň podmínky zimního provozu i mimo obvyklé období. Zkontroluj čas na tabulce.|zimní pneumatiky
+C15b|Auto a vločka jsou přeškrtnuté.|Zhodnoť podmínky zimního provozu podle obecných pravidel.
+IZ1a|Bílý most přes dvě vozovky na zelené.|Vjíždíš na dálnici. Před nájezdem ověř případné zpoplatnění.
+IZ1b|Přeškrtnutý most na zelené.|Opouštíš dálnici. Ověř nové rychlostní omezení.
+IZ2a|Čelo auta na modrém čtverci.|Začíná režim silnice pro motorová vozidla. Ověř si rychlost a případné zpoplatnění.
+IZ2b|Čelo auta s červenou úhlopříčkou.|Končí režim silnice pro motorová vozidla. Sleduj, jaká komunikace navazuje.
+IZ3a|Portál tunelu v modrém poli.|Od vjezdu platí pravidla pro tunel. Zkontroluj osvětlení a odstup.
+IZ3b|Přeškrtnutý portál tunelu.|U výjezdu čekej změnu jasu a možné poryvy větru.
+IZ4a|Černý název na bílé obdélníkové tabuli.|Od tabule platí pravidla pro obec. Rychlost uprav už před ní.|začátek obce,město
+IZ4b|Název obce je přeškrtnutý.|Končí pravidla pro obec. Než zrychlíš, zkontroluj další omezení.
+IZ4c|Místní název v menšinovém jazyce.|Čti ji spolu s označením obce. Jde o další jazykovou podobu názvu.
+IZ4d|Přeškrtnutý název v menšinovém jazyce.|Při výjezdu ji čti s ostatním označením konce obce.
+IZ5a|Dům, auto, chodec a hrající si dítě.|V obytné zóně počítej s dětmi i na vozovce. Jeď nejvýše 20 km/h.
+IZ5b|Červený pruh přes dům a postavy.|Při výjezdu z obytné zóny na jinou komunikaci dej přednost.
+IZ6a|Symbol chodců a údaje ve spodní části.|Než vjedeš, ověř, zda je tvoje vozidlo uvedené a zda vyhovuje čas.
+IZ6b|Pruhy protínají symbol pěší zóny.|Před napojením na další komunikaci při výjezdu z pěší zóny dej přednost.
+IZ7a|Kruh s nápisem EMISE.|Před vjezdem porovnej emisní požadavky zóny se svým vozidlem.
+IZ7b|Přeškrtnutý kruh s nápisem EMISE.|Opouštíš oblast vymezenou pro nízké emise.
+IZ8a|Nad symbolem je nápis ZÓNA.|Pamatuj si vyznačené omezení i po odbočení uvnitř oblasti.
+IZ8b|Pruhy přes šedý symbol pod nápisem ZÓNA.|Při výjezdu zkontroluj, která další pravidla platí mimo zónu.
+IZ9a|Nápis CYKLISTICKÁ ZÓNA a kolo.|Ověř, zda sem smíš vjet. Počítej s cyklisty i uprostřed vozovky.
+IZ9b|Symbol kola a nápis jsou přeškrtnuté.|Za koncem zóny sleduj, kam se cyklisté zařazují.
+IZ10a|Auto, cyklista, chodec a dvacítka společně.|Ve sdílené zóně zpomal nejvýše na 20 km/h a počítej s pohybem lidí v celé šířce.
+IZ10b|Červená úhlopříčka přes více účastníků a dvacítku.|Končí režim sdílené zóny. Ověř úpravu přednosti a rychlosti dál.
+V1a|Jedna nepřerušená bílá čára.|Drž se ve svém pruhu. Přejetí je výjimka, třeba když je nutné k objetí překážky nebo předjetí cyklisty.|plná čára
+V1b|Dvě plné bílé čáry vedle sebe.|Jeď vpravo od nich. Přejetí připadá v úvahu pouze tehdy, je-li nutné k objíždění.|dvojitá plná
+V2a|Mezery jsou dvakrát delší než úsečky.|Před přejetím čáry si ověř, že můžeš manévr bezpečně a dovoleně dokončit.|přerušovaná
+V2b|Mezery jsou stejně dlouhé nebo kratší než úsečky.|Zpozorni, může následovat plná čára nebo nebezpečné místo.
+V2c|Dvě řady přerušovaných úseček.|Ověř, pro který směr je pruh právě otevřený.
+V3|Vedle plné vede přerušovaná čára.|Mezi protisměry platí pravá z čar. Mezi pruhy téhož směru platí ta bližší.
+V4|Čára kopíruje okraj vozovky.|Za tmy ti pomůže držet směr a odhadnout kraj vozovky.
+V5|Souvislá čára napříč pruhem bez symbolu.|Ukazuje hranici křižovatky. Povinnost zastavit posuzuj i podle světel a značek.
+V6a|Před příčnou čárou je obrácený trojúhelník.|Na hranici křižovatky zkontroluj přednost a připrav se případně zastavit.
+V6b|Před příčnou čárou je nápis STOP.|Čára ukazuje místo zastavení na příkaz svislé STOP. Zajisti si i náležitý rozhled.|stopčára
+V7a|Široké rovnoběžné bílé pruhy přes silnici.|Sleduj oba chodníky, ať stihneš před přechodem zastavit.|zebra
+V7b|Dvě řady krátkých obdélníků bez zebry.|Neohroz chodce, kteří tu přecházejí. Je to místo pro přecházení.
+V8a|Dvě řady bílých čtverců přes vozovku.|Počítej s cyklisty křižujícími silnici.
+V8b|Řada čtverců hned vedle zebry.|Vedle chodců mohou souběžně přejíždět cyklisté.
+V8c|Čtverce lemují pruhy přechodu z obou stran.|Sleduj celou společnou plochu, mohou na ní být chodci i cyklisté.
+V9a|Velké šipky uvnitř pruhů.|Před křižovatkou zvol pruh podle toho, kam odbočuješ.
+V9b|Ohnuté šipky v ose přerušované čáry.|Vrať se včas do správného pruhu, přerušovaná čára přejde v plnou.
+V9c|Šikmé šipky v končícím pruhu.|Včas se zařaď do průběžného pruhu.
+V10a|Krátké příčky podél kraje.|Zaparkuj podélně a nepřesáhni do vozovky.
+V10b|Čáry svírají s okrajem pravý úhel.|Zaparkuj kolmo mezi čáry a zkontroluj přesah nákladu.
+V10c|Stání oddělují šikmé čáry.|Natoč auto podle úhlu vyznačených stání.
+V10d|Podél okraje vede přerušovaná hranice parkování.|Vejdi se do parkovacího pruhu i s nákladem.
+V10e|Kříž ve vyznačeném stání.|Před parkováním ověř, komu je místo vyhrazeno.
+V10f|Symbol vozíku přímo na vozovce.|Bez příslušného parkovacího průkazu tu ani nezastavuj.|invalidé,vozíčkáři
+V10g|Stání je vyznačené modrou čárou.|Zjisti podmínky stání na svislé značce.|modrá zóna
+V11a|Vyznačený prostor na vozovce s nápisem BUS.|Nech prostor pro příjezd autobusu nebo trolejbusu. Sleduj také nápis TAXI.
+V11b|Na ploše zastávky čteš TRAM.|Při příjezdu tramvaje počítej s vystupujícími lidmi.
+V12a|Žlutá klikatá čára při kraji.|Na vyznačené ploše nestůj ani při čekání na spolujezdce.
+V12b|Žlutá mřížka na vozovce.|Při koloně vjeď až tehdy, když za mřížkou zbývá místo pro celé auto.|žlutá šrafura
+V12c|Souvislá žlutá u okraje nebo na obrubníku.|Nezastavuj tu ani kvůli vysazení cestujícího.|žlutá čára
+V12d|Přerušovaná žlutá u okraje.|Nestůj tu. Samotná čára nebrání nezbytnému okamžitému vystoupení.|žlutá čára
+V12e|Bílá klikatá čára.|Zvyš pozornost, blížíš se k místu vyžadujícímu opatrnost.
+V13|Plocha vyplněná rovnoběžnými šikmými čarami.|Drž auto i náklad mimo šrafování. Výjimky pro nezbytné manévry najdeš ve znění vyhlášky.|šrafování
+V14|Symbol kola v pruhu, případně s šipkou.|Než přes pruh odbočíš, zkontroluj cyklisty i v mrtvém úhlu.|cyklopruh
+V15|Písmena nebo doplňující symbol na asfaltu.|Přečti údaj v kontextu pruhu, třeba označení BUS.
+V16|Opakované bílé šipky bez dříku.|Při nejvyšší dovolené rychlosti za běžných podmínek nech mezi auty alespoň dvě šipky.
+V17|Řada bílých trojúhelníků.|Zpomal před nájezdem na vyvýšený práh.
+V18|Série příčných čar s měnícími se rozestupy.|Zkontroluj rychlost a plynule zpomal.
+V19|Kolo v poli před čárou pro auta.|Při čekání na zelenou nech přední prostor cyklistům.
+V20|Postava na kole nad lomenými šipkami.|Počítej se zvýšeným pohybem cyklistů ve svém pruhu.|cyklopiktokoridor,piktokoridor
+E1|Číslice se znakem násobení.|Sleduj, kolikrát se situace vyznačená nad tabulkou opakuje.
+E2a|Stejně široké větve křižovatky.|Zjisti skutečný tvar křižovatky. Přednost posuď podle dalšího značení.
+E2b|Silná čára se v ukázce stáčí.|Sleduj silnou čáru hlavní silnice, i když sama tvoje cesta pokračuje přímo.
+E2c|Oddělené směry hlavní silnice mají vlastní šipky.|Při křížení si ověř oba směry hlavní a připojení vedlejších.
+E2d|Dvě křižovatky za sebou na jednom schématu.|Předem si všimni, jak hlavní pokračuje za prvním připojením.
+E3a|Vzdálenost bez šipek po stranách.|Odpočítej uvedenou vzdálenost. Teprve tam začíná platnost značky nad tabulkou.
+E3b|Před počtem metrů je STOP.|Pod značkou Dej přednost tě připravuje na povinné zastavení o kus dál.
+E4|Číslo je mezi šipkami nahoru.|Počítej s uvedenou délkou platnosti od začátku úseku.
+E5|Tuny na bílé obdélníkové tabulce.|Porovnej největší povolenou hmotnost s údajem. U soupravy se hodnoty sčítají.
+E6|Mrak a kapky deště.|Značka nad tabulkou platí za mokra. Rozhoduje stav vozovky, i když už neprší.|déšť,mokro
+E7a|Šipka vzhůru na široké tabulce.|Místo označené horní značkou hledej přímo.
+E7b|Šipka do strany na široké tabulce.|Všímej si, na kterou odbočku značení odkazuje.
+E8a|Šipka nahoru na úzké svislé tabulce.|Tady sledovaný úsek začíná.
+E8b|Svislá šipka má hrot na obou koncích.|Jsi uvnitř úseku. Omezení platí před tabulkou i za ní.
+E8c|Šipka dolů na úzké svislé tabulce.|Zde označený úsek končí.
+E8d|Vodorovná šipka s délkou na jednu stranu.|Podle směru a metrů zjisti, kam až omezení sahá.
+E8e|Dvě vodorovné šipky s metry.|Zkontroluj délku platnosti na každou stranu zvlášť.
+E9|Silueta vozidla na bílé tabulce.|Podívej se, pro který druh vozidla platí horní značka.
+E10|Šikmo zakreslené koleje.|U ostrého úhlu přejezdu zkontroluj i hůře viditelný směr.
+E11a|Přeškrtnutý symbol časového poplatku.|Na vyznačený úsek se časový poplatek nevztahuje.|bez známky
+E11b|Symbol časového poplatku bez škrtnutí.|Před vjezdem ověř časový poplatek pro své vozidlo.|dálniční známka
+E11c|Přeškrtnuté žluté M.|V daném úseku se neplatí mýtné.
+E11d|Samotné žluté M.|Pro vozidlo podléhající mýtu zkontroluj podmínky platby.
+E11e|Oba symboly jsou přeškrtnuté.|Úsek je osvobozený od časového poplatku i mýta.
+E11f|Oba symboly bez škrtnutí.|Podle druhu vozidla ověř příslušný způsob platby.
+E12a|Kolo u menší šipky mířící proti tobě.|V jednosměrce čekej cyklisty z protisměru.
+E12b|Kolo u malé šipky pro vjezd.|Pod zákazem vjezdu tato tabulka pouští v protisměru cyklisty. Autem sem nevjížděj.
+E12c|Kolo pod rozvětvenou šipkou.|Zkontroluj směry, kterými smějí projet cyklisté.
+E13|Text nebo symbol pod značkou, třeba MIMO ZÁSOBOVÁNÍ.|Přečti, na koho se omezení vztahuje. Samotná zkratka přes ulici z tebe dopravní obsluhu neudělá.|dopravní obsluha,mimo zásobování
+E14|Slovo TRANZIT.|U nákladního vozidla ověř, zda jde jen o průjezd nebo nezbytný příjezd k cíli.
+E15|Písmeno označující kategorii tunelu.|Při přepravě nebezpečných věcí ověř omezení pro danou kategorii.
+E16|Stojan a počet kilometrů.|Před minutím čerpací stanice porovnej údaj s dojezdem.
+E17|Vozidlo pod stromem ve spojení s výstrahou A 22.|Zkontroluj, zda se vejdeš i s nákladem do zúženého profilu.
+IP1|Bílá šipka tvoří ovál.|Při objíždění města sleduj název nebo číslo okruhu.
+IP2|Jeden hrbol v bílém trojúhelníku na modré.|Práh je přímo zde, přijížděj už pomalu.|retardér
+IP3|Chodec na schodech.|Pro pěší tu vede cesta pod silnicí nebo nad ní.
+IP4a|Dlouhá vodorovná šipka na modré tabuli.|Do jednosměrky odboč jen ve vyznačeném směru.|jednosměrka
+IP4b|Šipka směřuje vzhůru na modrém čtverci.|Vjíždíš do jednosměrky. Při další odbočce ověř povolený směr.|jednosměrka
+IP4c|Vedle hlavní šipky je kolo se šipkou proti tobě.|I v jednosměrce nech místo cyklistům přijíždějícím zepředu.|cykloobousměrka
+IP5|Bílé číslo na modrém čtverci.|Je to doporučení. V mlze nebo na náledí může být bezpečná rychlost nižší.
+IP6|Chodec na zebře na modrém čtverci.|Tady je přechod. Sleduj chodce u kraje i za překážkami ve výhledu.|zebra
+IP7|Cyklista v trojúhelníku na modrém čtverci.|Před přejezdem sleduj cyklisty z obou stran.
+IP9|Bílý záliv vedle přerušované čáry.|Použij místo v nouzi, k běžné přestávce si najdi parkoviště.
+IP10a|Červená příčka uzavírá bílou cestu.|Při hledání průjezdu si vyber jinou ulici.|slepá ulice
+IP10b|Červená příčka uzavírá boční větev.|Před odbočením zvaž, zda ti slepá ulice vyhovuje.
+IP11a|Samotné velké P.|Před odstavením auta zkontroluj případnou tabulku pod značkou.|parkování
+IP11b|Boční silueta auta pod P.|Zaparkuj kolmo nebo šikmo podle vyznačení.
+IP11c|Čelo auta pod P.|Postav auto podélně s okrajem vozovky.
+IP11d|Auto z boku celé na vyvýšené ploše.|Při kolmém či šikmém stání se řiď polohou auta vůči chodníku.
+IP11e|Čelo auta celé na vyvýšené ploše.|Podélně zaparkuj na chodníku podle symbolu a ověř omezení pro své vozidlo.
+IP11f|Auto z boku má jen část na vyvýšené ploše.|Kolmo nebo šikmo najeď jen částí vozidla na chodník.
+IP11g|Čelo nakloněného auta pod P.|Podélně postav na chodník jen část auta podle symbolu.
+IP12|Pod P je v ukázce RÉSERVÉ.|Ověř, komu a v jakou dobu je místo vyhrazeno.|rezervé
+IP13a|Stříška nad P.|Hledáš-li kryté stání, sleduj vjezd do objektu.
+IP13b|Pod P je kotouč.|Viditelně nastav začátek stání a do odjezdu čas neměň.|parkovací hodiny
+IP13c|Pod P je parkovací automat.|Zjisti dobu placení a postupuj podle údajů u parkoviště.
+IP13d|P+R jako Park and Ride.|Tady můžeš nechat auto a přestoupit na hromadnou dopravu.
+IP13e|K+R jako Kiss and Ride.|Zastav pro nástup nebo výstup lidí a uvolni místo dalšímu autu.
+IP13f|P+D znamená přestup do jiného auta.|Zaparkuj tu, pokud hned pokračuješ jako cestující jiným vozidlem.
+IP16|V ukázce dvě souběžné přímé šipky.|Spočítej pruhy a zkontroluj směr každého z nich.
+IP17|V ukázce se šipky stáčejí společně.|Podle schématu vyhledej průběžný pruh.
+IP18a|Jedna větev se odděluje.|Vzniká další pruh. Před přejetím do něj zkontroluj zrcátka.
+IP18b|Jeden z pruhů se napojuje na jiný.|Pokud tvůj pruh končí, naplánuj zařazení do průběžného.
+IP18c|Přídavný pruh s malými šipkami.|V dlouhém stoupání počítej s výrazně pomalejšími vozidly.
+IP19|Šipky v oddělených pruzích před odbočením.|Vyber pruh podle směru, kterým chceš na křižovatce pokračovat.|řadicí pruhy
+IP20a|Symbol vozidla v jednom z pruhů.|Zjisti, pro koho je pruh vyhrazený. Zkontroluj i značení na zemi.|buspruh
+IP20b|Šikmá červená přes vyhrazený pruh.|Vyhrazení končí, sleduj auta měnící pruh.
+IP21|Omezení je zakreslené na konkrétní šipce.|Před zařazením ověř, zda tvé vozidlo do pruhu smí.
+IP22|Text upozornění na bílé tabuli.|I na známé trase si znovu přečti pravidla a zkontroluj přednost.
+IP23a|Šipka se před tramvají i za ní ohýbá.|Zde lze tramvaj stojící v zastávce objet vlevo. Sleduj cestující.
+IP23b|Šipka pokračuje podél tramvaje vlevo.|V označeném úseku smíš jet podél tramvaje po její levé straně.
+IP23c|Autobus na šipce od kolejí.|Počítej se zařazením autobusu z tramvajového pásu.
+IP24|Odbočka končí červenobílou šachovnicí.|Při selhávání brzd může tento pruh pomoci zastavit.
+IP28a|Přehled poplatků pro různé druhy vozidel.|Při vjezdu do země zjisti, do které skupiny patříš.
+IP28b|Tabulka několika rychlostí s druhy komunikací.|Vyhledej příslušný druh silnice a sleduj i místní omezení.
+IP29|Auta se střídají do jednoho pruhu.|Při souběžné jízdě pouštěj v místě spojení auta po jednom.|zip,pravidlo zipu
+IP30|Název země obklopený hvězdami.|Překračuješ hranici, ověř pravidla daného státu.
+IP31a|Kamera bez škrtnutí.|V označeném úseku se měří rychlost. Zkontroluj limit.
+IP31b|Přeškrtnutá kamera.|Končí měření. Platný rychlostní limit se tím nemění.
+IP32|Dvě auta a šipky na bílé tabuli.|Sleduj i šipky na asfaltu a zkontroluj mezeru mezi auty.
+IS5|Bílá směrovka se symbolem jiného cíle.|Při hledání například letiště sleduj hrot tabule.
+IS6a|Symbol výjezdu, číslo a vzdálenost.|Před mimoúrovňovou křižovatkou porovnej číslo s navigací.
+IS6b|Jedna přímá a odbočující větev v ukázce.|Ověř cíle pro přímou cestu i sjezd.
+IS6d|Schéma více pruhů vedle vozovky.|Před křižovatkou zjisti, kolik pruhů pokračuje a kolik odbočuje.
+IS6e|Šipky vedou přímo k uvedeným cílům.|Pokud jedeš dál rovně, zkontroluj cíle a čísla silnic.
+IS6f|Zalomená šipka před odbočkou.|Včas si vyber správný pruh pro sjezd.
+IS6g|Šikmá šipka u začátku odbočovacího pruhu.|Ověř, že právě začínající sjezd vede k tvému cíli.
+IS7a|Vodorovná šipka u cíle odbočení.|V místě odbočení zkontroluj navazující silnici.
+IS7b|Úzká směrovka se symbolem a číslem výjezdu.|Sjezd je právě tady. Pokud ho mineš, pokračuj bezpečně dál.
+IS8a|Dálkové cíle se šipkou.|Po průjezdu křižovatkou si potvrď zvolený směr.
+IS8b|Seznam cílů s kilometry.|Zkontroluj, jak daleko zbývá k uvedenému cíli.
+IS9a|Rozvětvení cest s názvy cílů.|Před křižovatkou si najdi svoji větev.
+IS9b|Schéma s kruhem uprostřed.|Ještě před vjezdem si spočítej, kterým výjezdem odbočíš.
+IS9c|Zákaz nebo výstraha na jednom rameni.|Ověř, zda můžeš za křižovatkou pokračovat.
+IS9d|U omezení je zakreslená i cesta okolo.|Pokud se tě omezení týká, sleduj vyznačenou objížďku.
+IS9e|Čára obchází zakázaný směr odbočení.|K cíli se dostaň vyznačenou oklikou.
+IS10a|V ukázce posun doleva a vyznačená překážka.|Sleduj vedení svého pruhu i údaj o vzdálenosti.
+IS10b|V ukázce posun pruhu doprava.|Připrav se na změnu směru podle zakreslené trasy.
+IS10c|Šipky vedou kolem vyšrafované plochy.|Před překážkou si vyber správný pruh a sleduj protisměr.
+IS10d|U posunu pruhů je značka omezení.|Ověř, zda se omezení vztahuje na tvé vozidlo.
+IS11a|Schéma se zákazem a odklonem trasy.|Ještě před uzavírkou si najdi náhradní cestu.
+IS11b|Oranžová směrovka s cílem.|Na objížďce sleduj název cíle.
+IS11c|Oranžová tabule s černou šipkou.|Pokračuj po objížďce ve směru šipky.
+IS11d|Číslo silnice v oranžové směrovce.|Ověř, pro kterou silnici objížďka platí.
+IS12d|Zelená tabule s N a číslem bez hrotu.|Zapamatuj si číslo náhradní trasy a sleduj je i po sjezdu.
+IS13|Název blízkého cíle a kilometry.|Za obcí si ověř, kolik zbývá do příštího cíle.
+IS14|Název okresu nebo jiného území.|Použij pro orientaci. Pravidla pro jízdu v obci určují jiné značky.
+IS15a|Modrá tabule s názvem například řeky.|Podle názvu si můžeš ověřit polohu.
+IS15b|Název stavebního objektu a jeho délka.|Před mostem nebo tunelem si všimni, jak je dlouhý.
+IS16a|Bílé číslo na červené.|Porovnej číslo dálnice s plánovanou trasou.
+IS16b|Bílé číslo na modré.|Podle čísla poznáš silnici, po které jedeš.
+IS17|Písmeno E a číslice na zelené.|Při dálkové cestě sleduj i evropské číslo trasy.
+IS18a|Žlutá tabulka s desetinným číslem.|Při poruše můžeš určit polohu podle kilometru komunikace.
+IS18b|U kilometrů je navíc sluchátko a šipka.|V nouzi zjistíš také směr k nejbližší hlásce.
+IS20|Žluté schéma tras s kolem.|Před křižovatkou zkontroluj další směr cyklotrasy.
+IS21d|Červený pruh přes žlutou tabulku s kolem.|Tady končí značená cyklotrasa, ověř další cestu.
+IS23|Hnědá tabule s názvem a symbolem památky.|Před odbočením si ověř turistický cíl.
+IS24a|Hnědá tabule s názvem cíle a šipkou.|Pro příjezd k památce sleduj šipku.
+IS24b|Hnědá směrovka zakončená hrotem.|Směr k turistickému cíli ukazuje hrot tabule.
+IS24c|Hnědá tabule s názvem místního zařízení.|Sleduj šipku například k radnici.
+IJ1|Nápis Policie.|Hledáš-li služebnu, zkontroluj směr a vzdálenost.
+IJ2|Velké bílé H.|Podle ukazatele najdeš nemocnici.
+IJ3|Červený kříž na bílém poli.|Hledej nejbližší místo lékařské první pomoci.
+IJ4a|Čtvercový označník s modrým okrajem.|U zastávky sleduj cestující i vozidla vyjíždějící ze zastávky.
+IJ4b|Kulatý označník s modrými úsečemi.|Počítej s nástupem a výstupem lidí v blízkosti označníku.
+IJ4c|Autobus na modré tabuli.|Zde začíná zastávka. Při průjezdu dávej pozor na cestující.
+IJ4d|Tramvaj se sběračem.|Sleduj začátek zastávky a pohyb cestujících přes silnici.
+IJ4e|Trolejbus s dvojicí tyčí.|Při průjezdu kolem zastávky počítej s pohybem cestujících.
+IJ5|Malé písmeno i.|Při hledání informačního centra se řiď směrem a vzdáleností.
+IJ6|Telefonní sluchátko.|Podle ukazatele najdeš veřejný telefon.
+IJ7|Čerpací stojan.|Při nízkém dojezdu zkontroluj vzdálenost k čerpací stanici.|benzínka,pumpa
+IJ8|Montážní klíč.|Při závadě ti ukazatel pomůže najít opravnu.|servis
+IJ9|Zkratka STK.|Sleduj příjezd k technické kontrole.
+IJ10|Lůžko.|Pokud potřebuješ přespat, hledej ubytování v označeném směru.
+IJ11a|Vidlička a lžíce.|Při plánování pauzy na jídlo sleduj směr k restauraci.
+IJ11b|Šálek.|Na krátkou pauzu můžeš využít označené občerstvení.
+IJ12|Písmena WC.|Pro veřejně přístupné toalety sleduj údaj o vzdálenosti.
+IJ13|Stůl se stromem.|Při únavě využij místo k bezpečnému odpočinku.
+IJ14a|Stan bez přívěsu.|Pokud vezeš stan, vyhledej vyznačené tábořiště.
+IJ14b|Obytný přívěs bez stanu.|S karavanem sleduj příjezd k tomuto tábořišti.
+IJ14c|Stan nad přívěsem.|Tábořiště tu využiješ pro stan i obytný přívěs.
+IJ15|Obytný vůz se symbolem vypouštění.|Tady hledej místo pro sanitaci hygienického zařízení karavanu.
+IJ16|Budova s věží.|Ukazatel pomáhá najít modlitební místo s parkovištěm.
+IJ17a|Truckpark s číslem výjezdu.|K zařízení pro nákladní auta směřuj přes nejbližší křižovatku.
+IJ17b|Truckpark s údajem v metrech.|Zkontroluj vzdálenost k zařízení pro nákladní vozidla.
+IJ18a|Služby a vzdálenost k odpočívce.|Rozhodni se včas, zda využiješ uvedené služby.
+IJ18b|Pod službami je šikmá šipka.|Pro odpočívku se zařaď do začínajícího odbočovacího pruhu.
+IJ18c|Pod službami je vodorovná šipka.|Chceš-li na odpočívku, zde je místo odbočení.
+IS1a|Zelená tabule se symbolem dálnice, směr přímo.|Pro příjezd k dálnici sleduj směr přímo.
+IS1b|Zelená tabule se symbolem dálnice, směr vlevo.|Pro příjezd k dálnici sleduj směr vlevo.
+IS1c|Zelená tabule se symbolem dálnice, směr vpravo.|Pro příjezd k dálnici sleduj směr vpravo.
+IS1d|Zelená tabule s číslem dálnice, směr přímo.|Pro nájezd na dálnici sleduj směr přímo.
+IS1e|Zelená tabule s číslem dálnice, směr vlevo.|Pro nájezd na dálnici sleduj směr vlevo.
+IS1f|Zelená tabule s číslem dálnice, směr vpravo.|Pro nájezd na dálnici sleduj směr vpravo.
+IS2a|Modrá tabule s autem, směr přímo.|Pro příjezd k silnici pro motorová vozidla sleduj směr přímo.
+IS2b|Modrá tabule s autem, směr vlevo.|Pro příjezd k silnici pro motorová vozidla sleduj směr vlevo.
+IS2c|Modrá tabule s autem, směr vpravo.|Pro příjezd k silnici pro motorová vozidla sleduj směr vpravo.
+IS2d|Modrá tabule s autem a číslem, směr přímo.|Pro nájezd na silnici pro motorová vozidla sleduj směr přímo.
+IS2e|Modrá tabule s autem a číslem, směr vlevo.|Pro nájezd na silnici pro motorová vozidla sleduj směr vlevo.
+IS2f|Modrá tabule s autem a číslem, směr vpravo.|Pro nájezd na silnici pro motorová vozidla sleduj směr vpravo.
+IS3a|Modrá tabule s názvem cíle, směr přímo.|Pro uvedený cíl sleduj směr přímo.
+IS3b|Modrá tabule s názvem cíle, směr vlevo.|Pro uvedený cíl sleduj směr vlevo.
+IS3c|Modrá tabule s názvem cíle, směr vpravo.|Pro uvedený cíl sleduj směr vpravo.
+IS4a|Bílá tabule s názvem místního cíle, směr přímo.|Pro místní cíl sleduj směr přímo.
+IS4b|Bílá tabule s názvem místního cíle, směr vlevo.|Pro místní cíl sleduj směr vlevo.
+IS4c|Bílá tabule s názvem místního cíle, směr vpravo.|Pro místní cíl sleduj směr vpravo.
+IS12a|N a číslo na zelené, směr přímo.|Pro náhradní trasu dálnice sleduj směr přímo.
+IS12b|N a číslo na zelené, směr vlevo.|Pro náhradní trasu dálnice sleduj směr vlevo.
+IS12c|N a číslo na zelené, směr vpravo.|Pro náhradní trasu dálnice sleduj směr vpravo.
+IS19a|Žlutá tabule s kolem a názvem cíle, směr přímo.|Pro cyklistický cíl sleduj směr přímo.
+IS19b|Žlutá tabule s kolem a názvem cíle, směr vlevo.|Pro cyklistický cíl sleduj směr vlevo.
+IS19c|Žlutá tabule s kolem a názvem cíle, směr vpravo.|Pro cyklistický cíl sleduj směr vpravo.
+IS21a|Žlutá tabulka s číslem a kolem, směr přímo.|Pro pokračování cyklotrasy sleduj směr přímo.
+IS21b|Žlutá tabulka s číslem a kolem, směr vlevo.|Pro pokračování cyklotrasy sleduj směr vlevo.
+IS21c|Žlutá tabulka s číslem a kolem, směr vpravo.|Pro pokračování cyklotrasy sleduj směr vpravo.
+IS22a|Uliční tabulka bez šipky.|Při hledání adresy ověř název a průběh ulice. Přednost zjisti samostatně.
+IS22b|Uliční tabulka se šipkou nahoru.|Při hledání adresy ověř název a průběh ulice. Přednost zjisti samostatně.
+IS22c|Uliční tabulka se šipkou vlevo.|Při hledání adresy ověř název a průběh ulice. Přednost zjisti samostatně.
+IS22d|Uliční tabulka se šipkou šikmo vpravo.|Při hledání adresy ověř název a průběh ulice. Přednost zjisti samostatně.
+IS22e|Uliční tabulka se šipkou vpravo.|Při hledání adresy ověř název a průběh ulice. Přednost zjisti samostatně.
+IS22f|Uliční tabulka se šipkami na obě strany.|Při hledání adresy ověř název a průběh ulice. Přednost zjisti samostatně.

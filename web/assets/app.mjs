@@ -12,6 +12,7 @@ import { complete, studyDataset, adaptive, hasVideo } from "./study.mjs";
 import { available, expired } from "./availability.mjs";
 import { emptyState, readState, saveState, STORAGE_KEY, backup, importBackup, serialize } from "./storage.mjs";
 import { views, escape as e, btn, active, mediaPaths, clock } from "./views.mjs";
+import { createSigns } from "./signs.mjs";
 import * as explanations from "./explanations.mjs";
 
 const $ = (sel) => document.querySelector(sel);
@@ -58,6 +59,7 @@ function route() {
   const { state: s } = ctx;
   if (active(s) && (s.session.mode === "timed" || requested === "vysledek")) return "lekce";
   if (!active(s) && requested === "lekce") return s.session ? "vysledek" : "trenink";
+  if (requested.startsWith("znacky/")) return "znacky";
   return requested === "obsah" ? ctx.route : requested;
 }
 function render(focus = false) {
@@ -242,6 +244,7 @@ function updateList() {
 }
 async function act(button) {
   const { action, value } = button.dataset;
+  if (action === "sign") return ctx.signs.act(value);
   if (action === "reload") return location.reload();
   if (action === "close") {
     pending = null;
@@ -404,6 +407,7 @@ document.addEventListener("click", (event) => {
   if (button && !button.disabled) act(button).catch(failed);
 });
 document.addEventListener("keydown", (event) => {
+  if (ctx.route === "znacky" && !dialog.open) return ctx.signs?.key(event);
   if (ctx.route !== "lekce" || dialog.open || event.altKey || event.metaKey || event.ctrlKey || event.repeat)
     return;
   const key = event.key.toLowerCase();
@@ -423,6 +427,7 @@ document.addEventListener("keydown", (event) => {
 });
 main.addEventListener("input", (event) => {
   const { id, value } = event.target;
+  if (id.startsWith("sg-")) return ctx.signs.filter(id.slice(3), value);
   if (Object.hasOwn(ctx.filters, id)) {
     ctx.filters[id] = value;
     ctx.page = 0;
@@ -435,7 +440,7 @@ main.addEventListener("change", async (event) => {
     await change((s) => {
       s.theme = value;
     });
-  if (id === "show-explanations")
+  if (id === "show-explanations" || id === "sign-explanations")
     await change((s) => {
       s.showExplanations = checked;
     });
@@ -512,7 +517,9 @@ function status(text) {
 }
 async function checkOffline() {
   const images = await cachedImages();
-  status(`Aplikace je připravena offline. Uloženo ${images.size} z ${allImages.length} obrázků.`);
+  status(
+    `Aplikace je připravena offline včetně dopravních značek. Uloženo ${images.size} z ${allImages.length} obrázků otázek.`,
+  );
 }
 async function download() {
   if (!navigator.serviceWorker?.controller)
@@ -577,6 +584,7 @@ addEventListener("beforeinstallprompt", (event) => {
 });
 addEventListener("hashchange", () => {
   if (location.hash !== "#obsah") render(true);
+  ctx.signs?.onRoute()?.catch(failed);
 });
 addEventListener("storage", (event) => {
   if (!ds || event.key !== STORAGE_KEY || unavailable) return;
@@ -617,9 +625,15 @@ async function init() {
     return response.json();
   };
   try {
-    const catalogue = prepareCatalogue(...(await Promise.all([load("practice"), load("catalogue")])));
+    const [practice, questions, signs] = await Promise.all([
+      load("practice"),
+      load("catalogue"),
+      load("signs").catch(() => null),
+    ]);
+    const catalogue = prepareCatalogue(practice, questions);
     archive = ctx.archive = studyDataset(catalogue);
     ds = ctx.ds = available(archive);
+    if (signs) ctx.signs = createSigns(signs, ctx, { change, go, render, start, toast });
     const rules = explanations.compileRules?.(explanations.approvedRules, ds.byId) ?? {};
     const approvedExplanations = (ctx.approvals = { ...rules, ...explanations.approvedExplanations });
     ctx.hasExplanations = ds.questions.some((q) =>
@@ -636,7 +650,9 @@ async function init() {
   ctx.state = read();
   await tick(true);
   render();
+  await ctx.signs?.onRoute();
   setInterval(tick, 500);
+  if (ctx.signs) setInterval(ctx.signs.tick, 200);
   offlineSetup();
 }
 init();

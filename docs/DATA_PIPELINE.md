@@ -39,3 +39,5 @@ The default branch runs `catalogue-review.yml` daily at 04:19 UTC. It probes the
 ## Rollback
 
 Branch from the deployed main revision. Use `git revert <approved-data-commit>` for a single data change or `git revert -m 1 <merge-commit>` for a dedicated data merge. Restore the matching JSON files, media, release metadata and validity evidence as one unit. Check progress against the old and newer revision on a copy, run the build and tests and review the rollback PR before merging. Do not reset a shared branch or clear user storage. Offline installations need connectivity and a worker activation before a withdrawal takes effect.
+
+The [Czech road sign review](SIGNS.md) uses a separate command, source catalogue, review folder and approval diff. Updating the bulletin never regenerates the signs.
