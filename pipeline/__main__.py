@@ -54,6 +54,10 @@ def comparison_content(question: dict) -> dict:
     return {key: value for key, value in question.items() if key not in omitted}
 
 
+class ListingDifference(SourceError):
+    """The edition and current lesson lists may cover different validity dates."""
+
+
 def acquire_candidate(source: OfficialSource, size: int = PAGE_SIZE) -> dict:
     home = html(source, BULLETIN)
     release = discover_release(home.text())
@@ -75,7 +79,7 @@ def acquire_candidate(source: OfficialSource, size: int = PAGE_SIZE) -> dict:
     missing = all_questions.keys() - categories.keys()
     unexpected = categories.keys() - all_questions.keys()
     if missing or unexpected:
-        raise SourceError(
+        raise ListingDifference(
             "All-question list and category lists disagree. "
             f"Missing: {sorted(missing)}. Unexpected: {sorted(unexpected)}."
         )

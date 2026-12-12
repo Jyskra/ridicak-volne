@@ -11,7 +11,7 @@ export const TOPICS = {
 const modes = new Set(["practice", "mistakes", "timed"]);
 const imagePath = /^\.\/media\/([a-f0-9]{64})\.(jpg|jpeg|png|gif|webp)$/;
 const completionStates = new Set(["submitted", "expired"]);
-const topicPoints = {
+export const topicPoints = {
   "road-rules": 2, "safe-driving": 2, "signs-signals": 1, "traffic-situations": 4,
   "vehicle-conditions": 1, "related-regulations": 2, "first-aid": 1,
 };
@@ -210,7 +210,7 @@ export function prepareCatalogue(practice, catalogue) {
   for (const question of catalogue.questions) {
     if (!isRecord(question) || !/^[A-Z]{2}[0-9]{7}$/.test(question.id) || entries.has(question.id) ||
         typeof question.text !== "string" || !Object.hasOwn(TOPICS, question.category) ||
-        ![1, 2, 4].includes(question.points) || !isOfficialUrl(question.sourceUrl) ||
+        question.points !== topicPoints[question.category] || !isOfficialUrl(question.sourceUrl) ||
         !catalogueStatuses.has(question.status) || !Array.isArray(question.groups) ||
         !question.groups.every((group) => GROUPS.includes(group)) ||
         new Set(question.groups).size !== question.groups.length) {
@@ -227,6 +227,7 @@ export function prepareCatalogue(practice, catalogue) {
   for (const previous of practice.questions) {
     const current = entries.get(previous.id);
     if (current?.status !== "ready" || !current.groups.includes("B") || current.revision !== previous.revision ||
+        current.category !== previous.category || JSON.stringify(current.image) !== JSON.stringify(previous.image) ||
         current.text !== previous.text || current.correctId !== previous.correctId ||
         JSON.stringify(current.choices) !== JSON.stringify(previous.choices)) {
       throw new TypeError(`Catalogue changes a previously approved revision: ${previous.id}`);

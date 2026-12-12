@@ -12,12 +12,12 @@ Keep data acquisition independent of the UI. Preserve saved progress, dataset ve
 
 ## Local development
 
-Python 3.11 or newer is required for the acquisition pipeline. Run these commands from the repository root before requesting review.
+Python 3.11.5 or newer is required for the acquisition pipeline. Run these commands from the repository root before requesting review.
 
 ```sh
-python -m pip install -r requirements-pipeline.txt
+python -m pip install -r requirements-pipeline.txt Pillow==13.0.0
 python -m unittest discover -s pipeline/tests -v
-node --test tests/model.test.mjs
+node --test tests/*.test.mjs
 node scripts/build.mjs
 ```
 

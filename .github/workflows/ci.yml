@@ -17,7 +17,7 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
       - run: python3 -m venv .venv
-      - run: .venv/bin/python -m pip install -r requirements-pipeline.txt
+      - run: .venv/bin/python -m pip install -r requirements-pipeline.txt Pillow==13.0.0
       - run: .venv/bin/python -m pip check
       - run: .venv/bin/python -m unittest discover -s pipeline/tests -v
       - run: git diff --check HEAD^ HEAD

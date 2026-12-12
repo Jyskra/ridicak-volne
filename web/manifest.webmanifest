@@ -2,13 +2,13 @@
   "id": "./",
   "name": "Řidičák volně",
   "short_name": "Řidičák volně",
-  "description": "Bezplatné procvičování otázek pro skupinu B",
+  "description": "Bezplatné procvičování otázek do autoškoly",
   "lang": "cs",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "theme_color": "#F1F7FA",
-  "background_color": "#F1F7FA",
+  "theme_color": "#007f88",
+  "background_color": "#f6f8fb",
   "icons": [
     {
       "src": "./icons/icon-192.png",

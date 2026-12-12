@@ -13,6 +13,18 @@ const paths = [
   "assets/atkinson-hyperlegible-next.ttf",
   "assets/atkinson-OFL.txt",
   "assets/app.mjs",
+  "assets/availability.mjs",
+  "assets/icons.mjs",
+  "assets/drive.svg",
+  "icons/logo.svg",
+  "assets/exam.mjs",
+  "assets/storage.mjs",
+  "assets/study.mjs",
+  "assets/views.mjs",
+  "assets/plus-jakarta-sans-latin-ext-wght-normal.woff2",
+  "assets/plus-jakarta-sans-latin-wght-normal.woff2",
+  "assets/jakarta-OFL.txt",
+  "assets/lucide-license.txt",
   "assets/explanations.mjs",
   "assets/model.mjs",
   "assets/releases.mjs",
@@ -30,7 +42,21 @@ const catalogueFile = await readFile(join(input, cataloguePath)).catch((error) =
   if (error.code === "ENOENT") return Buffer.from("null");
   throw error;
 });
-const dataset = prepareCatalogue(practice, JSON.parse(catalogueFile));
+const catalogue = JSON.parse(catalogueFile);
+const dataset = prepareCatalogue(practice, catalogue);
+if (!catalogue) throw new Error("Missing public catalogue");
+const canonical = (_, value) =>
+  value && typeof value === "object" && !Array.isArray(value)
+    ? Object.fromEntries(
+        Object.keys(value)
+          .sort()
+          .map((key) => [key, value[key]]),
+      )
+    : value;
+const digest = createHash("sha256").update(JSON.stringify(catalogue.questions, canonical)).digest("hex");
+if (catalogue.version !== `catalogue-${catalogue.officialRelease}-${digest.slice(0, 16)}`) {
+  throw new Error("Catalogue version does not match contents");
+}
 paths.push(cataloguePath);
 files.push(catalogueFile);
 const images = new Map();
@@ -69,12 +95,20 @@ for (const [index, path] of publishedPaths.entries()) {
 }
 const lazyMedia = [...images.keys()].filter((path) => !offlineImages.has(path));
 const lazyPaths = new Set(lazyMedia);
-const cachedPaths = publishedPaths.filter((path) => path !== "_headers" && !lazyPaths.has(path))
+const cachedPaths = publishedPaths
+  .filter((path) => path !== "_headers" && !lazyPaths.has(path))
   .map((path) => "./" + path);
+const integrity = Object.fromEntries(
+  publishedPaths
+    .map((path, i) => ["./" + path, "sha256-" + createHash("sha256").update(files[i]).digest("base64")])
+    .filter(([path]) => !path.startsWith("./media/")),
+);
+integrity["./"] = integrity["./index.html"];
 const worker = template
+  .replace("__BUILD_INTEGRITY__", JSON.stringify(integrity))
   .replace("__BUILD_HASH__", version)
   .replace("__BUILD_FILES__", JSON.stringify(["./", ...cachedPaths]))
   .replace("__BUILD_MEDIA__", JSON.stringify(lazyMedia.map((path) => "./" + path)));
 await writeFile(join(output, "sw.js"), worker);
-const { catalogue, regular, video } = dataset.questionCounts;
-console.log(`Built ${version} with ${catalogue} catalogue entries (${regular} regular, ${video} video exercises) in dist`);
+const { catalogue: total, regular, video } = dataset.questionCounts;
+console.log(`Built ${version} with ${total} catalogue entries (${regular} regular, ${video} video exercises) in dist`);
