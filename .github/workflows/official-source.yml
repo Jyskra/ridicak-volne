@@ -1,7 +1,5 @@
 name: Official source verification
 on:
-  schedule:
-    - cron: "19 4 * * *"
   workflow_dispatch:
     inputs:
       audit:
