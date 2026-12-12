@@ -48,3 +48,35 @@ class ReleaseTests(unittest.TestCase):
                 (work / "catalogue.json").write_text(json.dumps(after))
                 release.stage(work, digest)
                 self.assertEqual(json.loads(current.read_text()), after)
+
+    def test_expiry_report_cannot_stage_a_dataset(self):
+        with TemporaryDirectory() as root:
+            work = Path(root)
+            record = {"type": "validity-only", "sha256": "a"}
+            (work / "manifest.json").write_text(json.dumps(record))
+            with self.assertRaisesRegex(ValueError, "not a dataset"):
+                release.stage(work, "a")
+
+    def test_scope_review_checks_edition_and_pdf_and_only_proposes_changes(self):
+        with TemporaryDirectory() as root, patch.object(release, "reconcile") as reconcile, patch.object(
+            release, "discover_release"
+        ) as discover, patch.object(release, "html"), patch.object(release, "OfficialSource") as source:
+            work = Path(root)
+            prior = {"version": "prior"}
+            baseline = json.loads(Path("docs/validity.json").read_text())
+            discover.return_value.date = baseline["edition"]
+            reconcile.return_value = dict(baseline)
+            with self.assertRaisesRegex(ValueError, "PDF bytes"):
+                release.scope_review(work, source, prior)
+            source.get.return_value.sha256 = baseline["pdfSha256"]
+            release.scope_review(work, source, prior)
+            self.assertFalse((work / "manifest.json").exists())
+            reconcile.return_value = dict(baseline, expired={})
+            release.scope_review(work, source, prior)
+            self.assertFalse((work / "catalogue.json").exists())
+            manifest = json.loads((work / "manifest.json").read_text())
+            self.assertEqual(manifest["type"], "validity-only")
+            self.assertEqual(manifest["sha256"], content_hash(manifest["report"]))
+            discover.return_value.date = "other"
+            with self.assertRaisesRegex(ValueError, "Edition changed"):
+                release.scope_review(work, source, prior)

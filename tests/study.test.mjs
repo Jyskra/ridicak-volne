@@ -224,3 +224,15 @@ test("10,000 mixed practice exams respect the active set, scope and video opt-in
     assert.equal(seen.size, items.length);
   }
 });
+
+test("the published expiry filter exactly matches the official evidence", () => {
+  const report = JSON.parse(readFileSync(new URL("../docs/validity.json", import.meta.url)));
+  assert.equal(report.edition, catalogue.officialRelease);
+  assert.equal(report.listed, ds.questions.length);
+  assert.equal(report.lessonUnion, available(ds).questions.length);
+  assert.equal(expired.size, Object.keys(report.expired).length);
+  for (const [id, { record, validTo, evidenceSha256 }] of Object.entries(report.expired)) {
+    assert.match(evidenceSha256, /^[0-9a-f]{64}$/);
+    assert.deepEqual(expired.get(id), { record, validTo });
+  }
+});

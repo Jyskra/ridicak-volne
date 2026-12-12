@@ -1,0 +1,78 @@
+{
+  "edition": "2026-10-08",
+  "listed": 1136,
+  "categories": {
+    "road-rules": 441,
+    "safe-driving": 154,
+    "signs-signals": 221,
+    "traffic-situations": 153,
+    "vehicle-conditions": 45,
+    "related-regulations": 75,
+    "first-aid": 35
+  },
+  "lessonUnion": 1124,
+  "safeDrivingB": 101,
+  "expired": {
+    "RP0605025": {
+      "record": 1742,
+      "validTo": "2026-12-12T00:00:00",
+      "evidenceSha256": "f632e4da15434a334a574dbb5f563e339d34650142e0c872501d7f46b51086b5"
+    },
+    "RP0605400": {
+      "record": 2374,
+      "validTo": "2026-12-12T00:00:00",
+      "evidenceSha256": "d119754e8b4dd0daf43ec0bd6793ae271c3e2d14bf2c545f8e5f568f8d032bd3"
+    },
+    "RP0606036": {
+      "record": 2607,
+      "validTo": "2026-12-12T00:00:00",
+      "evidenceSha256": "087c65a7b62d2ef6bf88b05721e83c524d6823e77d72c19ff79049cd50f8ce50"
+    },
+    "RP0606038": {
+      "record": 2609,
+      "validTo": "2026-12-12T00:00:00",
+      "evidenceSha256": "d7ca9c3ac2c6b38f8112182f36ebd24a7dc51ed97a2193cc19711945b9e351f8"
+    },
+    "RP0606039": {
+      "record": 2610,
+      "validTo": "2026-12-12T00:00:00",
+      "evidenceSha256": "6b1711413de052213ef4f7af1850311d6f30883f1db2c03ca67f0f88ee6b3071"
+    },
+    "RP0606040": {
+      "record": 2611,
+      "validTo": "2026-12-12T00:00:00",
+      "evidenceSha256": "36438a196ee933425e9c04673e428f277a112fd0676b376ad024b05f499bf873"
+    },
+    "RP0606063": {
+      "record": 2657,
+      "validTo": "2026-12-12T00:00:00",
+      "evidenceSha256": "13909006e894b4f60d05869133cbd5e5d161fca27484cd9b692a4d1eabe39c7a"
+    },
+    "RP0606065": {
+      "record": 2659,
+      "validTo": "2026-12-12T00:00:00",
+      "evidenceSha256": "6d55bc925ddf0fddc037633f6197ca383ef7ecb613e6bfda266232c381d01404"
+    },
+    "RP0606247": {
+      "record": 3059,
+      "validTo": "2026-12-12T00:00:00",
+      "evidenceSha256": "f8dd6fb0b1b7e52f9f879f6c50a489e0e4bd5c19e89d721e97b86246fd465a06"
+    },
+    "RP0606355": {
+      "record": 2885,
+      "validTo": "2026-12-12T00:00:00",
+      "evidenceSha256": "6066a4755ee17afb9f3fdcb5d40b11f91d041e61f72ee40b17e4b45ec2df695d"
+    },
+    "RP0810002": {
+      "record": 3474,
+      "validTo": "2026-12-12T00:00:00",
+      "evidenceSha256": "55b9436b4609c56f123ae32c554564948b58b91f9fb6746329bc5d6156e250ae"
+    },
+    "RP2306014": {
+      "record": 5576,
+      "validTo": "2026-12-12T00:00:00",
+      "evidenceSha256": "7d7a3be2b204d29a29267b7d791b5f29dc8e76ef74782fd1a7329333470fc229"
+    }
+  },
+  "pdfSha256": "c50ac53afb63821d6baa68b4008031c6fe40ae7fe3cdd0fac3aad8af84018af9"
+}
