@@ -14,6 +14,12 @@ export const PASS = 43;
 export const MAX = Object.entries(QUOTAS).reduce((sum, [topic, n]) => sum + n * topicPoints[topic], 0);
 export const SIZE = Object.values(QUOTAS).reduce((a, b) => a + b, 0);
 
+export function practiceExamItems(active, includeClips = false) {
+  return active.filter(
+    (q) => (q.category !== "safe-driving" || q.groups.includes("B")) && (includeClips || !q.videoPractice),
+  );
+}
+
 export function examPools(questions) {
   const pools = Object.fromEntries(Object.keys(QUOTAS).map((topic) => [topic, []]));
   const ids = new Set();
@@ -49,7 +55,8 @@ export function assertExam(session, questions) {
   )
     throw new Error("Invalid exam");
   const pools = examPools(session.questionIds.map((id) => questions.get(id)));
-  if (Object.entries(QUOTAS).some(([topic, n]) => pools[topic].length !== n)) throw new Error("Invalid exam quotas");
+  if (Object.entries(QUOTAS).some(([topic, n]) => pools[topic].length !== n))
+    throw new Error("Invalid exam quotas");
 }
 
 export function pointsFor(review) {

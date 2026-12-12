@@ -360,6 +360,13 @@ class BrowserSmokeTests(unittest.TestCase):
         if os.environ.get("BROWSER") != "webkit":
             self.context.set_offline(True)
 
+    def test_first_install_does_not_prompt_for_an_update(self):
+        self.ready()
+        self.screen("nastaveni")
+        expect(self.page.locator("#cache-status")).to_contain_text("připravena")
+        expect(self.page.locator("body")).not_to_contain_text("Nová verze je připravena")
+        expect(self.page.locator("#toast")).not_to_contain_text("Aktualizace je připravena")
+
     def test_update_waits_and_resumes_active_exam(self):
         self.ready()
         self.exam()

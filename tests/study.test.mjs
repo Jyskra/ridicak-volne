@@ -11,7 +11,16 @@ import {
   currentProgress,
 } from "../web/assets/model.mjs";
 import { studyDataset, complete, activity, adaptive, stats, isMastered } from "../web/assets/study.mjs";
-import { createClock, drawExam, examPools, pointsFor, createExam, examScore, assertExam } from "../web/assets/exam.mjs";
+import {
+  practiceExamItems,
+  createClock,
+  drawExam,
+  examPools,
+  pointsFor,
+  createExam,
+  examScore,
+  assertExam,
+} from "../web/assets/exam.mjs";
 import { emptyState, restore, backup, importBackup } from "../web/assets/storage.mjs";
 
 const data = (name) => JSON.parse(readFileSync(new URL("../web/data/" + name + ".json", import.meta.url)));
@@ -188,5 +197,30 @@ test("all active views use the same denominator and inactive codes remain recove
   for (const code of expired.keys()) {
     assert.ok(ds.byId.has(code));
     assert.ok(!live.questions.some((q) => q.id === code));
+  }
+});
+
+test("10,000 mixed practice exams respect the active set, scope and video opt-in", () => {
+  let seed = 937;
+  const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  for (const includeClips of [true, false]) {
+    const items = practiceExamItems(available(ds).questions, includeClips);
+    const pools = examPools(items);
+    const seen = new Set();
+    for (let i = 0; i < 5000; i++) {
+      const draw = drawExam(pools, random);
+      assert.equal(new Set(draw.map((q) => q.id)).size, 25);
+      assert.equal(
+        draw.reduce((sum, q) => sum + q.points, 0),
+        50,
+      );
+      for (const q of draw) {
+        assert.ok(!expired.has(q.id));
+        assert.ok(includeClips || !q.videoPractice);
+        assert.ok(q.category !== "safe-driving" || q.groups.includes("B"));
+        seen.add(q.id);
+      }
+    }
+    assert.equal(seen.size, items.length);
   }
 });

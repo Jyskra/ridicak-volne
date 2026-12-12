@@ -7,8 +7,8 @@ import {
   reviewSession,
   reviewedExplanation,
 } from "./model.mjs";
-import { createExam, createClock } from "./exam.mjs";
-import { complete, studyDataset, adaptive, hasVideo, isB } from "./study.mjs";
+import { createExam, createClock, practiceExamItems, examPools, QUOTAS } from "./exam.mjs";
+import { complete, studyDataset, adaptive, hasVideo } from "./study.mjs";
 import { available, expired } from "./availability.mjs";
 import { emptyState, readState, saveState, STORAGE_KEY, backup, importBackup, serialize } from "./storage.mjs";
 import { views, escape as e, btn, active, mediaPaths, clock } from "./views.mjs";
@@ -202,9 +202,16 @@ async function start(mode, count, list, minutes) {
   if (!list && ["adaptive", "random"].includes(mode)) options = options.filter((q) => !hasVideo(q));
   options = await usable(options);
   if (!options.length)
-    return toast(ctx.offline ? "Pro tento výběr nejsou uložená média." : "Pro tento výběr zatím nejsou žádné otázky.");
-  if (minutes && ctx.offline && !options.some((q) => q.category === "traffic-situations")) {
-    return toast("Před zkouškou stáhni obrázky v nastavení.");
+    return toast(
+      ctx.offline ? "Pro tento výběr nejsou uložená média." : "Pro tento výběr zatím nejsou žádné otázky.",
+    );
+  if (minutes) {
+    const pools = examPools(options);
+    if (Object.entries(QUOTAS).some(([topic, count]) => pools[topic].length < count)) {
+      return toast(
+        ctx.offline ? "Před zkouškou stáhni obrázky v nastavení." : "Pro test chybějí otázky v některém tématu.",
+      );
+    }
   }
   await change((s, time) => {
     if (active(s)) return false;
@@ -395,15 +402,17 @@ document.addEventListener("click", (event) => {
   if (button && !button.disabled) act(button).catch(failed);
 });
 document.addEventListener("keydown", (event) => {
-  if (ctx.route !== "lekce" || dialog.open || event.altKey || event.metaKey || event.ctrlKey || event.repeat) return;
+  if (ctx.route !== "lekce" || dialog.open || event.altKey || event.metaKey || event.ctrlKey || event.repeat)
+    return;
   const key = event.key.toLowerCase();
   const index = "abc123".indexOf(key);
   const el =
     index >= 0
       ? document.querySelectorAll('[data-action="answer"]')[index % 3]
       : $(
-          { f: "[data-action=mark]", arrowleft: "[data-action=previous]", arrowright: "[data-action=forward]" }[key] ??
-            "noscript",
+          { f: "[data-action=mark]", arrowleft: "[data-action=previous]", arrowright: "[data-action=forward]" }[
+            key
+          ] ?? "noscript",
         );
   if (el && el.tagName === "BUTTON") {
     event.preventDefault();
@@ -461,14 +470,13 @@ main.addEventListener("submit", (event) => {
     const list = view
       .pool(mode)
       .filter(
-        (q) => data.getAll("topic").includes(q.category) && (!["adaptive", "random"].includes(mode) || !hasVideo(q)),
+        (q) =>
+          data.getAll("topic").includes(q.category) && (!["adaptive", "random"].includes(mode) || !hasVideo(q)),
       );
     start(mode, Number(data.get("count")), list).catch(failed);
   }
   if (event.target.id === "exam") {
-    const list = ds.questions.filter(
-      (q) => (q.category !== "safe-driving" || isB(q)) && (!hasVideo(q) || data.has("clips")),
-    );
+    const list = practiceExamItems(ds.questions, data.has("clips"));
     start("exam", null, list, Number(data.get("minutes"))).catch(failed);
   }
 });
@@ -538,7 +546,8 @@ async function offlineSetup() {
   try {
     const registration = await navigator.serviceWorker.register("./sw.js");
     const waiting = () => {
-      if (registration.waiting) {
+      // A first installation can briefly be waiting without an older worker.
+      if (registration.active && registration.waiting && !ctx.waiting) {
         ctx.waiting = true;
         toast("Aktualizace je připravena. Dokonči sadu a zavři všechny karty aplikace.");
       }
