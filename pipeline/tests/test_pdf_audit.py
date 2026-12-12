@@ -142,3 +142,23 @@ class PdfAuditTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StructuredChapters(unittest.TestCase):
+    def test_scoped_points_and_answer_grid(self):
+        data = candidate()
+        for row in data["questions"]:
+            row.update(points=2, choices=[{"id": "1"}, {"id": "2"}], correctId="2")
+        text = ("Kapitola 1\nCvičný test - řidiči\nRP0000003 [1 b.] demo\n"
+                "Kapitola 2\nRP0000001 [2 b.] x\nRP0000002 [2 b.] y\n" +
+                "".join(f"Kapitola {n}\n" for n in range(3,10)) +
+                "Odpovědi\nRP0000001 b) RP0000002 b) RP0000003 a)")
+        result = pdf_audit.audit_candidate(data, text)
+        self.assertTrue(result["identities_match"])
+        self.assertEqual(result["checked_keys"], 2)
+        self.assertEqual(result["demo_count"], 1)
+        for bad in (text.replace("1 b)", "1 a)"), text.replace("2 b.", "4 b.")):
+            self.assertFalse(pdf_audit.audit_candidate(data, bad)["identities_match"])
+        for bad in (text.replace("1 b)", ""), text.replace("Kapitola 4",""), text+" RP0000001 b)"):
+            with self.assertRaises(ValueError):
+                pdf_audit.audit_candidate(data,bad)

@@ -4,7 +4,7 @@ Install Poppler's pdftotext (poppler-utils on Debian/Ubuntu). Save the complete
 PDF release linked by the Ministry bulletin separately from the online import,
 then run python -m pipeline.pdf_audit --candidate candidate.json --pdf bulletin.pdf.
 
-The parser recognizes line-start bracketed IDs only. An unfamiliar PDF layout,
+Recognizes bracketed IDs and the numbered chapter layout with an answer grid. An unfamiliar PDF layout,
 incomplete text extraction or an unequal all-groups scope needs manual review.
 This audit cannot authenticate the file's origin or validate any other fields.
 """
@@ -49,6 +49,37 @@ def extract_pdf_text(pdf: bytes) -> str:
     return result.stdout.decode("utf-8")
 
 
+CHAPTER = re.compile(r"(?m)^[ \t]*Kapitola[ \t]+(\d+)[ \t]*$")
+POINT_HEADER = re.compile(rf"^[ \t]*({ID_PATTERN})[ \t]+\[([124]) b\.\]")
+KEY = re.compile(rf"\b({ID_PATTERN})[ \t]+([abc])\)")
+
+
+def chapter_data(text):
+    """Treat the introductory demo separately, never filter on expected IDs."""
+    markers = list(CHAPTER.finditer(text))
+    if not markers:
+        return None
+    if [m[1] for m in markers] != list("123456789"):
+        raise ValueError("Unexpected bulletin chapter sequence")
+    demo, start, end = markers[0].start(), markers[1].start(), markers[-1].start()
+    if "Cvičný test - řidiči" not in text[demo:start] or "Odpovědi" not in text[end:end+150]:
+        raise ValueError("Cannot identify demonstration and key chapters")
+    examples = {m[1] for line in text[demo:start].splitlines() if (m := POINT_HEADER.match(line))}
+    pairs = KEY.findall(text[end:])
+    if len(dict(pairs)) != len(pairs) or not examples.issubset(dict(pairs)):
+        raise ValueError("Repeated key or missing demonstration answers")
+    return text[start:end], examples, dict(pairs), text[:start].count("\f")
+
+
+def expected_key(question):
+    if "answers" in question:
+        choices, correct = question["answers"], question["correct_answer_id"]
+    else:
+        body = question.get("videoPractice", question)
+        choices, correct = body["choices"], body["correctId"]
+    return "abc"[[c["id"] for c in choices].index(correct)]
+
+
 def audit_candidate(candidate: object, pdf_text: str) -> dict[str, object]:
     if not isinstance(candidate, dict):
         raise ValueError("The candidate must be a JSON object.")
@@ -89,10 +120,15 @@ def audit_candidate(candidate: object, pdf_text: str) -> dict[str, object]:
 
     pdf_locations: dict[str, list[dict[str, int]]] = defaultdict(list)
     unexpected_markers: list[dict[str, int]] = []
-    for page_number, page in enumerate(pdf_text.split("\f"), start=1):
+    chapters = chapter_data(pdf_text)
+    source, examples, keys, offset = chapters or (pdf_text, set(), {}, 0)
+    points = {}
+    for page_number, page in enumerate(source.split("\f"), start=offset+1):
         for line_number, line in enumerate(page.splitlines(), start=1):
             location = {"page": page_number, "line": line_number}
-            match = PDF_ID.match(line)
+            match = (POINT_HEADER if chapters else PDF_ID).match(line)
+            if chapters and match:
+                points[match[1]] = int(match[2])
             if match:
                 pdf_locations[match[1]].append(location)
             elif QUESTION_LIKE_MARKER.match(line):
@@ -112,7 +148,16 @@ def audit_candidate(candidate: object, pdf_text: str) -> dict[str, object]:
         for question_id, locations in sorted(pdf_locations.items())
         if len(locations) > 1
     }
+    field_errors = []
+    if chapters:
+        if set(keys) != pdf_ids | examples or pdf_ids & examples:
+            raise ValueError("The PDF answer grid and question headers disagree")
+        for question in questions:
+            code = question["id"]
+            if points.get(code) != question["points"] or keys.get(code) != expected_key(question):
+                field_errors.append(code)
     differences = (
+        field_errors,
         missing_from_pdf,
         missing_from_candidate,
         candidate_duplicates,
@@ -124,6 +169,9 @@ def audit_candidate(candidate: object, pdf_text: str) -> dict[str, object]:
     return {
         "audit": "bulletin-pdf-id-comparison",
         "identities_match": identities_match,
+        "demo_count": len(examples),
+        "checked_keys": len(questions) if chapters else 0,
+        "key_or_point_mismatches": field_errors,
         "release": release,
         "candidate_release_pdf": release_pdf,
         "pdf_layout_recognized": bool(pdf_ids) and not unexpected_markers,
@@ -146,7 +194,8 @@ def audit_candidate(candidate: object, pdf_text: str) -> dict[str, object]:
         "unverified": [
             "Official origin and release date of the local PDF bytes",
             "PDF layout completeness and equivalence of the two source scopes",
-            "Question wording, correct answers, category, points, group eligibility and media",
+            "Question wording, category, group eligibility and media",
+            *([] if chapters else ["Keys and points in legacy format"]),
         ],
     }
 
